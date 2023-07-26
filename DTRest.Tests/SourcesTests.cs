@@ -7,12 +7,21 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Text.Json;
 using JsonSerializer = System.Text.Json.JsonSerializer;
+using Xunit.Abstractions;
+using XUnit.Project.Attributes;
 
 namespace DTRest.Tests
 {
     public class SourcesTests
     {
-         [Fact]
+        private readonly ITestOutputHelper output;
+
+        public SourcesTests(ITestOutputHelper output)
+        {
+            this.output = output;
+        }
+
+        [Fact, TestPriority(0)]
         public async void CreateNewSource()
         {
             // Arrange
@@ -23,9 +32,11 @@ namespace DTRest.Tests
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
             // Act
-            string result = await RestApiMethods.CreateNewSource();
+            string result = await RestApiMethods.CreateNewSource(Environment.bmd8kProSource);
+            output.WriteLine(result);
             // Assert
             Assert.Equal("OK", result);
+            await Utils.ClearAllEntities();
         }
 
         [Fact]
@@ -39,22 +50,25 @@ namespace DTRest.Tests
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
             // Act
-            string result = await RestApiMethods.GetSource();
+            string resultAddingSource = await RestApiMethods.CreateNewSource(Environment.bmd8kProSource);
+            string resultGettingSource = await RestApiMethods.GetSource(0);
             // Assert
             //Source source = new Source();
             bool isTypeEqual = false;
             try
             {
-                Source? source = JsonSerializer.Deserialize<Source>(result);
+                Source? source = JsonSerializer.Deserialize<Source>(resultGettingSource);
                 isTypeEqual = true;
+                output.WriteLine($"{resultGettingSource}");
             }
 
-            catch (Exception e)
+            catch (Exception ex)
             {
-                Console.WriteLine(e);
+                output.WriteLine("Something goes wrong: " + ex);
             }
             
             Assert.True(isTypeEqual);
+            await Utils.ClearAllEntities();
         }
 
         [Fact]
@@ -68,15 +82,25 @@ namespace DTRest.Tests
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
             // Act
-            List<Source> sources = await RestApiMethods.GetSources();
+            string resultAddingSource = await RestApiMethods.CreateNewSource(Environment.bmd8kProSource);
+            string resultAddingSource2 = await RestApiMethods.CreateNewSource(Environment.bmd8kProSource2);
+            string sources = await RestApiMethods.GetSources();
             // Assert
-            bool typeIsEqual = true;
-            int count = sources.Count();
-            if (count == 0) 
+            bool isTypeEqual = false;
+            try
             {
-                typeIsEqual = false;
+                List<Source>? sourcesList = JsonSerializer.Deserialize<List<Source>>(sources);
+                isTypeEqual = true;
+                output.WriteLine($"Getting all presets: " + sources);
             }
-            Assert.True(typeIsEqual);
+
+            catch (Exception e)
+            {
+                output.WriteLine($"{e.Message} + getting all presets: " + sources);
+                Console.WriteLine("Get preset error: " + e);
+            }
+            Assert.True(isTypeEqual);
+            await Utils.ClearAllEntities();
         }
 
         [Fact]
@@ -89,16 +113,12 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
-            List<Source> sources = await RestApiMethods.GetSources();
-            int count = sources.Count();
-            if (count == 0)
-            {
-                await RestApiMethods.CreateNewSource();
-            }
             // Act
-            string result = await RestApiMethods.UpdateSource();
+            string resultAddingSource = await RestApiMethods.CreateNewSource(Environment.bmd8kProSource);
+            string result = await RestApiMethods.UpdateSource(0);
             // Assert
             Assert.Equal("OK", result);
+            await Utils.ClearAllEntities();
         }
 
         [Fact]
@@ -111,16 +131,12 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
-            List<Source> sources = await RestApiMethods.GetSources();
-            int count = sources.Count();
-            if (count == 0)
-            {
-                await RestApiMethods.CreateNewSource();
-            }
             // Act
-            string result = await RestApiMethods.RemoveSource();
+            string resultAddingSource = await RestApiMethods.CreateNewSource(Environment.bmd8kProSource);
+            string result = await RestApiMethods.RemoveSource(0);
             // Assert
             Assert.Equal("OK", result);
+            await Utils.ClearAllEntities();
         }
     }
 }

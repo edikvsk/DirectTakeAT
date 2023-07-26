@@ -7,7 +7,7 @@ namespace DTRest.Tests
     public class AppStateTest
     {
 
-        [Fact, TestPriority(2)]
+        [Fact]
         public async void AppState()
         {
             // Arrange
@@ -21,6 +21,7 @@ namespace DTRest.Tests
             string result = await RestApiMethods.AppState();
             // Assert
             Assert.Equal("OK", result);
+            await Utils.ClearAllEntities();
         }
     }
 }

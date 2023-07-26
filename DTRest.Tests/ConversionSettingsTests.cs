@@ -41,6 +41,7 @@ namespace DTRest.Tests
                 Console.WriteLine(e);
             }
             Assert.True(isTypeEqual);
+            await Utils.ClearAllEntities();
         }
 
         [Fact]
@@ -54,9 +55,10 @@ namespace DTRest.Tests
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
             // Act
-            string result = await RestApiMethods.SetConversionSettings();
+            string result = await RestApiMethods.SetConversionSettings(Environment.conversionDefault);
             // Assert
             Assert.Equal("OK", result);
+            await Utils.ClearAllEntities();
         }
 
         [Fact]
@@ -83,6 +85,8 @@ namespace DTRest.Tests
                 Console.WriteLine(e);
             }
             Assert.True(isTypeEqual);
+
+            await Utils.ClearAllEntities();
         }
     }
 }

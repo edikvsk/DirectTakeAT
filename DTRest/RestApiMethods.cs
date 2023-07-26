@@ -51,10 +51,10 @@ namespace DTRest
             return content;
         }
 
-        public static async Task<string> SetConversionSettings()
+        public static async Task<string> SetConversionSettings(ConversionSettings? convSettings)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\t Set Conversion Settings has invoked\n");
-            string strToSend = JsonSerializer.Serialize(Environment.conversionSettings);
+            string strToSend = JsonSerializer.Serialize(convSettings?? Environment.conversionSettings);
             var content = new System.Net.Http.StringContent(strToSend, Encoding.UTF8, "application/json");
             var request = new HttpRequestMessage
             {
@@ -187,21 +187,21 @@ namespace DTRest
 
         ////// Schedule /////
 
-        public static async Task GetScheduleInfo()
+        public static async Task<string> GetScheduleInfo()
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\t Getting Schedule Info has invoked\n");
             using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, Program.url+"/app/schedule");
             using HttpResponseMessage response = await HttpClient.SendAsync(request);
             Console.WriteLine($"\nStatus: {response.StatusCode}\n");
-            var scheduleInfoContent = await response.Content.ReadAsStringAsync();
-            Console.WriteLine("\nGetting Schedule Info response:" + scheduleInfoContent);
-            Console.WriteLine($"Response: {response}");
+            string content = await response.Content.ReadAsStringAsync();
+            Console.WriteLine("\nGetting Schedule Info response:" + content);
+            return content;
         }
 
-        public static async Task SetScheduleParameters()
+        public static async Task<string> SetScheduleParameters(ScheduleRequest? schedule)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\t Setting Schedule Parameters has invoked\n");
-            string strToSend = JsonSerializer.Serialize(Environment.set_schedule);
+            string strToSend = JsonSerializer.Serialize(schedule?? Environment.scheduleAllChannels);
             var content = new System.Net.Http.StringContent(strToSend, Encoding.UTF8, "application/json");
             var request = new HttpRequestMessage
             {
@@ -210,9 +210,11 @@ namespace DTRest
                 Content = content
             };
             using HttpResponseMessage response = await HttpClient.SendAsync(request);
-            Console.WriteLine($"Status: {response.StatusCode}\n");
-            string setScheduleContent = await response.Content.ReadAsStringAsync();
-            Console.WriteLine($"Setting schedule parameters response: {setScheduleContent}. Status Code: {response.StatusCode}");
+            string statusCode = response.StatusCode.ToString();
+            Console.WriteLine($"Status: {statusCode}\n");
+            string respContent = await response.Content.ReadAsStringAsync();
+            Console.WriteLine($"Setting schedule parameters response: {respContent}. Status Code: {statusCode}");
+            return statusCode;
         }
 
         public static async Task GetMessageState()
@@ -265,10 +267,10 @@ namespace DTRest
 
         ///////////////////////////////////////////////// Sources ////////////////////////////////////////////////////////////////
 
-        public static async Task<string> CreateNewSource()
+        public static async Task<string> CreateNewSource(SourceRequest? sourceRequest)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tCreate New Source has invoked");
-            string strToSend = JsonSerializer.Serialize(Environment.source);
+            string strToSend = JsonSerializer.Serialize(sourceRequest?? Environment.source);
             // отправляем запрос
             var content = new System.Net.Http.StringContent(strToSend, Encoding.UTF8, "application/json");
             var request = new HttpRequestMessage
@@ -285,30 +287,10 @@ namespace DTRest
             return status;
         }
 
-        public static async Task<string> CreateNDISource()
-        {
-            Console.WriteLine("\n\n" + DateTime.Now + "\tCreate NDI Source has invoked");
-            string strToSend = JsonSerializer.Serialize(Environment.ndi_source);
-            // отправляем запрос
-            var content = new System.Net.Http.StringContent(strToSend, Encoding.UTF8, "application/json");
-            var request = new HttpRequestMessage
-            {
-                Method = HttpMethod.Post,
-                RequestUri = new Uri(Program.url + "/sources"),
-                Content = content
-            };
-            using HttpResponseMessage response = await HttpClient.SendAsync(request);
-            Console.WriteLine($"Status: {response.StatusCode}\n");
-            // содержимое ответа
-            Console.WriteLine($"Create new source response: {response}. Status Code: {response.StatusCode}");
-            string status = response.StatusCode.ToString();
-            return status;
-        }
-
-        public static async Task<string> GetSource()
+        public static async Task<string> GetSource(int sourceIndex)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tGet Source has invoked");
-            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, Program.url+"/sources/1");
+            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, Program.url+ $"/sources/{sourceIndex}");
             using HttpResponseMessage response = await HttpClient.SendAsync(request);
             string status = response.StatusCode.ToString();
             Console.WriteLine($"Status: {status}\n");
@@ -319,19 +301,17 @@ namespace DTRest
             return content;
         }
 
-        public static async Task<List<Source>> GetSources()
+        public static async Task<string> GetSources()
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tGet All Sources has invoked");
-            using HttpRequestMessage sourcesRequest = new HttpRequestMessage(HttpMethod.Get, Program.url+"/sources");
-
-            using HttpResponseMessage sourcesResponse = await HttpClient.SendAsync(sourcesRequest);
-            Console.WriteLine($"Status: {sourcesResponse.StatusCode}\n");
-            // содержимое ответа
-            Console.WriteLine("\nGet All Sources request response:");
-            List<Source> sourcesList = new List<Source>();
-            try
+            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, Program.url+"/sources");
+            using HttpResponseMessage response = await HttpClient.SendAsync(request);
+            Console.WriteLine($"Status: {response.StatusCode}\n");
+            string sourcesList = await response.Content.ReadAsStringAsync(); 
+            Console.WriteLine("\nGet All Sources request response:" + sourcesList);
+            /*try
             {
-                sourcesList = await sourcesResponse.Content.ReadFromJsonAsync<List<Source>>();
+                sourcesList = await response.Content.ReadFromJsonAsync<List<Source>>();
                 foreach (Source s in sourcesList)
                 {
                     Console.WriteLine($"Name: {s.Name}. Index: {s.Index}. Device: {s.Device}");
@@ -340,12 +320,12 @@ namespace DTRest
             catch (Exception e)
             {
                 Console.WriteLine(e);
-            }
+            }*/
             return sourcesList;
         }
 
         //public static async Task<string> UpdateSource(List<Source> sources)
-        public static async Task<string> UpdateSource()
+        public static async Task<string> UpdateSource(int sourceIndex)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tSource Changing has invoked");
             string strToSend = JsonSerializer.Serialize(Environment.upd_ndi_source);
@@ -354,7 +334,7 @@ namespace DTRest
             {
                 Method = HttpMethod.Put,
                 //RequestUri = new Uri(Program.url + $"/sources/{sources[1].Index}"),
-                RequestUri = new Uri(Program.url + $"/sources/1"),
+                RequestUri = new Uri(Program.url + $"/sources/{sourceIndex}"),
                 Content = content
             };
             using HttpResponseMessage response = await HttpClient.SendAsync(request);
@@ -369,27 +349,27 @@ namespace DTRest
             return resp;
         }
 
-        public static async Task<string> RemoveSource()
+        public static async Task<string> RemoveSource(int sourceIndex)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tRemove source");
-            using HttpRequestMessage deleteRequest = new HttpRequestMessage(HttpMethod.Delete, Program.url+"/sources/0");
-            using HttpResponseMessage deleteResponse = await HttpClient.SendAsync(deleteRequest);
-            Console.WriteLine($"Status: {deleteResponse.StatusCode}\n");
-            var contentResponse = await deleteResponse.Content.ReadAsStringAsync();
-            string resp = deleteResponse.StatusCode.ToString();
+            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Delete, Program.url + $"/sources/{sourceIndex}");
+            using HttpResponseMessage response = await HttpClient.SendAsync(request);
+            string statusCode = response.StatusCode.ToString();
+            var content = await response.Content.ReadAsStringAsync();
             // содержимое ответа
-            Console.WriteLine("\nRemove request response: " + deleteResponse);
-            return resp;
+            Console.WriteLine("\nRemove request status: " + statusCode, response.StatusCode);
+            Console.WriteLine("\nRemove request response: " + response);
+            return statusCode;
         }
 
 
         ///////////////////////////////////////////////// Presets ////////////////////////////////////////////////////////////////
 
-        public static async Task<string> CreatePreset()
+        public static async Task<string> CreatePreset(PresetRequest? presetRequest)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tCreate New Preset has invoked");
             // отправляемый объект
-            string strToSend = JsonSerializer.Serialize(Environment.preset);
+            string strToSend = JsonSerializer.Serialize(presetRequest?? Environment.preset);
             var content = new System.Net.Http.StringContent(strToSend, Encoding.UTF8, "application/json");
             var request = new HttpRequestMessage
             {
@@ -405,59 +385,15 @@ namespace DTRest
             return status;
         }
 
-        public static async Task CreatePreset2()
-        {
-            Console.WriteLine("\n\n" + DateTime.Now + "\tCreate Second Preset has invoked");
-
-            // отправляемый объект 
-           
-
-            string strToSend = JsonSerializer.Serialize(Environment.second_preset);
-            // отправляем запрос
-            //using var response = await HttpClient.PostAsync(Program.url+"/sources", content);
-            var content = new System.Net.Http.StringContent(strToSend, Encoding.UTF8, "application/json");
-            var request = new HttpRequestMessage
-            {
-                Method = HttpMethod.Post,
-                RequestUri = new Uri(Program.url+"/presets"),
-                Content = content
-            };
-            using HttpResponseMessage response = await HttpClient.SendAsync(request);
-            Console.WriteLine($"Status: {response.StatusCode}\n");
-            // содержимое ответа
-            Console.WriteLine($"\nAdd Second Preset request response: {response}");
-        }
-
-        //запрос для создания preset-а для сценария TestRecordingOneSource 
-        public static async Task<string> CreatePreset3()
-        {
-            Console.WriteLine("\n\n" + DateTime.Now + "\tCreate New Preset has invoked");
-            // отправляемый объект
-            string strToSend = JsonSerializer.Serialize(Environment.mp4_h265_aac);
-            var content = new System.Net.Http.StringContent(strToSend, Encoding.UTF8, "application/json");
-            var request = new HttpRequestMessage
-            {
-                Method = HttpMethod.Post,
-                RequestUri = new Uri(Program.url + "/presets"),
-                Content = content
-            };
-            using HttpResponseMessage response = await HttpClient.SendAsync(request);
-            string status = response.StatusCode.ToString();
-            Console.WriteLine($"Status: {response.StatusCode}\n");
-            // содержимое ответа
-            Console.WriteLine($"\nAdd New Preset request response: {response}");
-            return status;
-        }
-
-        public static async Task<string> UpdatePreset()
+        public static async Task<string> UpdatePreset(int presetIndex, PresetRequest? presetRequest)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tUpdating Preset has invoked");
-            string strToSend = JsonSerializer.Serialize(Environment.updatedPreset);
+            string strToSend = JsonSerializer.Serialize(presetRequest?? Environment.updatedPreset);
             var content = new System.Net.Http.StringContent(strToSend, Encoding.UTF8, "application/json");
             var request = new HttpRequestMessage
             {
                 Method = HttpMethod.Put,
-                RequestUri = new Uri(Program.url+"/presets/0"),
+                RequestUri = new Uri(Program.url + $"/presets/{presetIndex}"),
                 Content = content
             };
             using HttpResponseMessage response = await HttpClient.SendAsync(request);
@@ -469,10 +405,10 @@ namespace DTRest
             return status;
         }
 
-        public static async Task<string> GetPreset()
+        public static async Task<string> GetPreset(int presetIndex)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tGetting Preset with current index has invoked");
-            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, Program.url+"/presets/0");
+            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, Program.url + $"/presets/{presetIndex}");
             using HttpResponseMessage response = await HttpClient.SendAsync(request);
             Console.WriteLine($"Status: {response.StatusCode}\n");
             // содержимое ответа
@@ -482,20 +418,6 @@ namespace DTRest
             return preset;
         }
 
-        /*public static async Task<string> GetSource()
-        {
-            Console.WriteLine("\n\n" + DateTime.Now + "\tGet Source has invoked");
-            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, Program.url + "/sources/0");
-            using HttpResponseMessage response = await HttpClient.SendAsync(request);
-            string status = response.StatusCode.ToString();
-            Console.WriteLine($"Status: {status}\n");
-            // содержимое ответа
-            var content = await response.Content.ReadAsStringAsync();
-            Console.WriteLine($"Response: {response}");
-            Console.WriteLine($"\nGet Source request content: {content}");
-            return content;
-        } */
-
         public static async Task<string> GetPresets()
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tGet All Presets has invoked");
@@ -503,7 +425,7 @@ namespace DTRest
             using HttpResponseMessage response = await HttpClient.SendAsync(request);
             Console.WriteLine($"Status: {response.StatusCode}\n");
             // содержимое ответа
-            string presetsList = await response.Content.ReadAsStringAsync(); ;
+            string presetsList = await response.Content.ReadAsStringAsync(); 
             /*try
             {
                 presetsList = await response.Content.ReadAsStringAsync();
@@ -521,10 +443,10 @@ namespace DTRest
             
         }
 
-        public static async Task<string> GetEncodingContainers() 
+        public static async Task<string> GetEncodingContainers(int presetIndex) 
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tGetting Encoding Containers has invoked");
-            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, Program.url+"/presets/0/formats");
+            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, Program.url + $"/presets/{presetIndex}/formats");
             using HttpResponseMessage response = await HttpClient.SendAsync(request);
             Console.WriteLine($"Status: {response.StatusCode}\n");
             string encodingContainers = await response.Content.ReadAsStringAsync();
@@ -532,10 +454,10 @@ namespace DTRest
             return encodingContainers;
         }
 
-        public static async Task GetVideoCodecs()
+        public static async Task GetVideoCodecs(int presetIndex)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tGetting Video Codecs has invoked");
-            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, Program.url+"/presets/0/videoCodecs");
+            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, Program.url + $"/presets/{presetIndex}/videoCodecs");
             using HttpResponseMessage response = await HttpClient.SendAsync(request);
             Console.WriteLine($"Status: {response.StatusCode}\n");
             var videoCodecs = await response.Content.ReadAsStringAsync();
@@ -543,10 +465,10 @@ namespace DTRest
             Console.WriteLine($"Response: {response}");
         }
 
-        public static async Task GetAudioCodecs()
+        public static async Task GetAudioCodecs(int presetIndex)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tGetting Audio Codecs has invoked");
-            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, Program.url+"/presets/0/audioCodecs");
+            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, Program.url + $"/presets/{presetIndex}/audioCodecs");
             using HttpResponseMessage response = await HttpClient.SendAsync(request);
             Console.WriteLine($"Status: {response.StatusCode}\n");
             var videoCodecs = await response.Content.ReadAsStringAsync();
@@ -554,10 +476,10 @@ namespace DTRest
             Console.WriteLine($"Response: {response}");
         }
 
-        public static async Task GetTimecodes()
+        public static async Task GetTimecodes(int presetIndex)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tGetting Timecodes has invoked");
-            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, Program.url+"/presets/0/timecodes");
+            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, Program.url + $"/presets/{presetIndex}/timecodes");
             using HttpResponseMessage response = await HttpClient.SendAsync(request);
             Console.WriteLine($"Status: {response.StatusCode}\n");
             var content = await response.Content.ReadAsStringAsync();
@@ -565,13 +487,13 @@ namespace DTRest
             Console.WriteLine($"Response: {response}");
         }
 
-        public static async Task<string> RemovePreset()
+        public static async Task<string> RemovePreset(int presetIndex)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tDeleting Preset has invoked");
-            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Delete, Program.url+"/presets/0");
+            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Delete, Program.url + $"/presets/{presetIndex}");
             using HttpResponseMessage response = await HttpClient.SendAsync(request);
             string status = response.StatusCode.ToString();
-            Console.WriteLine($"Status: {response.StatusCode}\n");
+            Console.WriteLine($"Status: {status}\n");
             var content = await response.Content.ReadAsStringAsync();
             // содержимое ответа
             Console.WriteLine("\nRemove preset response: " + content);
@@ -580,11 +502,11 @@ namespace DTRest
 
         ///////////////////////////////////////////////// Destinations ////////////////////////////////////////////////////////////////
 
-        public static async Task<string> CreateDestination()
+        public static async Task<string> CreateDestination(DestinationRequest? destinationRequest)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tCreating New Destination  has invoked");
             // отправляемый объект 
-            string strToSend = JsonSerializer.Serialize(Environment.destination);
+            string strToSend = JsonSerializer.Serialize(destinationRequest?? Environment.destination);
             var content = new System.Net.Http.StringContent(strToSend, Encoding.UTF8, "application/json");
             var request = new HttpRequestMessage
             {
@@ -599,105 +521,56 @@ namespace DTRest
             return statusCode; 
         }
 
-        public static async Task CreateDestination2()
-        {
-            Console.WriteLine("\n\n" + DateTime.Now + "\tCreating Second Destination  has invoked");
 
-            // отправляемый объект 
-            DestinationRequest my_destination = new(
-                "my_second_destination",
-                "C:\\Users\\makho\\Videos\\DirectTake",
-                "Local File Recording",
-                null,
-                null,
-                "{source_name}-{hour}-{minute}-",
-                false,
-                "00:00:00",
-                "my_second_preset",
-                "Do nothing",
-                null);
-
-            string strToSend = JsonSerializer.Serialize(my_destination);
-            var content = new System.Net.Http.StringContent(strToSend, Encoding.UTF8, "application/json");
-            var request = new HttpRequestMessage
-            {
-                Method = HttpMethod.Post,
-                RequestUri = new Uri(Program.url+"/destinations"),
-                Content = content
-            };
-            using HttpResponseMessage response = await HttpClient.SendAsync(request);
-            Console.WriteLine($"Status: {response.StatusCode}\n");
-            // содержимое ответа
-            Console.WriteLine("\nAdd Second Destination request response:");
-            Console.WriteLine("\nContent");
-            string createDestContent = await response.Content.ReadAsStringAsync();
-            Console.WriteLine(createDestContent);
-            var preset = await response.Content.ReadAsStringAsync();
-            Console.WriteLine($"Create second destination response: {response}. Status Code: {response.StatusCode}");
-        }
-
-        public static async Task<string> CreateDestination3()
-        {
-            Console.WriteLine("\n\n" + DateTime.Now + "\tCreating New Destination  has invoked");
-            // отправляемый объект 
-            string strToSend = JsonSerializer.Serialize(Environment.destination_mp4_h265_aac);
-            var content = new System.Net.Http.StringContent(strToSend, Encoding.UTF8, "application/json");
-            var request = new HttpRequestMessage
-            {
-                Method = HttpMethod.Post,
-                RequestUri = new Uri(Program.url + "/destinations"),
-                Content = content
-            };
-            using HttpResponseMessage response = await HttpClient.SendAsync(request);
-            string statusCode = response.StatusCode.ToString();
-            Console.WriteLine($"Status code: {statusCode}\n");
-            Console.WriteLine($"Create new destination response: {response}");
-            return statusCode;
-        }
-
-        public static async Task UpdateDest()
+        public static async Task<string> UpdateDest(int destIndex, DestinationRequest? destinationRequest)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tEditing New Destination  has invoked");
-            string strToSend = JsonSerializer.Serialize(Environment.updatedDest);
+            string strToSend = JsonSerializer.Serialize(destinationRequest?? Environment.updatedDest);
             var content = new System.Net.Http.StringContent(strToSend, Encoding.UTF8, "application/json");
             var request = new HttpRequestMessage
             {
                 Method = HttpMethod.Put,
-                RequestUri = new Uri(Program.url+"/destinations/0"),
+                RequestUri = new Uri(Program.url + $"/destinations/{destIndex}"),
                 Content = content
             };
             using HttpResponseMessage response = await HttpClient.SendAsync(request);
             Console.WriteLine($"Update destination response: {response}");
+            string statusCode = response.StatusCode.ToString();
+            return statusCode;
         }
 
-        public static async Task GetOneDest()
+        public static async Task<string> GetDestination(int destIndex)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tGetting Destination has invoked");
-            using HttpRequestMessage destRequest = new HttpRequestMessage(HttpMethod.Get, Program.url+"/destinations/0/");
+            using HttpRequestMessage destRequest = new HttpRequestMessage(HttpMethod.Get, Program.url + $"/destinations/{destIndex}");
             using HttpResponseMessage destResponse = await HttpClient.SendAsync(destRequest);
             Console.WriteLine($"Status: {destResponse.StatusCode}\n");
             var dest = await destResponse.Content.ReadAsStringAsync();
             Console.WriteLine("\nGetting Destination response:" + dest);
+            return dest;
         }
-
-        public static async Task GetAllDest()
+        
+        public static async Task<string> GetDestinations()
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tGetting All Destinations has invoked");
             using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, Program.url+"/destinations/");
             using HttpResponseMessage response = await HttpClient.SendAsync(request);
             Console.WriteLine($"Status: {response.StatusCode}\n");
             Console.WriteLine($"\nGetting All Destinations response: {response}");
+            string destList = await response.Content.ReadAsStringAsync();
+            return destList;
         }
 
-        public static async Task DeleteDest()
+        public static async Task<string> RemoveDest(int destIndex)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tDeleting Destination has invoked");
-            using HttpRequestMessage deleteDestRequest = new HttpRequestMessage(HttpMethod.Delete, Program.url+"/destinations/0");
-            using HttpResponseMessage deleteDestResponse = await HttpClient.SendAsync(deleteDestRequest);
-            Console.WriteLine($"Status: {deleteDestResponse.StatusCode}\n");
-            var contentResponse = await deleteDestResponse.Content.ReadAsStringAsync();
-            // содержимое ответа
-            Console.WriteLine("\nRemove preset response: " + contentResponse);
+            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Delete, Program.url + $"/destinations/{destIndex}");
+            using HttpResponseMessage response = await HttpClient.SendAsync(request);
+            string statusCode = response.StatusCode.ToString();
+            var content = await response.Content.ReadAsStringAsync();
+            Console.WriteLine($"Status:" + statusCode);
+            Console.WriteLine("\nRemove preset response: " + content);
+            return statusCode;
         }
 
 
@@ -714,26 +587,16 @@ namespace DTRest
             Console.WriteLine("\nAll Channels request response: " + allChannelsContent);
         }
 
-        public static async Task<string> SetSourceForChannel()
+        public static async Task<string> SetSourceForChannel(int sourceIndex, string sourceName)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tSetting Source for Channel has invoked");
-            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Put, Program.url+"/channels/0/set-source/webcam_source");
+            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Put, Program.url+$"/channels/{sourceIndex}/set-source/{sourceName}");
             using HttpResponseMessage response = await HttpClient.SendAsync(request);
             string statusCode = response.StatusCode.ToString();
             Console.WriteLine($"Status: {statusCode}\n");
             var contentResponse = await response.Content.ReadAsStringAsync();
             Console.WriteLine("\nSet source request response: " + contentResponse);
             return statusCode;
-        }
-
-        public static async Task SetSourceForChannel2()
-        {
-            Console.WriteLine("\n\n" + DateTime.Now + "\tSetting VT Source for Channel has invoked");
-            using HttpRequestMessage setSourceForChannelRequest = new HttpRequestMessage(HttpMethod.Put, Program.url+"/channels/1/set-source/VT_source");
-            using HttpResponseMessage setSourceForChannelResponse = await HttpClient.SendAsync(setSourceForChannelRequest);
-            Console.WriteLine($"Status: {setSourceForChannelResponse.StatusCode}\n");
-            var contentResponse = await setSourceForChannelResponse.Content.ReadAsStringAsync();
-            Console.WriteLine("\nSet VT source request response: " + contentResponse);
         }
 
         public static async Task RemoveSourceFromChannel()
@@ -782,10 +645,10 @@ namespace DTRest
             Console.WriteLine($"\nGet preview source request response: {response}");
         }
 
-        public static async Task<string> AddDestToChannel()
+        public static async Task<string> AddDestToChannel(int destIndex, string destName)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tAdding Destination to Channel has invoked");
-            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Put, Program.url+ "/channels/0/add-dest/destination_mp4_h265_aac");
+            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Put, Program.url + $"/channels/{destIndex}/add-dest/{destName}");
             using HttpResponseMessage response = await HttpClient.SendAsync(request);
             string statusCode = response.StatusCode.ToString();
             Console.WriteLine($"Status: {statusCode}\n");
@@ -814,10 +677,10 @@ namespace DTRest
             Console.WriteLine("\nDeleting channel destination request response: " + responseContent);
         }
 
-        public static async Task<string> StartRecord()
+        public static async Task<string> StartRecord(int sourceIndex)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tStarting Recording has invoked");
-            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Put, Program.url+"/channels/0/rec-start");
+            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Put, Program.url + $"/channels/{sourceIndex}/rec-start");
             HttpResponseMessage response = await HttpClient.SendAsync(request);
             string statusCode = response.StatusCode.ToString();
             Console.WriteLine($"Status: {statusCode}\n");
@@ -836,10 +699,10 @@ namespace DTRest
             Console.WriteLine("\nPausing record response: " + pauseResponseContent);
         }
 
-        public static async Task<string> StopRecord()
+        public static async Task<string> StopRecord(int sourceIndex)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tStoping Recording has invoked");
-            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Put, Program.url+"/channels/0/rec-stop");
+            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Put, Program.url + $"/channels/{sourceIndex}/rec-stop");
             using HttpResponseMessage response = await HttpClient.SendAsync(request);
             string statusCode = response.StatusCode.ToString();
             Console.WriteLine($"Status: {statusCode}\n");
@@ -848,14 +711,16 @@ namespace DTRest
             return statusCode;
         }
 
-        public static async Task EnableInSync()
+        public static async Task<string> EnableInSync(int channel_index)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tEnabling in Sync first source has invoked");
-            using HttpRequestMessage enableInSyncRequest = new HttpRequestMessage(HttpMethod.Put, Program.url+"/channels/0/sync-on");
-            using HttpResponseMessage enableInSyncResponse = await HttpClient.SendAsync(enableInSyncRequest);
-            Console.WriteLine($"Status: {enableInSyncResponse.StatusCode}\n");
-            var enableInSyncResponseContent = await enableInSyncResponse.Content.ReadAsStringAsync();
-            Console.WriteLine("\nEnabling in sync first channel response: " + enableInSyncResponseContent);
+            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Put, Program.url + $"/channels/{channel_index}/sync-on");
+            using HttpResponseMessage response = await HttpClient.SendAsync(request);
+            string statusCode = response.StatusCode.ToString();
+            var content = await response.Content.ReadAsStringAsync();
+            Console.WriteLine("\nEnabling channel in sync status: " + statusCode);
+            Console.WriteLine("\nEnabling channel in sync response: " + content);
+            return statusCode;
         }
 
         public static async Task EnableInSync2()
@@ -878,34 +743,106 @@ namespace DTRest
             Console.WriteLine("\nDisabling in sync second channel response: " + disableInSyncResponseContent);
         }
 
-        public static async Task SyncRecStart()
+        public static async Task<string> SyncRecStart()
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tStarting Sync Record has invoked");
-            using HttpRequestMessage syncRecStartRequest = new HttpRequestMessage(HttpMethod.Put, Program.url+"/channels/sync-rec-start");
-            using HttpResponseMessage syncRecStartResponse = await HttpClient.SendAsync(syncRecStartRequest);
-            Console.WriteLine($"Status: {syncRecStartResponse.StatusCode}\n");
-            var syncRecStartResponseContent = await syncRecStartResponse.Content.ReadAsStringAsync();
-            Console.WriteLine("\nStarting sync record response: " + syncRecStartResponseContent);
+            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Put, Program.url+"/channels/sync-rec-start");
+            using HttpResponseMessage response = await HttpClient.SendAsync(request);
+            string statusCode = response.StatusCode.ToString();
+            var content = await response.Content.ReadAsStringAsync();
+            Console.WriteLine("\nStarting sync record status: " + statusCode);
+            Console.WriteLine("\nStarting sync record response: " + content);
+            return statusCode;
         }
 
-        public static async Task SyncRecPause()
+        public static async Task<string> SyncRecPause()
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tPausing Sync Record has invoked");
-            using HttpRequestMessage syncRecPauseRequest = new HttpRequestMessage(HttpMethod.Put, Program.url+"/channels/sync-rec-pause");
-            using HttpResponseMessage syncRecPauseResponse = await HttpClient.SendAsync(syncRecPauseRequest);
-            Console.WriteLine($"Status: {syncRecPauseResponse.StatusCode}\n");
-            var syncRecPauseResponseContent = await syncRecPauseResponse.Content.ReadAsStringAsync();
-            Console.WriteLine("\nPausing sync record response: " + syncRecPauseResponseContent);
+            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Put, Program.url+"/channels/sync-rec-pause");
+            using HttpResponseMessage response = await HttpClient.SendAsync(request);
+            string statusCode = response.StatusCode.ToString();
+            var content = await response.Content.ReadAsStringAsync();
+            Console.WriteLine("\nPausing sync record status: " + statusCode);
+            Console.WriteLine("\nPausing sync record response: " + content);
+            return statusCode;
         }
 
-        public static async Task SyncRecStop()
+        public static async Task<string> SyncRecStop()
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tStoping Sync Record has invoked");
-            using HttpRequestMessage syncRecStopRequest = new HttpRequestMessage(HttpMethod.Put, Program.url+"/channels/sync-rec-stop");
-            using HttpResponseMessage syncRecStopResponse = await HttpClient.SendAsync(syncRecStopRequest);
-            Console.WriteLine($"Status: {syncRecStopResponse.StatusCode}\n");
-            var syncRecStopResponseContent = await syncRecStopResponse.Content.ReadAsStringAsync();
-            Console.WriteLine("\nStoping sync record response: " + syncRecStopResponseContent);
+            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Put, Program.url+"/channels/sync-rec-stop");
+            using HttpResponseMessage response = await HttpClient.SendAsync(request);
+            string statusCode = response.StatusCode.ToString();
+            var content = await response.Content.ReadAsStringAsync();
+            Console.WriteLine("\nStoping sync record status: " + statusCode);
+            Console.WriteLine("\nStoping sync record response: " + content);
+            return statusCode;
+        }
+
+
+        public static async Task ClearAllEntities()
+        {
+
+            bool result = false;
+
+            try
+            {
+                string sources = await RestApiMethods.GetSources();
+                List<Source>? sourcesList = JsonSerializer.Deserialize<List<Source>>(sources);
+                for (int i = 0; i < sourcesList.Count; i++)
+                {
+                    await RestApiMethods.RemoveSource(0);
+                }
+
+                string dests = await RestApiMethods.GetDestinations();
+                List<Destination>? destList = JsonSerializer.Deserialize<List<Destination>>(dests);
+                for (int i = 0; i < destList.Count; i++)
+                {
+                    await RestApiMethods.RemoveDest(0);
+                }
+
+                string presets = await RestApiMethods.GetPresets();
+                List<Preset>? presetsList = JsonSerializer.Deserialize<List<Preset>>(presets);
+                for (int i = 0; i < presetsList.Count; i++)
+                {
+                    await RestApiMethods.RemovePreset(0);
+                }
+
+                string conversionConfig = await RestApiMethods.GetConversionConfig();
+                try
+                {
+                    ConversionSettings? convConfig = JsonSerializer.Deserialize<ConversionSettings>(conversionConfig);
+                    if (convConfig.IsEnabled = true)
+                    {
+                        await RestApiMethods.SetConversionSettings(Environment.defaultConversionConfig);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Something went wrong:" + ex.Message);
+                }
+
+                string s = await RestApiMethods.GetScheduleInfo();
+                try
+                {
+                    ScheduleRequest schedule = JsonSerializer.Deserialize<ScheduleRequest>(s);
+                    if (schedule.IsEnabled = true)
+                    {
+                        await RestApiMethods.SetScheduleParameters(Environment.scheduleDefault);
+                    }
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine("Something went wrong:" + e.Message);
+                }
+                result = true;
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine("Something went wrong:" + e.Message);
+            }
+
+
         }
     }
 }

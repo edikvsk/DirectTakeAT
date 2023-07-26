@@ -9,11 +9,19 @@ using System.Net.Http.Json;
 using Newtonsoft.Json;
 using System.Text.Json;
 using JsonSerializer = System.Text.Json.JsonSerializer;
+using Xunit.Abstractions;
 
 namespace DTRest.Tests
 {
     public class DevicesTests
     {
+        private readonly ITestOutputHelper output;
+
+        public DevicesTests(ITestOutputHelper output)
+        {
+            this.output = output;
+        }
+
         [Fact]
         public async void GetAudioDevices()
         {
@@ -33,6 +41,7 @@ namespace DTRest.Tests
             {
                 List<Device>? audioDevices = JsonSerializer.Deserialize<List<Device>>(audioDev);
                 isTypeEqual = true;
+                output.WriteLine("Audio Devices list: " + audioDev);
             }
 
             catch (Exception e)
@@ -61,6 +70,7 @@ namespace DTRest.Tests
             {
                 List<Device>? videoDevices = JsonSerializer.Deserialize<List<Device>>(videoDev);
                 isTypeEqual = true;
+                output.WriteLine("Video Devices list: " + videoDev);
             }
 
             catch (Exception e)

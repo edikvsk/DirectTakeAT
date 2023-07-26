@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace DTRest.Models
 {
-    internal class DestinationRequest
+    public class DestinationRequest
     {
         public DestinationRequest(string _name, string _location, string _type, string _url, string _streamkey, string _namingtemplate, bool _overwriteexistingfiles,
             string _splitintervalstring, string _presetname, string _postcapturingaction, string _postcapturingactiontarget)
@@ -23,6 +23,7 @@ namespace DTRest.Models
             PostCapturingAction = _postcapturingaction;
             PostCapturingActionTarget = _postcapturingactiontarget;
         }
+        public DestinationRequest() { }
         public string Name { get; set; }
         public string Location { get; set; }
         public string Type { get; set; }

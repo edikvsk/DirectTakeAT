@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace DTRest.Models
 {
-    internal class ProjectRequest
+    public class ProjectRequest
     {
         public ProjectRequest(string _path)
         {

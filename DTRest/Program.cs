@@ -7,6 +7,7 @@ using System.Text.Json.Serialization;
 using System.Threading;
 using DTRest.Models;
 
+
 namespace DTRest
 {
 
@@ -22,80 +23,85 @@ namespace DTRest
             List<Device> videoDev = new List<Device>();
             List<Source> sourcesList = new List<Source>();
 
-            httpClient.DefaultRequestHeaders.Add("Authorization", "Bearer perm:edb98000-3f93-4a24-b983-1b84f530fea1");
-
+            //httpClient.DefaultRequestHeaders.Add("Authorization", "Bearer perm:edb98000-3f93-4a24-b983-1b84f530fea1");
+            httpClient.DefaultRequestHeaders.Add("Authorization", "Bearer perm:411b1b7d-2971-42a9-9a0f-9a4503cbe6a9"); 
             RestApiMethods restApiMethods = new RestApiMethods(httpClient);
 
             ///////////////////////////////////////////////// Вызовы методов ////////////////////////////////////////////////////////////////
-            await RestApiMethods.AppState();
+            //await RestApiMethods.AppState();
+
             //stateContent = await RestApiMethods.AppState();
             //videoDev =
-            await RestApiMethods.GetVideoDevices();
-            await RestApiMethods.GetAudioDevices();
-            await RestApiMethods.CreateNewSource();
-            await RestApiMethods.CreateNDISource();
-            await RestApiMethods.GetSource();
+            //await RestApiMethods.GetVideoDevices();
+            //await RestApiMethods.GetAudioDevices();
+            //await RestApiMethods.CreateNewSource(Environment.source);
+            //await RestApiMethods.CreateNDISource();
+            //await RestApiMethods.GetSource();
             //sourcesList = await RestApiMethods.GetSources();
-            Thread.Sleep(3000);
+            //Thread.Sleep(3000);
             //await RestApiMethods.UpdateSource();
             //await RestApiMethods.RemoveSource();
-            await RestApiMethods.CreatePreset();
-            await RestApiMethods.CreatePreset2();
-            await RestApiMethods.CreatePreset3();
+            //await RestApiMethods.CreatePreset(Environment.mp4_h265_aac);
+            //await RestApiMethods.CreatePreset2();
+            //await RestApiMethods.CreatePreset3();
             //await RestApiMethods.UpdatePreset();
-            await RestApiMethods.GetPreset();
-            await RestApiMethods.GetPresets();
-            await RestApiMethods.GetEncodingContainers();
-            await RestApiMethods.GetVideoCodecs();
-            await RestApiMethods.GetAudioCodecs();
-            await RestApiMethods.GetTimecodes();
+            //await RestApiMethods.GetPreset();
+            //await RestApiMethods.GetPresets();
+            //await RestApiMethods.GetEncodingContainers();
+            //await RestApiMethods.GetVideoCodecs();
+            //await RestApiMethods.GetAudioCodecs();
+            //await RestApiMethods.GetTimecodes();
             //await RestApiMethods.DeletePreset();
-            await RestApiMethods.CreateDestination();
-            await RestApiMethods.CreateDestination2();
-            await RestApiMethods.UpdateDest();
+            //await RestApiMethods.CreateDestination(Environment.destUdpHevcAac);
+            //await RestApiMethods.CreateDestination(Environment.destination_mp4_h265_aac); 
+            //await RestApiMethods.ClearAllEntities();
+            //await RestApiMethods.UpdateDest();
             //await RestApiMethods.GetOneDest();
             //await RestApiMethods.GetAllDest();
             //await RestApiMethods.DeleteDest();
             //await RestApiMethods.GetAllChannels();
-            await RestApiMethods.SetSourceForChannel();
+            //await RestApiMethods.SetSourceForChannel();
             //await RestApiMethods.SetSourceForChannel2();
             //await RestApiMethods.GetPreview();
             //await RestApiMethods.AddDestToChannel();
             //await RestApiMethods.AddDestToChannel2();
             //await RestApiMethods.DeleteDestinationFromChannel();
-            //await RestApiMethods.StartRecord();
-            Thread.Sleep(5000);
-            await RestApiMethods.PauseRecord();
-            await RestApiMethods.StopRecord();
+            //await RestApiMethods.StartRecord(1);
+            //Thread.Sleep(5000);
+            //await RestApiMethods.PauseRecord();
+            //await RestApiMethods.StopRecord();
             //await RestApiMethods.EnableInSync();
             //await RestApiMethods.EnableInSync2();
             //await RestApiMethods.DisableInSync();
             //await RestApiMethods.RemoveSourceFromChannel();
-            await RestApiMethods.GetConversionSettings();
-            await RestApiMethods.SetConversionSettings();
-            await RestApiMethods.SyncRecStart();
-            Thread.Sleep(5000);
-            await RestApiMethods.SyncRecPause();
-            Thread.Sleep(3000);
-            await RestApiMethods.SyncRecStart();
-            Thread.Sleep(5000);
-            await RestApiMethods.SyncRecStop();
-            await RestApiMethods.GetSyncRecInfo();
-            await RestApiMethods.GetConversionConfig();
-            await RestApiMethods.GetPreferences();
-            await RestApiMethods.UpdatePreferences();
-            await RestApiMethods.GetCurrentRecources();
-            await RestApiMethods.GetChannelStat();
-            await RestApiMethods.SetGridSize();
-            await RestApiMethods.GetScheduleInfo();
-            await RestApiMethods.SetScheduleParameters();
-            await RestApiMethods.SaveProject();
-            await RestApiMethods.StartProject();
-            await RestApiMethods.LoadProject();
-            Thread.Sleep(5000);
-            await RestApiMethods.GetMessageState();
-            Thread.Sleep(5000);
-            await RestApiMethods.TakeAction();
+            //await RestApiMethods.GetConversionSettings();
+            //await RestApiMethods.SetConversionSettings();
+            //await RestApiMethods.SyncRecStart();
+            //Thread.Sleep(5000);
+            //await RestApiMethods.SyncRecPause();
+            //Thread.Sleep(3000);
+            // await RestApiMethods.SyncRecStart();
+            // Thread.Sleep(5000);
+            //await RestApiMethods.SyncRecStop();
+            //await RestApiMethods.GetSyncRecInfo();
+            //await RestApiMethods.GetConversionConfig();
+            //await RestApiMethods.ClearAllEntities();
+            //await RestApiMethods.GetPreferences();
+            //await RestApiMethods.UpdatePreferences();
+            //await RestApiMethods.GetCurrentRecources();
+            //await RestApiMethods.GetChannelStat();
+            //await RestApiMethods.SetGridSize();
+            //await RestApiMethods.GetScheduleInfo();
+            //await RestApiMethods.SetScheduleParameters();
+            //await RestApiMethods.SaveProject();
+            //await RestApiMethods.StartProject();
+            //await RestApiMethods.LoadProject();
+            //Thread.Sleep(5000);
+            //await RestApiMethods.GetMessageState();
+            //Thread.Sleep(5000);
+            //await RestApiMethods.TakeAction();
+            await RestApiMethods.ClearAllEntities();
+ 
         }
     }
 }

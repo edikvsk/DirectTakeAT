@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace DTRest.Models
 {
-    internal class Preferences
+    public class Preferences
     {
         public Preferences(bool _openasync, bool _startatstarup, bool _alwaysshowaudiometers, bool _alwaysshowstatistics, bool _previewstretch,
             bool _loadlastsession, int _previewrefresh, string _logfolder)

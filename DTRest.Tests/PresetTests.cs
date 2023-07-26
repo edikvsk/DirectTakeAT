@@ -21,7 +21,7 @@ namespace DTRest.Tests
             this.output = output;
         }
 
-        [Fact, TestPriority(2)]
+        [Fact]
         public async void CreatePreset()
         {
             // Arrange
@@ -32,12 +32,14 @@ namespace DTRest.Tests
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
             // Act
-            string result = await RestApiMethods.CreatePreset();
+            string result = await RestApiMethods.CreatePreset(Environment.second_preset);
             // Assert
             Assert.Equal("OK", result);
+            output.WriteLine("Result: " + result);
+            await Utils.ClearAllEntities();
         }
 
-        [Fact, TestPriority(3)]
+        [Fact]
         public async void GetPreset()
         {
             // Arrange
@@ -48,24 +50,26 @@ namespace DTRest.Tests
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
             // Act
-            string result = await RestApiMethods.GetPreset();
-            // Assert
+            string resultAddingPreset = await RestApiMethods.CreatePreset(Environment.second_preset);
+            string resultGettingPreset = await RestApiMethods.GetPreset(0);
             bool isTypeEqual = false;
             try
             {
-                PresetRequest? preset = JsonSerializer.Deserialize<PresetRequest>(result);
+                PresetRequest? preset = JsonSerializer.Deserialize<PresetRequest>(resultGettingPreset);
                 isTypeEqual = true;
+                output.WriteLine("Preset: " + resultGettingPreset);
             }
 
-            catch (Exception e)
+            catch (Exception ex)
             {
-                Console.WriteLine(e);
+                output.WriteLine(ex.Message);
             }
-
+            // Assert
             Assert.True(isTypeEqual);
+            await Utils.ClearAllEntities();
         }
 
-        [Fact, TestPriority(4)]
+        [Fact]
         public async void GetEncodingContainers()
         {
             // Arrange
@@ -76,6 +80,7 @@ namespace DTRest.Tests
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
             // Act
+            string resultAddingPreset = await RestApiMethods.CreatePreset(Environment.my_preset);
             var containers = new string[] {"MPEG Program Stream",
             "MPEG Transport Stream",
             "MP4 (MPEG-4 Part 14)",
@@ -87,19 +92,21 @@ namespace DTRest.Tests
             "ASF (Advanced / Active Streaming Format)",
             "AVI (Audio Video Interleaved)",
             "MKV (Matroska)" };
-            string result = await RestApiMethods.GetEncodingContainers();
-            // Assert
+            string result = await RestApiMethods.GetEncodingContainers(0);
             bool isEqual = false;
             try
             {
                 string[] encodingContainers = JsonSerializer.Deserialize<string[]>(result);
                 isEqual = Enumerable.SequenceEqual(containers, encodingContainers);
+                output.WriteLine("Your available containers: " + result);
             }
             catch (Exception e) 
             {
-                output.WriteLine($"{e.Message} + getting encoding containers: " + result);
+                output.WriteLine(e.Message);
             }
+            // Assert
             Assert.True(isEqual);
+            await Utils.ClearAllEntities();
         }
 
         [Fact]
@@ -113,9 +120,9 @@ namespace DTRest.Tests
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
             // Act
+            string resultAddingPreset = await RestApiMethods.CreatePreset(Environment.aviMjpegOggVorbis);
+            string resultAddingPreset2 = await RestApiMethods.CreatePreset(Environment.aviMpeg1Atsc52a);
             string result = await RestApiMethods.GetPresets();
-   
-            // Assert
             bool isTypeEqual = false;
             try
             {
@@ -127,9 +134,11 @@ namespace DTRest.Tests
             catch (Exception e)
             {
                 output.WriteLine($"{e.Message} + getting all presets: " + result);
-                Console.WriteLine("Get preset error: "+e);
+                Console.WriteLine("Get preset error: " + e);
             }
+            // Assert
             Assert.True(isTypeEqual);
+            await RestApiMethods.ClearAllEntities();
         }
 
         [Fact]
@@ -142,16 +151,13 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
-            //List<Preset> presets = await RestApiMethods.GetPresets();
-            //int count = sources.Count();
-            //if (count == 0)
-            //{
-            //    await RestApiMethods.CreatePreset();
-            //}
             // Act
-            string result = await RestApiMethods.UpdatePreset();
+            string resultAddingPreset = await RestApiMethods.CreatePreset(Environment.my_preset);
+            string result = await RestApiMethods.UpdatePreset(0, Environment.my_updated_preset);
             // Assert
             Assert.Equal("OK", result);
+            output.WriteLine("Result: " + result);
+            await Utils.ClearAllEntities();
         }
 
         [Fact]
@@ -165,9 +171,12 @@ namespace DTRest.Tests
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
             // Act
-            string result = await RestApiMethods.RemovePreset();
+            string resultAddingPreset = await RestApiMethods.CreatePreset(Environment.my_preset);
+            string result = await RestApiMethods.RemovePreset(0);
             // Assert
             Assert.Equal("OK", result);
+            output.WriteLine("Result: " + result);
+            await Utils.ClearAllEntities();
         }
 
     }

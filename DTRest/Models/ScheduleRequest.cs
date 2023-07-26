@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace DTRest.Models
 {
-    internal class ScheduleRequest
+    public class ScheduleRequest
     {
         public ScheduleRequest(bool _isenabled, string _starttime, string _stoptime, string _scheduletype)
         {
@@ -15,6 +15,7 @@ namespace DTRest.Models
             StopTime = _stoptime;
             ScheduleType = _scheduletype;
         }
+        public ScheduleRequest() { }
         public bool IsEnabled { get; set; }
         public string StartTime { get; set; }
         public string StopTime { get; set; }

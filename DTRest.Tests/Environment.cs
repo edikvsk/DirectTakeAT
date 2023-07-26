@@ -3,12 +3,802 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using DTRest.Models;
 
 namespace DTRest.Tests
 {
     internal class Environment
     {
-        internal static string token = "Bearer perm:edb98000-3f93-4a24-b983-1b84f530fea1";
+        //internal static string token = "Bearer perm:edb98000-3f93-4a24-b983-1b84f530fea1";
+        internal static string token = "Bearer perm:411b1b7d-2971-42a9-9a0f-9a4503cbe6a9";
         internal static HttpClient httpClient;
+
+        /////////////////////////////////////////////////// Sources ////////////////////////////////////////////////////////////////
+        internal static SourceRequest logitech_brio_source { get; set; } = new(
+                "0",
+                new Device(2, 1, "PC Sounds (Loopback)"),
+                null,
+                "HD720-60p MJPG 1280x720@60.00p 16:9",
+                null,
+                0,
+                null,
+                "logitech_brio_source",
+                new Device(0, 8, "Logitech BRIO"));
+
+        internal static SourceRequest mplink_source { get; set; } = new(
+                "0",
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "mplink_source",
+                new Device(18, 0, "mp://mplaylist"));
+
+        internal static SourceRequest youtubeSource { get; set; } = new(
+                "0",
+                null,
+                null,
+                null,
+                null,
+                5,
+                "https://www.youtube.com/watch?v=Uv5uS92DUHQ",
+                "youtubeSource",
+                new Device(18, 0, "Network Stream"));
+        
+
+        /////////////////////////////////////////////////// Presets ////////////////////////////////////////////////////////////////
+
+
+        internal static PresetRequest mp4_h265_aac { get; set; } = new(
+                "mp4_h265_aac",
+                "Local File Recording",
+                "MP4 (MPEG-4 Part 14)",
+                "AMD AMF H.265 (HEVC) Encoder",
+                "AAC (Advanced Audio Coding)",
+                "10M",
+                null,
+                timecode,
+                "00:00:00:00",
+                "format='mp4' start_timecode='auto' video::codec='hevc_amf' video::b='10M' audio::codec='aac' audio::profile='aac_main'"
+                );
+
+        internal static PresetRequest mxfMpeg2PCM16 { get; set; } = new(
+                "mxfMpeg2PCM16",
+                "Local File Recording",
+                "MXF (Material eXchange Format)",
+                "MPEG-2 Video",
+                "(Uncompressed) PCM signed 16-bit little-endian",
+                "15M",
+                "30",
+                timecode,
+                "00:00:00:00",
+                "format='mxf' start_timecode='auto' video::codec='mpeg2video' video::b='15M' video::threads='4' video::g='30' audio::codec='pcm_s16le' audio::ar='48000'"
+                );
+
+        internal static PresetRequest mpegtsMpeg2Mp2 { get; set; } = new(
+                "mpegtsMpeg2Mp2",
+                "Local File Recording",
+                "MPEG Transport Stream",
+                "MPEG-2 Video",
+                "MP2 (MPEG audio layer 2)",
+                "10M",
+                null,
+                timecode,
+                "00:00:00:00",
+                "format='mpegts' start_timecode='auto' video::codec='mpeg2video' video::b='10M' audio::codec='mp2'"
+                );
+
+           internal static PresetRequest movRawvideoPcm32 { get; set; } = new(
+           "my_preset",
+           "Local File Recording",
+           "MOV (QuickTime File Format)",
+           "Uncompressed 4:2:2 8bit",
+           "(Uncompressed) PCM signed 32-bit little-endian",
+           null,
+           null,
+           timecode,
+           "00:00:00:00",
+           "format = 'mov' start_timecode = 'auto' video::codec = 'rawvideo' video::tag = '2yuv' audio::codec = 'pcm_s32le'"
+           );
+
+        internal static PresetRequest mkvMpeg4Aac { get; set; } = new(
+           "mkvMpeg4Aac",
+           "Local File Recording",
+           "MKV (Matroska)",
+           "MPEG-4 part 2 Video",
+           "AAC (Advanced Audio Coding)",
+           "5M",
+           null,
+           timecode,
+           "00:00:00:00",
+           "format='matroska' start_timecode='auto' video::codec='mpeg4' video::b='5M' audio::codec='aac'"
+           );
+
+
+        internal static PresetRequest aviMpeg1Atsc52a { get; set; } = new(
+           "aviMpeg1Atsc52a",
+           "Local File Recording",
+           "AVI (Audio Video Interleaved)",
+           "MPEG-1 Video",
+           "ATSC A/52A (AC-3)",
+           "5M",
+           null,
+           timecode,
+           "00:00:00:00",
+           "format='avi' start_timecode='auto' video::codec='mpeg1video' video::b='5M' audio::codec='ac3'"
+           );
+
+        internal static PresetRequest aviMjpegOggVorbis { get; set; } = new(
+           "aviMjpegOggVorbis",
+           "Local File Recording",
+           "AVI (Audio Video Interleaved)",
+           "MJPEG (Motion JPEG)",
+           "Ogg Vorbis",
+           null,
+           null,
+           timecode,
+           "00:00:00:00",
+           "format='avi' start_timecode='auto' video::codec='mjpeg' audio::codec='libvorbis'"
+           );
+
+        internal static PresetRequest mkvDvcproAac { get; set; } = new(
+           "mkvDvcproAac",
+           "Local File Recording",
+           "MKV (Matroska)",
+           "DV Video / DVCPRO-H",
+           "MP2 (MPEG audio layer 2)",
+           null,
+           null,
+           timecode,
+           "00:00:00:00",
+           "format='matroska' start_timecode='auto' video::codec='dvvideo' video::dv_format='dvsd' audio::codec='mp2'"
+           );
+
+        internal static PresetRequest mkvQuicksynch264Atsc { get; set; } = new(
+           "mkvQuicksynch264Atsc",
+           "Local File Recording",
+           "MKV (Matroska)",
+           "Intel QuickSync SW H.264 Encoder",
+           "ATSC A/52A (AC-3) Fixed",
+           null,
+           null,
+           timecode,
+           "00:00:00:00",
+           "format='matroska' start_timecode='auto' video::codec='q264sw' video::qs_impl='MFX_IMPL_SOFTWARE' video::qs_version=' 0.    0' audio::codec='ac3_fixed' audio::profile='dts'"
+           );
+
+        internal static PresetRequest mkvCiscoh264Pcms32 { get; set; } = new(
+           "mkvCiscoh264Pcms32",
+           "Local File Recording",
+           "MKV (Matroska)",
+           "Cisco OpenH264 Encoder",
+           "(Uncompressed) PCM signed 32-bit little-endian",
+           null,
+           null,
+           timecode,
+           "00:00:00:00",
+           "format='matroska' start_timecode='auto' video::codec='libopenh264' audio::codec='pcm_s32le'"
+           );
+
+        internal static PresetRequest aviWmvMp2 { get; set; } = new(
+           "aviWmvMp2",
+           "Local File Recording",
+           "AVI (Audio Video Interleaved)",
+           "Windows Media Video 8",
+           "MP2 (MPEG audio layer 2)",
+           null,
+           null,
+           timecode,
+           "00:00:00:00",
+           "format='avi' start_timecode='auto' video::codec='wmv2' audio::codec='mp2'"
+           );
+
+        internal static PresetRequest mxfmpeg2UseEmbeddedTimecode { get; set; } = new(
+           "mxfmpeg2UseEmbeddedTimecode",
+           "Local File Recording",
+           "MXF (Material eXchange Format)",
+           "MPEG-2 Video",
+           "(Uncompressed) PCM signed 16-bit little-endian",
+           "5M",
+           null,
+           timecode,
+           "00:00:00:00",
+           "format='mxf' start_timecode='auto' video::codec='mpeg2video' video::b='5M' video::threads='4' audio::codec='pcm_s16le' audio::ar='48000'"
+           );
+
+        internal static PresetRequest mp4HevcTimecodeSystemTime { get; set; } = new(
+           "mp4HevcTimecodeSystemTime",
+           "Local File Recording",
+           "MP4 (MPEG-4 Part 14",
+           "AMD AMF H.265 (HEVC) Encoder",
+           "AAC (Advanced Audio Coding)",
+           "15M",
+           null,
+           timecodeLocalTime,
+           "00:00:00:00",
+           "format='mp4' start_timecode='local_time' video::codec='hevc_amf' video::b='15M' audio::codec='aac' audio::profile='aac_main'"
+           );
+
+        internal static PresetRequest movH264TimecodeManual { get; set; } = new(
+           "movH264TimecodeManual",
+           "Local File Recording",
+           "MOV (QuickTime File Format)",
+           "AMD AMF H.264 Encoder",
+           "AAC (Advanced Audio Coding)",
+           null,
+           null,
+           timecodeManual,
+           "00:00:00:00",
+           "format='mov' start_timecode='00:00:00:00' video::codec='h264_amf' audio::codec='aac' audio::profile='aac_main'"
+           );
+
+        internal static PresetRequest mp4H265TimecodeDisable { get; set; } = new(
+           "mp4H265TimecodeDisable",
+           "Local File Recording",
+           "MP4 (MPEG-4 Part 14)",
+           "AMD AMF H.265 (HEVC) Encoder",
+           "AAC (Advanced Audio Coding)",
+           null,
+           null,
+           timecodeDisabled,
+           "00:00:00:00",
+           "format='mp4' start_timecode='disabled' video::codec='hevc_amf' audio::codec='aac' audio::profile='aac_main'"
+           );
+
+        internal static PresetRequest udpHevcAac { get; set; } = new(
+                "udpHevcAac",
+                "Network Streaming",
+                "UDP Streaming",
+                "AMD AMF H.265 (HEVC) Encoder",
+                "AAC (Advanced Audio Coding)",
+                null,
+                null,
+                timecode,
+                "00:00:00:00",
+                "format='mpegts' protocol='udp://' start_timecode='auto' video::codec='hevc_amf' audio::codec='aac' audio::profile='aac_main'"
+                );
+
+        internal static PresetRequest hlsHevcAtsc { get; set; } = new(
+                "hlsHevcAtsc",
+                "Network Streaming",
+                "Apple HTTP Live Streaming",
+                "AMD AMF H.265 (HEVC) Encoder",
+                "ATSC A/52A (AC-3)",
+                "15M",
+                null,
+                timecode,
+                "00:00:00:00",
+                "format='hls' start_timecode='auto' video::codec='hevc_amf' video::b='15M' audio::codec='ac3'"
+                );
+        
+        internal static PresetRequest rtmpH264Mp3 { get; set; } = new(
+                "rtmpH264Mp3",
+                "Network Streaming",
+                "RTMP Streaming",
+                "AMD AMF H.264 Encoder",
+                "MP3 Lame (MPEG audio layer 3)",
+                null,
+                null,
+                timecode,
+                "00:00:00:00",
+                "format='flv' protocol='rtmp://' merge_tracks='true' start_timecode='auto' video::codec='h264_amf' audio::codec='libmp3lame' audio::ar='44100'"
+                );
+
+
+        ////////////////////////////////////////////////////// Destinations ///////////////////////////////////////////////////////
+
+        internal static DestinationRequest destination_mp4_h265_aac { get; set; } = new(
+                "destination_mp4_h265_aac",
+                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                "Local File Recording",
+                null,
+                null,
+                "{source_name}-{destination_name}",
+                false,
+                "00:00:00",
+                "mp4_h265_aac",
+                "Do nothing",
+                null);
+
+        internal static DestinationRequest destinationMxfMpeg2PCM16 { get; set; } = new(
+                "destinationMxfMpeg2PCM16",
+                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                "Local File Recording",
+                null,
+                null,
+                "{source_name}-{destination_name}",
+                false,
+                "00:00:00",
+                "mxfMpeg2PCM16",
+                "Copy after recording to",
+                "C:\\Users\\qaServer\\Videos\\DirectTake\\Copy");
+
+        internal static DestinationRequest destMpegtsMpeg2Mp2 { get; set; } = new(
+                "destMpegtsMpeg2Mp2",
+                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                "Local File Recording",
+                null,
+                null,
+                "{source_name}-{destination_name}",
+                false,
+                "00:00:00",
+                "mpegtsMpeg2Mp2",
+                "Do nothing",
+                null);
+
+        internal static DestinationRequest destMovRawvideoPcm32 { get; set; } = new(
+                "destMovRawvideoPcm32",
+                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                "Local File Recording",
+                null,
+                null,
+                "{source_name}-{destination_name}",
+                false,
+                "00:00:00",
+                "movRawvideoPcm32",
+                "Do nothing",
+                null);
+
+        internal static DestinationRequest destUdpHevcAac { get; set; } = new(
+                "destUdpHevcAac",
+                null,
+                "Network Streaming",
+                "udp://239.1.2.3:12345",
+                null,
+                "{source_name}_{hour}-{minute}-{second}",
+                false,
+                "00:00:00",
+                "udpHevcAac",
+                null,
+                null);
+
+        
+        internal static DestinationRequest destMkvMpeg4Aac { get; set; } = new(
+                "destMkvMpeg4Aac",
+                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                "Local File Recording",
+                null,
+                null,
+                "{source_name}-{destination_name}",
+                false,
+                "00:00:00",
+                "mkvMpeg4Aac",
+                "Do nothing",
+                null);
+
+        internal static DestinationRequest destMxfmpeg2UseEmbeddedTimecode { get; set; } = new(
+               "destMxfmpeg2UseEmbeddedTimecode",
+               "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+               "Local File Recording",
+               null,
+               null,
+               "{source_name}-{destination_name}",
+               false,
+               "00:00:00",
+               "mxfmpeg2UseEmbeddedTimecode",
+               "Do nothing",
+               null);
+
+        internal static DestinationRequest destMp4HevcTimecodeSystemTime { get; set; } = new(
+                "destMp4HevcTimecodeSystemTime",
+                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                "Local File Recording",
+                null,
+                null,
+                "{source_name}-{destination_name}",
+                false,
+                "00:00:00",
+                "mp4HevcTimecodeSystemTime",
+                "Do nothing",
+                null);
+        
+        internal static DestinationRequest destMovH264TimecodeManual { get; set; } = new(
+                "destMovH264TimecodeManual",
+                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                "Local File Recording",
+                null,
+                null,
+                "{source_name}-{destination_name}",
+                false,
+                "00:00:00",
+                "movH264TimecodeManual",
+                "Do nothing",
+                null);
+
+        internal static DestinationRequest destMp4H265TimecodeDisable { get; set; } = new(
+                "destMp4H265TimecodeDisable",
+                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                "Local File Recording",
+                null,
+                null,
+                "{source_name}-{destination_name}",
+                false,
+                "00:00:00",
+                "mp4H265TimecodeDisable",
+                "Do nothing",
+                null);
+        
+        internal static DestinationRequest destAviMpeg1Atsc52a { get; set; } = new(
+                "destAviMpeg1Atsc52a",
+                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                "Local File Recording",
+                null,
+                null,
+                "{source_name}-{destination_name}",
+                false,
+                "00:00:00",
+                "aviMpeg1Atsc52a",
+                "Do nothing",
+                null);
+        
+        internal static DestinationRequest destAviMjpegOggVorbis { get; set; } = new(
+                "destAviMjpegOggVorbis",
+                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                "Local File Recording",
+                null,
+                null,
+                "{source_name}-{destination_name}",
+                false,
+                "00:00:00",
+                "aviMjpegOggVorbis",
+                "Do nothing",
+                null);
+
+        internal static DestinationRequest destMkvDvcproAac { get; set; } = new(
+                "destMkvDvcproAac",
+                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                "Local File Recording",
+                null,
+                null,
+                "{source_name}-{destination_name}",
+                false,
+                "00:00:00",
+                "mkvDvcproAac",
+                "Do nothing",
+                null);
+
+        internal static DestinationRequest destMkvQuicksynch264Atsc { get; set; } = new(
+                "destMkvQuicksynch264Atsc",
+                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                "Local File Recording",
+                null,
+                null,
+                "{source_name}-{destination_name}",
+                false,
+                "00:00:00",
+                "mkvQuicksynch264Atsc",
+                "Do nothing",
+                null);
+
+        internal static DestinationRequest destMkvCiscoh264Pcms32 { get; set; } = new(
+                "destMkvCiscoh264Pcms32",
+                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                "Local File Recording",
+                null,
+                null,
+                "{source_name}-{destination_name}",
+                false,
+                "00:00:00",
+                "mkvCiscoh264Pcms32",
+                "Do nothing",
+                null);
+        
+        internal static DestinationRequest destAviWmvMp2 { get; set; } = new(
+                "destAviWmvMp2",
+                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                "Local File Recording",
+                null,
+                null,
+                "{source_name}-{destination_name}",
+                false,
+                "00:00:00",
+                "aviWmvMp2",
+                "Do nothing",
+                null);
+
+        internal static DestinationRequest destHlsHevcAtsc { get; set; } = new(
+                "destHlsHevcAtsc",
+                null,
+                "Network Streaming",
+                "https://a.upload.youtube.com/http_upload_hls?cid=x4d1-pfr3-bvx2-pfx2-42wm&copy=0&file=",
+                "x4d1-pfr3-bvx2-pfx2-42wm",
+                "{source_name}_{hour}-{minute}-{second}",
+                false,
+                "00:00:00",
+                "hlsHevcAtsc",
+                null,
+                null);
+         
+        internal static DestinationRequest destRtmpH264Mp3 { get; set; } = new(
+                "destRtmpH264Mp3",
+                null,
+                "Network Streaming",
+                "rtmp://a.rtmp.youtube.com/live2",
+                "tcdz-gjjy-u3zp-tk37-cgca",
+                "{source_name}_{hour}-{minute}-{second}",
+                false,
+                "00:00:00",
+                "rtmpH264Mp3",
+                null,
+                null);
+
+
+        ///////////////////////////////////////////////////////////////////////////////
+        internal static string urlSaveImage = "C:\\Users\\qaServer\\Videos\\DirectTake\\SavedPictures\\image.png";
+        internal static string urlSaveFile = "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles";
+        internal static string urlCopyFileTo = "C:\\Users\\qaServer\\Videos\\DirectTake\\Copy";
+
+        internal static ConversionSettings conversionProgressive { get; set; } = new(
+                true,
+                "HD720",
+                "Progressive",
+                "25",
+                "48000",
+                "4",
+                "16"
+            );
+
+        internal static ConversionSettings conversionDefault { get; set; } = new(
+                true,
+                "FullHD",
+                "Default",
+                "60",
+                "48000",
+                "4",
+                "32"
+            );
+
+        internal static ConversionSettings conversionField1First { get; set; } = new(
+                true,
+                "FullHD",
+                "Field1First",
+                "50",
+                "Original",
+                "Original",
+                "Original"
+            );
+
+        internal static ConversionSettings conversionField2First { get; set; } = new(
+                true,
+                "FullHD",
+                "Field2First",
+                "50",
+                "Original",
+                "Original",
+                "Original"
+            );
+
+        internal static ConversionSettings conversionDeinterlaceF1 { get; set; } = new(
+                true,
+                "UHD",
+                "DeinterlaceF1",
+                "60",
+                "48000",
+                "8",
+                "32"
+            );
+
+        
+        internal static ConversionSettings conversionDeinterlaceF2 { get; set; } = new(
+                true,
+                "HD720",
+                "DeinterlaceF2",
+                "50",
+                "44100",
+                "2",
+                "32"
+            );
+
+        internal static ConversionSettings conversionOneField{ get; set; } = new(
+                true,
+                "NTSC",
+                "OneField",
+                "30",
+                "44100",
+                "4",
+                "16"
+            );
+
+        internal static ConversionSettings conversionInverse { get; set; } = new(
+                true,
+                "FullHD",
+                "Inverse",
+                "Original",
+                "48000",
+                "4",
+                "32"
+            );
+
+        internal static ConversionSettings defaultConversionConfig { get; set; } = new(
+                false,
+                "Original",
+                "Default",
+                "Original",
+                "Original",
+                "Original",
+                "Original"
+            );
+
+        internal static Preferences updPref { get; set; } = new(
+                true,
+                false,
+                true,
+                true,
+                false,
+                false,
+                15,
+                "C:\\Users\\makho\\AppData\\Roaming\\DT_logs"
+                );
+
+        internal static ProjectRequest project { get; set; } = new(
+                "C:\\Users\\makho\\Desktop\\Direct Take\\Projects\\dtproject.dtproj"
+                );
+
+        internal static ScheduleRequest scheduleAllChannels { get; set; } = new(
+                true,
+                "17:20",
+                "17:22",
+                "In Sync only"
+                );
+
+        internal static ScheduleRequest scheduleInSyncOnly { get; set; } = new(
+                true,
+                DateTime.Now.AddMinutes(1).ToString("HH:mm"),
+                DateTime.Now.AddMinutes(2).ToString("HH:mm"),
+                "In Sync only"
+                );
+
+
+        internal static ScheduleRequest scheduleDefault { get; set; } = new(
+                false,
+                null,
+                null,
+                "In Sync only"
+                );
+
+        internal static SourceRequest source { get; set; } = new(
+                "0",
+                new Device(2, 3, "Микрофон(2 - HD Pro Webcam C920)"),
+                null,
+                "HD1080-30p MJPG 1920x1080@30.00p 16:9",
+                null,
+                0,
+                null,
+                "webcam_source",
+                new Device(0, 4, "HD Pro Webcam C920"));
+
+        //предусловие: завещать в playlist sample на ndi 
+
+        internal static SourceRequest ndi_source { get; set; } = new(
+                "0",
+                null,
+                null,
+                null,
+                "MAHOVIK (MFormats NDI)",
+                0,
+                null,
+                "ndi_source",
+                new Device(0, 5, "NDI Receiver"));
+        
+        // Decklink 8k pro
+        internal static SourceRequest bmd8kProSource { get; set; } = new(
+                "0",
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "bmd8kProSource",
+                new Device(0, 2, "DeckLink 8K Pro (3)"));
+
+        internal static SourceRequest bmd8kProSource2 { get; set; } = new(
+                "0",
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "bmd8kProSource2",
+                new Device(0, 3, "DeckLink 8K Pro (4)"));
+
+
+        internal static SourceRequest upd_ndi_source { get; set; } = new(
+                "0",
+                null,
+                null,
+                null,
+                "DESKTOP - 31I5KD5(MFormats NDI)",
+                0,
+                null,
+                "ndi_source",
+                new Device(0, 1, "NDI Receiver"));
+        internal static KeyValuePair<string, string> timecode = new KeyValuePair<string, string>("auto", "Use embedded timecode");
+        internal static KeyValuePair<string, string> timecodeLocalTime = new KeyValuePair<string, string>("local_time", "Use the system time");
+        internal static KeyValuePair<string, string> timecodeManual = new KeyValuePair<string, string>("00:00:00:00", "Manual timecode");
+        internal static KeyValuePair<string, string> timecodeDisabled = new KeyValuePair<string, string>("disabled", "Disable timecode");
+
+        internal static PresetRequest my_preset { get; set; } = new(
+           "my_preset",
+           "Local File Recording",
+           "ASF (Advanced / Active Streaming Format)",
+           "Cisco OpenH264 Encoder",
+           "MP2 (MPEG audio layer 2)",
+           "5M",
+           "30",
+           timecode,
+           "00:00:00:00",
+           "format='asf' start_timecode='auto' video::codec='libopenh264' video::b='5M' video::g='30' audio::codec='mp2'"
+           );
+        internal static PresetRequest second_preset = new(
+                "my_second_preset",
+                "Local File Recording",
+                "mpeg",
+                "mpeg1video",
+                "ac3",
+                "15M",
+                "30",
+                timecode,
+                "00:00:00:00",
+                "format='mpeg' start_timecode='auto' video::codec='mpeg1video'" +
+                " video::b='15M' video::g='30' audio::codec='ac3'"
+                );
+       
+
+        internal static PresetRequest my_updated_preset { get; set; } = new(
+                "my_updated_preset",
+                "Local File Recording",
+                "mpegts",
+                "n265",
+                "aac",
+                "20M",
+                "30",
+                timecode,
+                "00:00:00:00",
+                "format='mpegts' start_timecode='auto' video::codec='n265'" +
+                " video::b='20M' video::g='30' audio::codec='aac' audio::profile='aac_main'"
+                );
+
+        internal static DestinationRequest destination { get; set; } = new(
+                "my_destination",
+                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                "Local File Recording",
+                null,
+                null,
+                "{source_name}-{hour}-{minute}",
+                false,
+                "00:00:00",
+                "my_preset",
+                "Do nothing",
+                null);
+
+        internal static DestinationRequest destination2 { get; set; } = new(
+                "my_destination2",
+                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                "Local File Recording",
+                null,
+                null,
+                "{source_name}-{hour}-{minute}",
+                false,
+                "00:00:00",
+                "my_preset",
+                "Do nothing",
+                null);
+
+        internal static DestinationRequest updatedDest { get; set; } = new(
+                "my_updated_destination",
+                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                "Local File Recording",
+                null,
+                null,
+                "{source_name}_{destination_name}",
+                false,
+                "00:00:00",
+                "my_updated_preset",
+                "Copy after recording to",
+                "C:\\Users\\qaServer\\Videos\\DirectTake\\Copy");
     }
 }

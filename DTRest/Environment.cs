@@ -9,7 +9,12 @@ namespace DTRest
 {
     public class Environment
     {
-        internal static string urlSaveImage = "C:\\Users\\makho\\Videos\\DirectTake\\SavedPictures\\image.png";
+        internal static string urlSaveImage = "C:\\Users\\qaServer\\Videos\\DirectTake\\SavedPictures\\image.png";
+        internal static string urlSaveFile = "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles";
+        internal static string urlCopyFileTo = "C:\\Users\\qaServer\\Videos\\DirectTake\\Copy";
+       
+        /////////////////////////////////// Conversion///////////////////////////////////
+        
         internal static ConversionSettings conversionSettings { get; set; } = new(
                 true,
                 "HD720",
@@ -19,6 +24,38 @@ namespace DTRest
                 "4",
                 "16"
             );
+
+        internal static ConversionSettings defaultConversionConfig { get; set; } = new(
+                false,
+                "Original",
+                "Default",
+                "Original",
+                "Original",
+                "Original",
+                "Original"
+            );
+
+        internal static ConversionSettings conversionField1First { get; set; } = new(
+                true,
+                "FullHD",
+                "Field1First",
+                "50",
+                "Original",
+                "Original",
+                "Original"
+            );
+
+        internal static ConversionSettings conversionDefault { get; set; } = new(
+                true,
+                "FullHD",
+                "Default",
+                "60",
+                "48000",
+                "4",
+                "32"
+            );
+
+        /// /////////////////////////////////////////////////////////////////////////
 
         internal static Preferences updPref { get; set; } = new(
                 true,
@@ -35,12 +72,39 @@ namespace DTRest
                 "C:\\Users\\makho\\Desktop\\Direct Take\\Projects\\dtproject.dtproj"
                 );
 
-        internal static ScheduleRequest set_schedule { get; set; } = new(
+        internal static ScheduleRequest scheduleAllChannels { get; set; } = new(
                 true,
-                "17:20",
-                "17:22",
+                DateTime.Now.AddMinutes(5).ToString("HH:mm"),
+                DateTime.Now.AddMinutes(10).ToString("HH:mm"),
+                "All channels"
+                );
+
+        internal static ScheduleRequest scheduleInSyncOnly { get; set; } = new(
+                true,
+                DateTime.Now.AddMinutes(5).ToString("HH:mm"),
+                DateTime.Now.AddMinutes(10).ToString("HH:mm"),
                 "In Sync only"
                 );
+
+        internal static ScheduleRequest scheduleDefault { get; set; } = new(
+                false,
+                null,
+                null,
+                "In Sync only"
+                );
+   
+        /// ////////////////////////////////////// Sources /////////////////////////////////////////////////////
+   
+        internal static SourceRequest bmd8kProSource { get; set; } = new(
+                "0",
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "bmd8kProSource",
+                new Device(0, 2, "DeckLink 8K Pro (3)"));
 
         internal static SourceRequest source { get; set; } = new(
                 "0",
@@ -52,6 +116,18 @@ namespace DTRest
                 null,
                 "webcam_source",
                 new Device(0, 4, "HD Pro Webcam C920"));
+
+
+        internal static SourceRequest logitech_brio_source { get; set; } = new(
+                "0",
+                new Device(2, 1, "PC Sounds (Loopback)"),
+                null,
+                "HD1080-30p MJPG 1920x1080@30.00p 16:9",
+                null,
+                0,
+                null,
+                "webcam_source",
+                new Device(0, 4, "Logitech BRIO"));
 
         //предусловие: завещать в playlist sample на ndi 
         
@@ -66,6 +142,29 @@ namespace DTRest
                 "ndi_source",
                 new Device(0, 1, "NDI Receiver"));
 
+        internal static SourceRequest youtubeSource { get; set; } = new(
+                "0",
+                null,
+                null,
+                null,
+                null,
+                5,
+                "https://www.youtube.com/watch?v=Uv5uS92DUHQ",
+                "youtubeSource",
+                new Device(18, 0, "Network Stream"));
+        
+        internal static SourceRequest udpSource { get; set; } = new(
+                "0",
+                null,
+                null,
+                null,
+                null,
+                5,
+                "udp://239.1.2.3:12345",
+                "udpSource",
+                new Device(18, 0, "Network Stream"));
+        
+
         internal static SourceRequest upd_ndi_source { get; set; } = new(
                 "0",
                 null,
@@ -76,6 +175,7 @@ namespace DTRest
                 null,
                 "ndi_source",
                 new Device(0, 1, "NDI Receiver"));
+        //////////////////////////////////////////////////////////////////////////////////////////////////////////////       
         internal static KeyValuePair<string, string> timecode = new KeyValuePair<string, string>("auto", "Use embedded timecode");
 
         internal static PresetRequest preset { get; set; } = new(
@@ -103,19 +203,19 @@ namespace DTRest
                 "format='mpeg' start_timecode='auto' video::codec='mpeg1video'" +
                 " video::b='15M' video::g='30' audio::codec='ac3'"
                 );
-        /* internal static PresetRequest preset { get; set; } = new(
-            "my_preset",
-            "Local File Recording",
-            "mov",
-            "mpeg2video",
-            "aac",
-            "5M",
-            "30",
-            timecode,
-            "00:00:00:00",
-            "format='mov' start_timecode='auto' video::codec='mpeg2video'" +
-            " video::b='5M' video::g='30' audio::codec='aac' audio::profile='aac_main'"
-            ); */
+
+        internal static PresetRequest aviMpeg1Atsc52a { get; set; } = new(
+           "aviMpeg1Atsc52a",
+           "Local File Recording",
+           "AVI (Audio Video Interleaved)",
+           "MPEG-1 Video",
+           "ATSC A/52A (AC-3",
+           "5M",
+           null,
+           timecode,
+           "00:00:00:00",
+           "format='avi' start_timecode='auto' video::codec='mpeg1video' video::b='5M' audio::codec='ac3'"
+           );
 
         internal static PresetRequest updatedPreset { get; set; } = new(
                 "my_updated_preset",
@@ -131,23 +231,38 @@ namespace DTRest
                 " video::b='20M' video::g='30' audio::codec='aac' audio::profile='aac_main'"
                 );
 
+        internal static PresetRequest mkvMpeg4Aac { get; set; } = new(
+           "mkvMpeg4Aac",
+           "Local File Recording",
+           "MKV (Matroska)",
+           "MPEG-4 part 2 Video",
+           "AAC (Advanced Audio Coding)",
+           "5M",
+           null,
+           timecode,
+           "00:00:00:00",
+           "format='matroska' start_timecode='auto' video::codec='mpeg4' video::b='5M' audio::codec='aac'"
+           );
+
         //preset для сценария TestRecordingOneSource (webcam + mp4_h265_aac preset)
         internal static PresetRequest mp4_h265_aac { get; set; } = new(
                 "mp4_h265_aac",
                 "Local File Recording",
                 "MP4 (MPEG-4 Part 14)",
-                "NVIDIA NVEnc H.265 (HEVC) Encoder",
+                "AMD AMF H.265 (HEVC) Encoder",
                 "AAC (Advanced Audio Coding)",
                 "10M",
                 null,
                 timecode,
                 "00:00:00:00",
-                "format='mp4' start_timecode='auto' video::codec='n265' video::b='10M' audio::codec='aac' audio::profile='aac_main'"
+                "format='mp4' start_timecode='auto' video::codec='hevc_amf' video::b='10M' audio::codec='aac' audio::profile='aac_main'"
                 );
-
+      
+        /// ///////////////////////////////////////// Destinations ///////////////////////////////////////////////////////////////////
+ 
         internal static DestinationRequest destination { get; set; } = new(
                 "my_destination",
-                "C:\\Users\\makho\\Videos\\DirectTake",
+                urlSaveFile,
                 "Local File Recording",
                 null,
                 null,
@@ -161,7 +276,7 @@ namespace DTRest
         //destination для сценария TestRecordingOneSource (webcam + mp4_h265_aac preset)
         internal static DestinationRequest destination_mp4_h265_aac { get; set; } = new(
                 "destination_mp4_h265_aac",
-                "C:\\Users\\makho\\Videos\\DirectTake",
+                urlSaveFile,
                 "Local File Recording",
                 null,
                 null,
@@ -171,11 +286,36 @@ namespace DTRest
                 "mp4_h265_aac",
                 "Do nothing",
                 null);
-        
+
+        internal static DestinationRequest destAviMpeg1Atsc52a { get; set; } = new(
+                 "destAviMpeg1Atsc52",
+                 "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                 "Local File Recording",
+                 null,
+                 null,
+                 "{source_name}-{format}",
+                 false,
+                 "00:00:00",
+                 "aviMpeg1Atsc52a",
+                 "Do nothing",
+                 null);
+
+        internal static DestinationRequest destMkvMpeg4Aac { get; set; } = new(
+                "destMkvMpeg4Aac",
+                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                "Local File Recording",
+                null,
+                null,
+                "{source_name}-{format}",
+                false,
+                "00:00:00",
+                "mkvMpeg4Aac",
+                "Do nothing",
+                null);
 
         internal static DestinationRequest updatedDest { get; set; } = new(
                 "my_updated_destination",
-                "C:\\Users\\makho\\Videos\\DirectTake",
+                urlSaveFile,
                 "Local File Recording",
                 null,
                 null,
@@ -184,6 +324,6 @@ namespace DTRest
                 "00:00:00",
                 "my_updated_preset",
                 "Copy after recording to",
-                "C:\\Users\\makho\\Videos\\DirectTake_copy_folder");
+                urlCopyFileTo);
     }
 }

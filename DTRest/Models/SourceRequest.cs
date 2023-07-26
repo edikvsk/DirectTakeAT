@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace DTRest.Models
 {
-    internal class SourceRequest
+    public class SourceRequest
     {
         public SourceRequest(string _audg, object _auddev, object _ltctc, string _vidformat, string _vidline,
             int _streambuf, string _streamurl, string _name, object _viddev)
@@ -31,4 +31,5 @@ namespace DTRest.Models
         public string Name { get; set; }
         public object VideoDevice { get; set; }
     }
+
 }
