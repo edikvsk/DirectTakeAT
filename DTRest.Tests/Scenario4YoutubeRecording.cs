@@ -37,7 +37,7 @@ namespace DTRest.Tests
                 string result_preset_adding = await RestApiMethods.CreatePreset(Environment.movRawvideoPcm32);
                 string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destMovRawvideoPcm32);
                 string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, "youtubeSource");
-                string result_dest_setting = await RestApiMethods.AddDestToChannel(0, "destMovRawvideoPcm32");
+                string result_dest_setting = await RestApiMethods.SetDestToChannel(0, "destMovRawvideoPcm32");
                 string result_start_rec = await RestApiMethods.StartRecord(0);
                 Thread.Sleep(10000);
                 string result_stop_rec = await RestApiMethods.StopRecord(0);

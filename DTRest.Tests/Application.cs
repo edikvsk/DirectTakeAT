@@ -1,0 +1,157 @@
+using DTRest.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Text.Json;
+using Xunit.Abstractions;
+using XUnit.Project;
+using XUnit.Project.Attributes;
+using XUnit.Project.Orderers;
+
+namespace DTRest.Tests
+{
+    public class Application
+    {
+        private readonly ITestOutputHelper output;
+
+        public Application(ITestOutputHelper output)
+        {
+            this.output = output;
+        }
+
+        [Fact]
+        public async void AppState()
+        {
+            // Arrange
+            if (Environment.httpClient == null)
+            {
+                Environment.httpClient = new HttpClient();
+                Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
+            }
+            RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            // Act
+            string result = await RestApiMethods.AppState();
+            // Assert
+            Assert.Equal("OK", result);
+            await Utils.ClearAllEntities();
+        }
+
+        [Fact]
+        public async void StartNewProject()
+        {
+            // Arrange
+            if (Environment.httpClient == null)
+            {
+                Environment.httpClient = new HttpClient();
+                Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
+            }
+            RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            // Act
+            string sourceAddingResult = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+            string sourceSettingToChannel = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
+            string presetAddingResult = await RestApiMethods.CreatePreset(Environment.my_preset);
+            string destinationAddingResult = await RestApiMethods.CreateDestination(Environment.destination);
+            string destinationSettingToChannel = await RestApiMethods.SetDestToChannel(0, Environment.destination.Name);
+            string setConversionResult = await RestApiMethods.SetConversionSettings(Environment.conversionDefault);
+            string setScheduleResult = await RestApiMethods.SetScheduleParameters(Environment.scheduleAllChannels);
+            string startNewProjectResult = await RestApiMethods.StartProject();
+
+            string sourcesList = await RestApiMethods.GetSources();
+            string destList = await RestApiMethods.GetDestinations();
+            string convConfig = await RestApiMethods.GetConversionConfig();
+            string schConfig = await RestApiMethods.GetScheduleInfo();
+
+            ConversionSettings? conversionConfig = JsonSerializer.Deserialize<ConversionSettings>(convConfig);
+            ScheduleRequest? scheduleConfig = JsonSerializer.Deserialize<ScheduleRequest>(schConfig);
+            bool result = false;
+            if (sourcesList == "[]" & destList == "[]" & conversionConfig.IsEnabled == false & scheduleConfig.IsEnabled == false)
+            {
+                result = true;
+            }
+
+            Assert.True(result);
+            
+            await Utils.ClearAllEntities();
+        }
+
+        [Fact]
+        public async void SaveProject()
+        {
+            // Arrange
+            if (Environment.httpClient == null)
+            {
+                Environment.httpClient = new HttpClient();
+                Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
+            }
+            RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            // Act
+            string sourceAddingResult = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+            string sourceSettingToChannel = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
+            string presetAddingResult = await RestApiMethods.CreatePreset(Environment.my_preset);
+            string destinationAddingResult = await RestApiMethods.CreateDestination(Environment.destination);
+            string destinationSettingToChannel = await RestApiMethods.SetDestToChannel(0, Environment.destination.Name);
+            string setConversionResult = await RestApiMethods.SetConversionSettings(Environment.conversionDefault);
+            string setScheduleResult = await RestApiMethods.SetScheduleParameters(Environment.scheduleAllChannels);
+            string saveProject = await RestApiMethods.SaveProject();
+
+            bool result = false;
+            FileInfo project = new FileInfo(Environment.urlSaveProject);
+            if (project.Exists)
+            {
+                result = true;
+            }
+
+            //Assert
+            Assert.True(result);
+
+            await Utils.ClearAllEntities();
+        }
+
+        [Fact]
+        public async void LoadProject()
+        {
+            // Arrange
+            if (Environment.httpClient == null)
+            {
+                Environment.httpClient = new HttpClient();
+                Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
+            }
+            RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            // Act
+            string sourceAddingResult = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+            string sourceSettingToChannel = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name); //"mplink_source"
+            string presetAddingResult = await RestApiMethods.CreatePreset(Environment.my_preset);
+            string destinationAddingResult = await RestApiMethods.CreateDestination(Environment.destination);
+            string destinationSettingToChannel = await RestApiMethods.SetDestToChannel(0, Environment.destination.Name);
+            string setConversionResult = await RestApiMethods.SetConversionSettings(Environment.conversionDefault);
+            string setScheduleResult = await RestApiMethods.SetScheduleParameters(Environment.scheduleAllChannels);
+            string saveProject = await RestApiMethods.SaveProject();
+            string startNewProject = await RestApiMethods.StartProject();
+            string loadProject = await RestApiMethods.LoadProject();
+
+            string sources = await RestApiMethods.GetSource(0);
+            string dests = await RestApiMethods.GetDestination(0);
+            string convConfig = await RestApiMethods.GetConversionConfig();
+            string schConfig = await RestApiMethods.GetScheduleInfo();
+
+            Source? s = JsonSerializer.Deserialize<Source>(sources);
+            DestinationRequest? d = JsonSerializer.Deserialize<DestinationRequest>(dests);
+            ConversionSettings? c = JsonSerializer.Deserialize<ConversionSettings>(convConfig);
+            ScheduleRequest? sch = JsonSerializer.Deserialize<ScheduleRequest>(schConfig);
+
+            bool result = false;
+            if (s.Name == Environment.mplink_source.Name & d.Name == Environment.destination.Name & c.Interlace == Environment.conversionDefault.Interlace & sch.ScheduleType == Environment.scheduleAllChannels.ScheduleType)
+            {
+                result = true;
+            }
+
+            //Assert
+            Assert.True(result);
+
+            await Utils.ClearAllEntities();
+        }
+
+    }
+}

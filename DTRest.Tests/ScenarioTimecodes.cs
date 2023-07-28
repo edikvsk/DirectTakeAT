@@ -36,7 +36,7 @@ namespace DTRest.Tests
                 string result_preset_adding = await RestApiMethods.CreatePreset(Environment.mxfmpeg2UseEmbeddedTimecode);
                 string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destMxfmpeg2UseEmbeddedTimecode);
                 string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, "logitech_brio_source");
-                string result_dest_setting = await RestApiMethods.AddDestToChannel(0, "destMxfmpeg2UseEmbeddedTimecode");
+                string result_dest_setting = await RestApiMethods.SetDestToChannel(0, "destMxfmpeg2UseEmbeddedTimecode");
                 string result_start_rec = await RestApiMethods.StartRecord(0);
                 DateTime startTime = DateTime.Now;
                 Thread.Sleep(10000);
@@ -119,7 +119,7 @@ namespace DTRest.Tests
                 string result_preset_adding = await RestApiMethods.CreatePreset(Environment.mp4HevcTimecodeSystemTime);
                 string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destMp4HevcTimecodeSystemTime);
                 string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, "bmd8kProSource");
-                string result_dest_setting = await RestApiMethods.AddDestToChannel(0, "destMp4HevcTimecodeSystemTime");
+                string result_dest_setting = await RestApiMethods.SetDestToChannel(0, "destMp4HevcTimecodeSystemTime");
                 string result_start_rec = await RestApiMethods.StartRecord(0);
                 DateTime startTime = DateTime.Now;
                 Thread.Sleep(10000);
@@ -202,7 +202,7 @@ namespace DTRest.Tests
                 string result_preset_adding = await RestApiMethods.CreatePreset(Environment.movH264TimecodeManual);
                 string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destMovH264TimecodeManual);
                 string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, "bmd8kProSource");
-                string result_dest_setting = await RestApiMethods.AddDestToChannel(0, "destMovH264TimecodeManual");
+                string result_dest_setting = await RestApiMethods.SetDestToChannel(0, "destMovH264TimecodeManual");
                 string result_start_rec = await RestApiMethods.StartRecord(0);
 
                 int rec_duration = 15000;
@@ -289,7 +289,7 @@ namespace DTRest.Tests
                 string result_preset_adding = await RestApiMethods.CreatePreset(Environment.mp4H265TimecodeDisable);
                 string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destMp4H265TimecodeDisable);
                 string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, "bmd8kProSource");
-                string result_dest_setting = await RestApiMethods.AddDestToChannel(0, "destMp4H265TimecodeDisable");
+                string result_dest_setting = await RestApiMethods.SetDestToChannel(0, "destMp4H265TimecodeDisable");
                 string result_start_rec = await RestApiMethods.StartRecord(0);
 
                 int rec_duration = 15000;

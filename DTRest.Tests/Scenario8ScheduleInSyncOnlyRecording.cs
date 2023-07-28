@@ -37,8 +37,8 @@ namespace DTRest.Tests
                 string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destination_mp4_h265_aac);
                 string resultChannel1Setting = await RestApiMethods.SetSourceForChannel(0, "bmd8kProSource");
                 string resultChannel2Setting = await RestApiMethods.SetSourceForChannel(1, "bmd8kProSource2");
-                string resultDest1Setting = await RestApiMethods.AddDestToChannel(0, "destination_mp4_h265_aac");
-                string resultDest2Setting = await RestApiMethods.AddDestToChannel(1, "destination_mp4_h265_aac");
+                string resultDest1Setting = await RestApiMethods.SetDestToChannel(0, "destination_mp4_h265_aac");
+                string resultDest2Setting = await RestApiMethods.SetDestToChannel(1, "destination_mp4_h265_aac");
                 string resultInsync1Setting = await RestApiMethods.EnableInSync(0);
                 string resultInsync2Setting = await RestApiMethods.EnableInSync(1);
                 string result_set_schedule = await RestApiMethods.SetScheduleParameters(Environment.scheduleInSyncOnly);

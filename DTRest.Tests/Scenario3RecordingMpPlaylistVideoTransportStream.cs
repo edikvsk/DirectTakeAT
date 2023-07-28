@@ -33,16 +33,16 @@ namespace DTRest.Tests
             try
             {
                 string result_source_adding = await RestApiMethods.CreateNewSource(Environment.mplink_source);
-                string result_preset_adding = await RestApiMethods.CreatePreset(Environment.mpegtsMpeg2Mp2);
-                string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destMpegtsMpeg2Mp2);
+                string result_preset_adding = await RestApiMethods.CreatePreset(Environment.my_preset);
+                string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destination);
                 string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, "mplink_source");
-                string result_dest_setting = await RestApiMethods.AddDestToChannel(0, "destMpegtsMpeg2Mp2");
+                string result_dest_setting = await RestApiMethods.SetDestToChannel(0, "my_destination");
                 string result_start_rec = await RestApiMethods.StartRecord(0);
                 Thread.Sleep(10000);
                 string result_stop_rec = await RestApiMethods.StopRecord(0);
-                output.WriteLine("\nSource adding result:" + result_source_adding);
-                output.WriteLine("\nPreset adding result:" + result_preset_adding);
-                output.WriteLine("\nDestination adding result" + result_adding_dest);
+                output.WriteLine("\nSource adding result: " + result_source_adding);
+                output.WriteLine("\nPreset adding result: " + result_preset_adding);
+                output.WriteLine("\nDestination adding result: " + result_adding_dest);
                 Assert.Equal("OK", result_stop_rec);
             }
             catch (Exception ex)

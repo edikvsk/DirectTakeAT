@@ -35,7 +35,7 @@ namespace DTRest.Tests
                 string result_preset_adding = await RestApiMethods.CreatePreset(Environment.mp4_h265_aac);
                 string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destination_mp4_h265_aac);
                 string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, "logitech_brio_source");
-                string result_dest_setting = await RestApiMethods.AddDestToChannel(0, "destination_mp4_h265_aac");
+                string result_dest_setting = await RestApiMethods.SetDestToChannel(0, "destination_mp4_h265_aac");
                 string result_start_rec = await RestApiMethods.StartRecord(0);
                 Thread.Sleep(10000);
                 string result_stop_rec = await RestApiMethods.StopRecord(0);

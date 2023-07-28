@@ -9,10 +9,17 @@ namespace DTRest.Tests
 {
     internal class Environment
     {
-        //internal static string token = "Bearer perm:edb98000-3f93-4a24-b983-1b84f530fea1";
-        internal static string token = "Bearer perm:411b1b7d-2971-42a9-9a0f-9a4503cbe6a9";
+        internal static string token = "Bearer perm:edb98000-3f93-4a24-b983-1b84f530fea1";
+        //internal static string token = "Bearer perm:411b1b7d-2971-42a9-9a0f-9a4503cbe6a9";
         internal static HttpClient httpClient;
 
+        //////////////////////////////////////////          URLS       /////////////////////////////////////
+        internal static string urlSaveImage = "C:\\Users\\qaServer\\Videos\\DirectTake\\SavedPictures\\image.png";
+        //internal static string url = "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles";
+        internal static string urlCopyFileTo = "C:\\Users\\qaServer\\Videos\\DirectTake\\Copy";
+        internal static string url = "C:\\Users\\makho\\Videos\\DirectTake";
+        internal static string urlSaveProject = "C:\\Users\\makho\\Desktop\\Direct Take\\Projects\\dtproject.dtproj";
+        //internal static string projectDirectory = "C:\\Users\\makho\\Desktop\\Direct Take\\Projects";
         /////////////////////////////////////////////////// Sources ////////////////////////////////////////////////////////////////
         internal static SourceRequest logitech_brio_source { get; set; } = new(
                 "0",
@@ -291,7 +298,7 @@ namespace DTRest.Tests
 
         internal static DestinationRequest destination_mp4_h265_aac { get; set; } = new(
                 "destination_mp4_h265_aac",
-                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                url,
                 "Local File Recording",
                 null,
                 null,
@@ -304,7 +311,7 @@ namespace DTRest.Tests
 
         internal static DestinationRequest destinationMxfMpeg2PCM16 { get; set; } = new(
                 "destinationMxfMpeg2PCM16",
-                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                url,
                 "Local File Recording",
                 null,
                 null,
@@ -317,7 +324,7 @@ namespace DTRest.Tests
 
         internal static DestinationRequest destMpegtsMpeg2Mp2 { get; set; } = new(
                 "destMpegtsMpeg2Mp2",
-                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                url,
                 "Local File Recording",
                 null,
                 null,
@@ -330,7 +337,7 @@ namespace DTRest.Tests
 
         internal static DestinationRequest destMovRawvideoPcm32 { get; set; } = new(
                 "destMovRawvideoPcm32",
-                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                url,
                 "Local File Recording",
                 null,
                 null,
@@ -357,7 +364,7 @@ namespace DTRest.Tests
         
         internal static DestinationRequest destMkvMpeg4Aac { get; set; } = new(
                 "destMkvMpeg4Aac",
-                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                url,
                 "Local File Recording",
                 null,
                 null,
@@ -370,7 +377,7 @@ namespace DTRest.Tests
 
         internal static DestinationRequest destMxfmpeg2UseEmbeddedTimecode { get; set; } = new(
                "destMxfmpeg2UseEmbeddedTimecode",
-               "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+               url,
                "Local File Recording",
                null,
                null,
@@ -383,7 +390,7 @@ namespace DTRest.Tests
 
         internal static DestinationRequest destMp4HevcTimecodeSystemTime { get; set; } = new(
                 "destMp4HevcTimecodeSystemTime",
-                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                url,
                 "Local File Recording",
                 null,
                 null,
@@ -396,7 +403,7 @@ namespace DTRest.Tests
         
         internal static DestinationRequest destMovH264TimecodeManual { get; set; } = new(
                 "destMovH264TimecodeManual",
-                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                url,
                 "Local File Recording",
                 null,
                 null,
@@ -409,7 +416,7 @@ namespace DTRest.Tests
 
         internal static DestinationRequest destMp4H265TimecodeDisable { get; set; } = new(
                 "destMp4H265TimecodeDisable",
-                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                url,
                 "Local File Recording",
                 null,
                 null,
@@ -422,7 +429,7 @@ namespace DTRest.Tests
         
         internal static DestinationRequest destAviMpeg1Atsc52a { get; set; } = new(
                 "destAviMpeg1Atsc52a",
-                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                url,
                 "Local File Recording",
                 null,
                 null,
@@ -435,7 +442,7 @@ namespace DTRest.Tests
         
         internal static DestinationRequest destAviMjpegOggVorbis { get; set; } = new(
                 "destAviMjpegOggVorbis",
-                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                url,
                 "Local File Recording",
                 null,
                 null,
@@ -448,7 +455,7 @@ namespace DTRest.Tests
 
         internal static DestinationRequest destMkvDvcproAac { get; set; } = new(
                 "destMkvDvcproAac",
-                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                url,
                 "Local File Recording",
                 null,
                 null,
@@ -461,7 +468,7 @@ namespace DTRest.Tests
 
         internal static DestinationRequest destMkvQuicksynch264Atsc { get; set; } = new(
                 "destMkvQuicksynch264Atsc",
-                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                url,
                 "Local File Recording",
                 null,
                 null,
@@ -474,7 +481,7 @@ namespace DTRest.Tests
 
         internal static DestinationRequest destMkvCiscoh264Pcms32 { get; set; } = new(
                 "destMkvCiscoh264Pcms32",
-                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                url,
                 "Local File Recording",
                 null,
                 null,
@@ -487,7 +494,7 @@ namespace DTRest.Tests
         
         internal static DestinationRequest destAviWmvMp2 { get; set; } = new(
                 "destAviWmvMp2",
-                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                url,
                 "Local File Recording",
                 null,
                 null,
@@ -525,10 +532,7 @@ namespace DTRest.Tests
                 null);
 
 
-        ///////////////////////////////////////////////////////////////////////////////
-        internal static string urlSaveImage = "C:\\Users\\qaServer\\Videos\\DirectTake\\SavedPictures\\image.png";
-        internal static string urlSaveFile = "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles";
-        internal static string urlCopyFileTo = "C:\\Users\\qaServer\\Videos\\DirectTake\\Copy";
+        
 
         internal static ConversionSettings conversionProgressive { get; set; } = new(
                 true,
@@ -638,9 +642,9 @@ namespace DTRest.Tests
 
         internal static ScheduleRequest scheduleAllChannels { get; set; } = new(
                 true,
-                "17:20",
-                "17:22",
-                "In Sync only"
+                DateTime.Now.AddMinutes(1).ToString("HH:mm"),
+                DateTime.Now.AddMinutes(2).ToString("HH:mm"),
+                "All channels"
                 );
 
         internal static ScheduleRequest scheduleInSyncOnly { get; set; } = new(
@@ -764,7 +768,7 @@ namespace DTRest.Tests
 
         internal static DestinationRequest destination { get; set; } = new(
                 "my_destination",
-                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                url,
                 "Local File Recording",
                 null,
                 null,
@@ -777,7 +781,7 @@ namespace DTRest.Tests
 
         internal static DestinationRequest destination2 { get; set; } = new(
                 "my_destination2",
-                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                url,
                 "Local File Recording",
                 null,
                 null,
@@ -790,7 +794,7 @@ namespace DTRest.Tests
 
         internal static DestinationRequest updatedDest { get; set; } = new(
                 "my_updated_destination",
-                "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles",
+                url,
                 "Local File Recording",
                 null,
                 null,

@@ -114,18 +114,20 @@ namespace DTRest
 
         ////// Project //////
 
-        public static async Task StartProject()
+        public static async Task<string> StartProject()
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tStarting Project has invoked");
             using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Put, Program.url+"/app/new");
             using HttpResponseMessage response = await HttpClient.SendAsync(request);
-            Console.WriteLine($"Status: {response.StatusCode}\n");
+            string statusCode = response.StatusCode.ToString(); 
             var content = await response.Content.ReadAsStringAsync();
             Console.WriteLine("\nStarting project response:" + content);
-            Console.WriteLine($"Response: {response}");
+            Console.WriteLine($"\nResponse: {response}");
+            Console.WriteLine($"\nStatus: {statusCode}\n");
+            return statusCode;
         }
 
-        public static async Task SaveProject()
+        public static async Task<string> SaveProject()
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\t Saving Project has invoked\n");
             string strToSend = JsonSerializer.Serialize(Environment.project);
@@ -137,13 +139,14 @@ namespace DTRest
                 Content = content
             };
             using HttpResponseMessage response = await HttpClient.SendAsync(request);
-            Console.WriteLine($"Status: {response.StatusCode}\n");
+            string statusCode = response.StatusCode.ToString();
             string saveProjContent = await response.Content.ReadAsStringAsync();
-            Console.WriteLine($"Saving project response: {saveProjContent}. Status Code: {response.StatusCode}");
+            Console.WriteLine($"Saving project response: {saveProjContent}. Status Code: {statusCode}");
             Console.WriteLine($"Response: {response}");
+            return statusCode;
         }
 
-        public static async Task LoadProject()
+        public static async Task<string> LoadProject()
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\t Loading Project has invoked\n");
             string strToSend = JsonSerializer.Serialize(Environment.project);
@@ -155,10 +158,12 @@ namespace DTRest
                 Content = content
             };
             using HttpResponseMessage response = await HttpClient.SendAsync(request);
-            Console.WriteLine($"Status: {response.StatusCode}\n");
+            string statusCode = response.StatusCode.ToString();
             string saveProjContent = await response.Content.ReadAsStringAsync();
-            Console.WriteLine($"Saving project response: {saveProjContent}. Status Code: {response.StatusCode}");
+            Console.WriteLine($"Status: {statusCode}\n");
+            Console.WriteLine($"Saving project response: {saveProjContent}");
             Console.WriteLine($"Response: {response}");
+            return statusCode;
         }
 
         //////////////// Recources ///////////////
@@ -645,7 +650,7 @@ namespace DTRest
             Console.WriteLine($"\nGet preview source request response: {response}");
         }
 
-        public static async Task<string> AddDestToChannel(int destIndex, string destName)
+        public static async Task<string> SetDestToChannel(int destIndex, string destName)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tAdding Destination to Channel has invoked");
             using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Put, Program.url + $"/channels/{destIndex}/add-dest/{destName}");

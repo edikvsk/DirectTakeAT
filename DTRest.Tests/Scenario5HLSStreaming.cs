@@ -35,7 +35,7 @@ namespace DTRest.Tests
                 string result_preset_adding = await RestApiMethods.CreatePreset(Environment.hlsHevcAtsc);
                 string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destHlsHevcAtsc);
                 string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, "bmd8kProSource");
-                string result_dest_setting = await RestApiMethods.AddDestToChannel(0, "destHlsHevcAtsc");
+                string result_dest_setting = await RestApiMethods.SetDestToChannel(0, "destHlsHevcAtsc");
                 string result_start_rec = await RestApiMethods.StartRecord(0);
                 Thread.Sleep(30000);
                 string result_stop_rec = await RestApiMethods.StopRecord(0);

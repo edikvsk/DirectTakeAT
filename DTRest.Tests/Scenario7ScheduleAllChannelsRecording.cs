@@ -35,7 +35,7 @@ namespace DTRest.Tests
                 string result_preset_adding = await RestApiMethods.CreatePreset(Environment.mxfMpeg2PCM16);
                 string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destinationMxfMpeg2PCM16);
                 string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, "bmd8kProSource");
-                string result_dest_setting = await RestApiMethods.AddDestToChannel(0, "destinationMxfMpeg2PCM16");
+                string result_dest_setting = await RestApiMethods.SetDestToChannel(0, "destinationMxfMpeg2PCM16");
                 string result_set_schedule = await RestApiMethods.SetScheduleParameters(Environment.scheduleAllChannels);
 
                 //Assert

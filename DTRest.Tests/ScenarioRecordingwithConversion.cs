@@ -35,7 +35,7 @@ namespace DTRest.Tests
                 string result_preset_adding = await RestApiMethods.CreatePreset(Environment.mkvMpeg4Aac);
                 string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destMkvMpeg4Aac);
                 string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, "bmd8kProSource");
-                string result_dest_setting = await RestApiMethods.AddDestToChannel(0, "destMkvMpeg4Aac");
+                string result_dest_setting = await RestApiMethods.SetDestToChannel(0, "destMkvMpeg4Aac");
                 string result_set_conversion = await RestApiMethods.SetConversionSettings(Environment.conversionDefault);
                 string result_start_rec = await RestApiMethods.StartRecord(0);
                 Thread.Sleep(10000);
@@ -69,7 +69,7 @@ namespace DTRest.Tests
                 string result_preset_adding = await RestApiMethods.CreatePreset(Environment.aviMpeg1Atsc52a);
                 string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destAviMpeg1Atsc52a);
                 string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, "bmd8kProSource");
-                string result_dest_setting = await RestApiMethods.AddDestToChannel(0, "destAviMpeg1Atsc52a");
+                string result_dest_setting = await RestApiMethods.SetDestToChannel(0, "destAviMpeg1Atsc52a");
                 string result_set_conversion = await RestApiMethods.SetConversionSettings(Environment.conversionField1First);
                 string result_start_rec = await RestApiMethods.StartRecord(0);
                 Thread.Sleep(10000);
@@ -99,7 +99,7 @@ namespace DTRest.Tests
                 string result_preset_adding = await RestApiMethods.CreatePreset(Environment.aviMjpegOggVorbis);
                 string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destAviMjpegOggVorbis);
                 string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, "bmd8kProSource");
-                string result_dest_setting = await RestApiMethods.AddDestToChannel(0, "destAviMjpegOggVorbis");
+                string result_dest_setting = await RestApiMethods.SetDestToChannel(0, "destAviMjpegOggVorbis");
                 string result_set_conversion = await RestApiMethods.SetConversionSettings(Environment.conversionField2First);
                 string result_start_rec = await RestApiMethods.StartRecord(0);
                 Thread.Sleep(10000);
@@ -128,7 +128,7 @@ namespace DTRest.Tests
                 string result_preset_adding = await RestApiMethods.CreatePreset(Environment.mxfMpeg2PCM16);
                 string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destinationMxfMpeg2PCM16);
                 string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, "bmd8kProSource");
-                string result_dest_setting = await RestApiMethods.AddDestToChannel(0, "destinationMxfMpeg2PCM16");
+                string result_dest_setting = await RestApiMethods.SetDestToChannel(0, "destinationMxfMpeg2PCM16");
                 string result_set_conversion = await RestApiMethods.SetConversionSettings(Environment.conversionProgressive);
                 string result_start_rec = await RestApiMethods.StartRecord(0);
                 Thread.Sleep(10000);
@@ -158,7 +158,7 @@ namespace DTRest.Tests
                 string result_preset_adding = await RestApiMethods.CreatePreset(Environment.aviWmvMp2);
                 string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destAviWmvMp2);
                 string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, "bmd8kProSource");
-                string result_dest_setting = await RestApiMethods.AddDestToChannel(0, "destAviWmvMp2");
+                string result_dest_setting = await RestApiMethods.SetDestToChannel(0, "destAviWmvMp2");
                 string result_set_conversion = await RestApiMethods.SetConversionSettings(Environment.conversionInverse);
                 string result_start_rec = await RestApiMethods.StartRecord(0);
                 Thread.Sleep(10000);
@@ -189,7 +189,7 @@ namespace DTRest.Tests
                 string result_preset_adding = await RestApiMethods.CreatePreset(Environment.mkvCiscoh264Pcms32);
                 string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destMkvCiscoh264Pcms32);
                 string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, "bmd8kProSource");
-                string result_dest_setting = await RestApiMethods.AddDestToChannel(0, "destMkvCiscoh264Pcms32");
+                string result_dest_setting = await RestApiMethods.SetDestToChannel(0, "destMkvCiscoh264Pcms32");
                 string result_set_conversion = await RestApiMethods.SetConversionSettings(Environment.conversionOneField);
                 string result_start_rec = await RestApiMethods.StartRecord(0);
                 Thread.Sleep(10000);
@@ -221,7 +221,7 @@ namespace DTRest.Tests
                 string result_preset_adding = await RestApiMethods.CreatePreset(Environment.mkvDvcproAac);
                 string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destMkvDvcproAac);
                 string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, "bmd8kProSource");
-                string result_dest_setting = await RestApiMethods.AddDestToChannel(0, "destMkvDvcproAac");
+                string result_dest_setting = await RestApiMethods.SetDestToChannel(0, "destMkvDvcproAac");
                 string result_set_conversion = await RestApiMethods.SetConversionSettings(Environment.conversionDeinterlaceF1);
                 string result_start_rec = await RestApiMethods.StartRecord(0);
                 Thread.Sleep(10000);
@@ -252,7 +252,7 @@ namespace DTRest.Tests
                 string result_preset_adding = await RestApiMethods.CreatePreset(Environment.mkvQuicksynch264Atsc);
                 string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destMkvQuicksynch264Atsc);
                 string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, "bmd8kProSource");
-                string result_dest_setting = await RestApiMethods.AddDestToChannel(0, "destMkvQuicksynch264Atsc");
+                string result_dest_setting = await RestApiMethods.SetDestToChannel(0, "destMkvQuicksynch264Atsc");
                 string result_set_conversion = await RestApiMethods.SetConversionSettings(Environment.conversionDeinterlaceF2);
                 string result_start_rec = await RestApiMethods.StartRecord(0);
                 Thread.Sleep(10000);
