@@ -250,8 +250,8 @@ namespace DTRest
         internal static PresetRequest mp4_h265_aac { get; set; } = new(
                 "mp4_h265_aac",
                 "Local File Recording",
-                "MP4 (MPEG-4 Part 14)",
-                "AMD AMF H.265 (HEVC) Encoder",
+                "MP(MPEG-4 Part 14)",
+                "AMD AMF H.265 (HEVC) Encoderr",
                 "AAC (Advanced Audio Coding)",
                 "10M",
                 null,

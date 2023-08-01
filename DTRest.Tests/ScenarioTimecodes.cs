@@ -70,7 +70,10 @@ namespace DTRest.Tests
                 }
 
                 startTimeGap = Convert.ToInt32(firstTimeCode.Subtract(startTime).TotalSeconds);
-                if (startTimeGap > 1 | startTimeGap < -1) { Assert.Fail("Time code of first frame " + timecodeFF + " doesn`t match with Start Time " + startTime); }
+                if (startTimeGap > 1 | startTimeGap < -1) 
+                { 
+                    Assert.Fail("Time code of first frame " + timecodeFF + " doesn`t match with Start Time " + startTime); 
+                }
 
                 if (timecodeLF != "" && timecodeLF.Length >= 8)
                 {

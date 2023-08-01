@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using XUnit.Project.Attributes;
 using Xunit;
 using Xunit.Abstractions;
+using MediaInfoLib;
 
 namespace DTRest.Tests
 {
@@ -28,28 +29,49 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            bool isParametersCorrect = true;
             // Act
             try
             {
-                string result_source_adding = await RestApiMethods.CreateNewSource(Environment.bmd8kProSource);
+                string result_source_adding = await RestApiMethods.CreateNewSource(Environment.mplink_source); // bmd8kProSource
                 string result_preset_adding = await RestApiMethods.CreatePreset(Environment.mkvMpeg4Aac);
                 string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destMkvMpeg4Aac);
-                string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, "bmd8kProSource");
-                string result_dest_setting = await RestApiMethods.SetDestToChannel(0, "destMkvMpeg4Aac");
+                string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name); //bmd8kProSource
+                string result_dest_setting = await RestApiMethods.SetDestToChannel(0, Environment.destMkvMpeg4Aac.Name);
                 string result_set_conversion = await RestApiMethods.SetConversionSettings(Environment.conversionDefault);
                 string result_start_rec = await RestApiMethods.StartRecord(0);
                 Thread.Sleep(10000);
                 string result_stop_rec = await RestApiMethods.StopRecord(0);
-                //Assert
-                Assert.Equal("OK", result_stop_rec);
-                
+
+                Thread.Sleep(3000);
+
+                MediaInfo mediaInfo = new MediaInfo();
+                mediaInfo.Open(Environment.destMkvMpeg4Aac.Location + $"\\{Environment.mplink_source.Name}-{Environment.destMkvMpeg4Aac.Name}.mkv");
+                string height = "";
+                string width = "";
+                string frameRate = "";
+
+                height += mediaInfo.Get(StreamKind.Video, 0, "Height");
+                width += mediaInfo.Get(StreamKind.Video, 0, "Width");
+                frameRate += mediaInfo.Get(StreamKind.Video, 0, "FrameRate");
+
+                if (height != "1080" | width != "1920" | frameRate != "60.000")
+                {
+                    isParametersCorrect = false;
+
+                }
+                output.WriteLine("Height: " + height);
+                output.WriteLine("Width: " + width);
+                output.WriteLine("Frame rate: " + frameRate);
             }
             catch (Exception ex)
             {
                 output.WriteLine(ex.ToString());
             }
             await Utils.ClearAllEntities();
-
+            //Assert
+            Assert.True(isParametersCorrect);
+    
         }
 
         [Fact]

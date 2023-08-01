@@ -29,6 +29,7 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            bool isStopOk = false;
             // Act
             try
             {
@@ -41,15 +42,22 @@ namespace DTRest.Tests
                 string result_start_rec = await RestApiMethods.StartRecord(0);
                 Thread.Sleep(10000);
                 string result_stop_rec = await RestApiMethods.StopRecord(0);
-                output.WriteLine("\nSource adding result:" + result_source_adding);
-                output.WriteLine("\nPreset adding result:" + result_preset_adding);
-                output.WriteLine("\nDestination adding result" + result_adding_dest);
-                Assert.Equal("OK", result_stop_rec);
+
+                if (result_source_adding == "OK" & result_preset_adding == "OK" & result_adding_dest == "OK" & result_channel_setting == "OK" & result_dest_setting == "OK" & result_start_rec == "OK" & result_stop_rec == "OK")
+                {
+                    isStopOk = true;
+                }
+                output.WriteLine("\nSource adding result: " + result_source_adding);
+                output.WriteLine("\nPreset adding result: " + result_preset_adding);
+                output.WriteLine("\nDestination adding result: " + result_adding_dest);
+                
             }
             catch (Exception ex)
             {
                 output.WriteLine(ex.ToString());
             }
+
+            Assert.True(isStopOk);
 
             await Utils.ClearAllEntities();
         }

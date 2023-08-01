@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using XUnit.Project.Attributes;
 using Xunit;
 using Xunit.Abstractions;
+using MediaInfoLib;
 
 
 namespace DTRest.Tests
@@ -29,6 +30,7 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            bool isFormatCorrect = false;
             // Act
             try
             {
@@ -40,16 +42,33 @@ namespace DTRest.Tests
                 string result_start_rec = await RestApiMethods.StartRecord(0);
                 Thread.Sleep(10000);
                 string result_stop_rec = await RestApiMethods.StopRecord(0);
+
+                Thread.Sleep(3000);
+
+                MediaInfo mediainfo = new MediaInfo();
+                mediainfo.Open(Environment.destination.Location + $"\\{Environment.mplink_source.Name}-{Environment.destination.Name}.asf");
+
+                string format = "";
+                format += mediainfo.Get(StreamKind.General, 0, "Format");
+
+                
+                if (format == "Windows Media")
+                {
+                    isFormatCorrect = true;
+                }
+
                 output.WriteLine("\nSource adding result: " + result_source_adding);
                 output.WriteLine("\nPreset adding result: " + result_preset_adding);
                 output.WriteLine("\nDestination adding result: " + result_adding_dest);
-                Assert.Equal("OK", result_stop_rec);
+                output.WriteLine("\nExpected Format: Windows Media. Actual Format: " + format);
+
             }
+
             catch (Exception ex)
             {
                 output.WriteLine(ex.ToString());
             }
-
+            Assert.True(isFormatCorrect);
             await Utils.ClearAllEntities();
         }
     }

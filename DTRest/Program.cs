@@ -23,8 +23,8 @@ namespace DTRest
             List<Device> videoDev = new List<Device>();
             List<Source> sourcesList = new List<Source>();
 
-            //httpClient.DefaultRequestHeaders.Add("Authorization", "Bearer perm:edb98000-3f93-4a24-b983-1b84f530fea1");
-            httpClient.DefaultRequestHeaders.Add("Authorization", "Bearer perm:411b1b7d-2971-42a9-9a0f-9a4503cbe6a9"); 
+            httpClient.DefaultRequestHeaders.Add("Authorization", "Bearer perm:edb98000-3f93-4a24-b983-1b84f530fea1");
+            //httpClient.DefaultRequestHeaders.Add("Authorization", "Bearer perm:411b1b7d-2971-42a9-9a0f-9a4503cbe6a9"); 
             RestApiMethods restApiMethods = new RestApiMethods(httpClient);
 
             ///////////////////////////////////////////////// Вызовы методов ////////////////////////////////////////////////////////////////
@@ -41,9 +41,7 @@ namespace DTRest
             //Thread.Sleep(3000);
             //await RestApiMethods.UpdateSource();
             //await RestApiMethods.RemoveSource();
-            //await RestApiMethods.CreatePreset(Environment.mp4_h265_aac);
-            //await RestApiMethods.CreatePreset2();
-            //await RestApiMethods.CreatePreset3();
+            await RestApiMethods.CreatePreset(Environment.mp4_h265_aac);
             //await RestApiMethods.UpdatePreset();
             //await RestApiMethods.GetPreset();
             //await RestApiMethods.GetPresets();
@@ -100,7 +98,7 @@ namespace DTRest
             //await RestApiMethods.GetMessageState();
             //Thread.Sleep(5000);
             //await RestApiMethods.TakeAction();
-            await RestApiMethods.ClearAllEntities();
+            //await RestApiMethods.ClearAllEntities();
  
         }
     }

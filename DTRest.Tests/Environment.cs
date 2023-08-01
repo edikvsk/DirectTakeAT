@@ -13,13 +13,20 @@ namespace DTRest.Tests
         //internal static string token = "Bearer perm:411b1b7d-2971-42a9-9a0f-9a4503cbe6a9";
         internal static HttpClient httpClient;
 
-        //////////////////////////////////////////          URLS       /////////////////////////////////////
+        //////////////////////////////////////////          URLS and directories      /////////////////////////////////////
         internal static string urlSaveImage = "C:\\Users\\qaServer\\Videos\\DirectTake\\SavedPictures\\image.png";
         //internal static string url = "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles";
         internal static string urlCopyFileTo = "C:\\Users\\qaServer\\Videos\\DirectTake\\Copy";
         internal static string url = "C:\\Users\\makho\\Videos\\DirectTake";
         internal static string urlSaveProject = "C:\\Users\\makho\\Desktop\\Direct Take\\Projects\\dtproject.dtproj";
-        //internal static string projectDirectory = "C:\\Users\\makho\\Desktop\\Direct Take\\Projects";
+        internal static string urlUDP = "udp://239.1.2.3:12345";
+        internal static string urlHlsYoutube = "https://a.upload.youtube.com/http_upload_hls?cid=x4d1-pfr3-bvx2-pfx2-42wm&copy=0&file=";
+        internal static string streamKeyHlsYoutube = "x4d1-pfr3-bvx2-pfx2-42wm";
+        internal static string urlRtmpYoutube = "rtmp://a.rtmp.youtube.com/live2";
+        internal static string streamKeyRtmpYoutube = "tcdz-gjjy-u3zp-tk37-cgca";
+        internal static string dirLogs = "C:\\Users\\makho\\AppData\\Roaming\\DT_logs";
+
+
         /////////////////////////////////////////////////// Sources ////////////////////////////////////////////////////////////////
         internal static SourceRequest logitech_brio_source { get; set; } = new(
                 "0",
@@ -69,6 +76,19 @@ namespace DTRest.Tests
                 timecode,
                 "00:00:00:00",
                 "format='mp4' start_timecode='auto' video::codec='hevc_amf' video::b='10M' audio::codec='aac' audio::profile='aac_main'"
+                );
+
+        internal static PresetRequest mp4_nvidiah265_aac { get; set; } = new(
+                "mp4_nvidiah265_aac",
+                "Local File Recording",
+                "MP4 (MPEG-4 Part 14)",
+                "NVIDIA NVEnc H.265 (HEVC) Encoder",
+                "AAC (Advanced Audio Coding)",
+                "10M",
+                null,
+                timecode,
+                "00:00:00:00",
+                "format='mp4' start_timecode='auto' video::codec='n265' video::b='10M' audio::codec='aac' audio::profile='aac_main'"
                 );
 
         internal static PresetRequest mxfMpeg2PCM16 { get; set; } = new(
@@ -267,6 +287,19 @@ namespace DTRest.Tests
                 "format='mpegts' protocol='udp://' start_timecode='auto' video::codec='hevc_amf' audio::codec='aac' audio::profile='aac_main'"
                 );
 
+        internal static PresetRequest udpIntelQuickSyncHevcAac { get; set; } = new(
+                "udpIntelQuickSyncHevcAac",
+                "Network Streaming",
+                "UDP Streaming",
+                "Intel QuickSync HEVC Encoder",
+                "AAC (Advanced Audio Coding)",
+                null,
+                null,
+                timecode,
+                "00:00:00:00",
+                "format='mpegts' protocol='udp://' start_timecode='auto' video::codec='q265hw' video::qs_impl='MFX_IMPL_HARDWARE(0302)' video::qs_version=' 1.   35' audio::codec='aac' audio::profile='aac_main'"
+                );
+        
         internal static PresetRequest hlsHevcAtsc { get; set; } = new(
                 "hlsHevcAtsc",
                 "Network Streaming",
@@ -309,6 +342,19 @@ namespace DTRest.Tests
                 "Do nothing",
                 null);
 
+        internal static DestinationRequest destination_mp4_nvidiah265_aac { get; set; } = new(
+                "destination_mp4_nvidiah265_aac",
+                url,
+                "Local File Recording",
+                null,
+                null,
+                "{source_name}-{destination_name}",
+                false,
+                "00:00:00",
+                "mp4_nvidiah265_aac",
+                "Do nothing",
+                null);
+        
         internal static DestinationRequest destinationMxfMpeg2PCM16 { get; set; } = new(
                 "destinationMxfMpeg2PCM16",
                 url,
@@ -352,7 +398,7 @@ namespace DTRest.Tests
                 "destUdpHevcAac",
                 null,
                 "Network Streaming",
-                "udp://239.1.2.3:12345",
+                urlUDP,
                 null,
                 "{source_name}_{hour}-{minute}-{second}",
                 false,
@@ -361,6 +407,18 @@ namespace DTRest.Tests
                 null,
                 null);
 
+        internal static DestinationRequest destUdpIntelQuickSyncHevcAac { get; set; } = new(
+                "destUdpIntelQuickSyncHevcAac",
+                null,
+                "Network Streaming",
+                urlUDP,
+                null,
+                "{source_name}_{hour}-{minute}-{second}",
+                false,
+                "00:00:00",
+                "udpIntelQuickSyncHevcAac",
+                null,
+                null);
         
         internal static DestinationRequest destMkvMpeg4Aac { get; set; } = new(
                 "destMkvMpeg4Aac",
@@ -509,8 +567,8 @@ namespace DTRest.Tests
                 "destHlsHevcAtsc",
                 null,
                 "Network Streaming",
-                "https://a.upload.youtube.com/http_upload_hls?cid=x4d1-pfr3-bvx2-pfx2-42wm&copy=0&file=",
-                "x4d1-pfr3-bvx2-pfx2-42wm",
+                urlHlsYoutube,
+                streamKeyHlsYoutube,
                 "{source_name}_{hour}-{minute}-{second}",
                 false,
                 "00:00:00",
@@ -522,8 +580,8 @@ namespace DTRest.Tests
                 "destRtmpH264Mp3",
                 null,
                 "Network Streaming",
-                "rtmp://a.rtmp.youtube.com/live2",
-                "tcdz-gjjy-u3zp-tk37-cgca",
+                urlRtmpYoutube,
+                streamKeyRtmpYoutube,
                 "{source_name}_{hour}-{minute}-{second}",
                 false,
                 "00:00:00",
@@ -633,7 +691,7 @@ namespace DTRest.Tests
                 false,
                 false,
                 15,
-                "C:\\Users\\makho\\AppData\\Roaming\\DT_logs"
+                dirLogs
                 );
 
         internal static ProjectRequest project { get; set; } = new(
@@ -662,7 +720,7 @@ namespace DTRest.Tests
                 "In Sync only"
                 );
 
-        internal static SourceRequest source { get; set; } = new(
+        internal static SourceRequest webcam_source { get; set; } = new(
                 "0",
                 new Device(2, 3, "Микрофон(2 - HD Pro Webcam C920)"),
                 null,
@@ -772,7 +830,7 @@ namespace DTRest.Tests
                 "Local File Recording",
                 null,
                 null,
-                "{source_name}-{hour}-{minute}",
+                "{source_name}-{destination_name}",
                 false,
                 "00:00:00",
                 "my_preset",
