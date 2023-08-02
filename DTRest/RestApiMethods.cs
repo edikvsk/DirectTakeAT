@@ -292,6 +292,26 @@ namespace DTRest
             return status;
         }
 
+        public static async Task<string> CreateNDISource(NDISourceRequest? ndiSourceRequest)
+        {
+            Console.WriteLine("\n\n" + DateTime.Now + "\tCreate New Source has invoked");
+            string strToSend = JsonSerializer.Serialize(ndiSourceRequest ?? Environment.ndi_source2);
+            // отправляем запрос
+            var content = new System.Net.Http.StringContent(strToSend, Encoding.UTF8, "application/json");
+            var request = new HttpRequestMessage
+            {
+                Method = HttpMethod.Post,
+                RequestUri = new Uri(Program.url + "/sources"),
+                Content = content
+            };
+            using HttpResponseMessage response = await HttpClient.SendAsync(request);
+            Console.WriteLine($"Status: {response.StatusCode}\n");
+            // содержимое ответа
+            Console.WriteLine($"Create new source response: {response}. Status Code: {response.StatusCode}");
+            string status = response.StatusCode.ToString();
+            return status;
+        }
+
         public static async Task<string> GetSource(int sourceIndex)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tGet Source has invoked");

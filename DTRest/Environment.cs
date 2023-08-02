@@ -131,8 +131,33 @@ namespace DTRest
                 "webcam_source",
                 new Device(0, 4, "Logitech BRIO"));
 
+        internal static double[] audioMeters = { 0.0, 0.0 };
+        internal static string[] autoVideoFormats = new string[] { "<Auto/Not Specified>", "<None>" };
+        internal static string[] ndiVideoLines = new string[] {
+        "DESKTOP-31I5KD5 (My Connection)",
+        "DESKTOP-31I5KD5 (Remote Connection)",
+        "DESKTOP-31I5KD5 (My_NDI_Stream)",
+        "MACBOOK-PRO-VIKTORIA.LOCAL (NDI Virtual Input)" };
+
+        internal static NDISourceRequest ndi_source2 { get; set; } = new(
+            new Device(0, 1, "NDI Receiver"),
+            "ndi_source2",
+            "1080i29 • ",
+            audioMeters,
+            null,
+            5,
+            "DESKTOP-31I5KD5 (My_NDI_Stream)",
+            autoVideoFormats,
+            null,
+            null,
+            null,
+            0.0,
+            0.0,
+            ndiVideoLines);
+
+
         //предусловие: завещать в playlist sample на ndi 
-        
+
         internal static SourceRequest ndi_source { get; set; } = new(
                 "0",
                 null,
@@ -251,7 +276,7 @@ namespace DTRest
                 "mp4_h265_aac",
                 "Local File Recording",
                 "MP(MPEG-4 Part 14)",
-                "AMD AMF H.265 (HEVC) Encoderr",
+                "AMD AMF H.265 (HEVC) Encoder",
                 "AAC (Advanced Audio Coding)",
                 "10M",
                 null,

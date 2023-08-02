@@ -32,11 +32,11 @@ namespace DTRest.Tests
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
             // Act
-            string result = await RestApiMethods.CreatePreset(Environment.second_preset);
+            string result = await RestApiMethods.CreatePreset(Environment.mp4HevcTimecodeSystemTime); //second_preset
             // Assert
             Assert.Equal("OK", result);
             output.WriteLine("Result: " + result);
-            await Utils.ClearAllEntities();
+            //await Utils.ClearAllEntities();
         }
 
         [Fact]
@@ -153,7 +153,7 @@ namespace DTRest.Tests
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
             // Act
             string resultAddingPreset = await RestApiMethods.CreatePreset(Environment.my_preset);
-            string result = await RestApiMethods.UpdatePreset(0, Environment.my_updated_preset);
+            string result = await RestApiMethods.UpdatePreset(0, Environment.mp4NvidiaHevcTimecodeSystemTime);
             // Assert
             Assert.Equal("OK", result);
             output.WriteLine("Result: " + result);
