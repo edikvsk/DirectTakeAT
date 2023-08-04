@@ -19,7 +19,7 @@ namespace DTRest.Tests
             this.output = output;
         }
 
-        [Fact]
+        [Fact, TestPriority(18)]
         public async Task SyncRecording()
         {
             // Arrange

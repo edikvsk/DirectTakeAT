@@ -21,7 +21,7 @@ namespace DTRest.Tests
             this.output = output;
         }
 
-        [Fact]
+        [Fact, TestPriority(35)]
         public async void CreateDestination()
         {
             // Arrange
@@ -42,7 +42,7 @@ namespace DTRest.Tests
             await Utils.ClearAllEntities();
         }
 
-        [Fact]
+        [Fact, TestPriority(36)]
         public async void GetDestination()
         {
             // Arrange
@@ -75,7 +75,7 @@ namespace DTRest.Tests
 
         }
 
-        [Fact]
+        [Fact, TestPriority(37)]
         public async void GetDestinations()
         {
             // Arrange
@@ -110,7 +110,7 @@ namespace DTRest.Tests
 
         }
 
-        [Fact]
+        [Fact, TestPriority(38)]
         public async void UpdateDestination()
         {
             // Arrange
@@ -133,7 +133,7 @@ namespace DTRest.Tests
             await Utils.ClearAllEntities();
         }
 
-        [Fact]
+        [Fact, TestPriority(39)]
         public async void RemoveDestination()
         {
             // Arrange

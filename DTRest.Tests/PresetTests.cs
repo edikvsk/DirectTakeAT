@@ -21,7 +21,7 @@ namespace DTRest.Tests
             this.output = output;
         }
 
-        [Fact]
+        [Fact, TestPriority(29)]
         public async void CreatePreset()
         {
             // Arrange
@@ -32,14 +32,14 @@ namespace DTRest.Tests
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
             // Act
-            string result = await RestApiMethods.CreatePreset(Environment.mp4HevcTimecodeSystemTime); //second_preset
+            string result = await RestApiMethods.CreatePreset(Environment.second_preset); 
             // Assert
             Assert.Equal("OK", result);
             output.WriteLine("Result: " + result);
             //await Utils.ClearAllEntities();
         }
 
-        [Fact]
+        [Fact, TestPriority(30)]
         public async void GetPreset()
         {
             // Arrange
@@ -69,7 +69,7 @@ namespace DTRest.Tests
             await Utils.ClearAllEntities();
         }
 
-        [Fact]
+        [Fact, TestPriority(31)]
         public async void GetEncodingContainers()
         {
             // Arrange
@@ -109,7 +109,7 @@ namespace DTRest.Tests
             await Utils.ClearAllEntities();
         }
 
-        [Fact]
+        [Fact, TestPriority(32)]
         public async void GetPresets()
         {
             // Arrange
@@ -141,7 +141,7 @@ namespace DTRest.Tests
             await RestApiMethods.ClearAllEntities();
         }
 
-        [Fact]
+        [Fact, TestPriority(33)]
         public async void UpdatePreset()
         {
             // Arrange
@@ -160,7 +160,7 @@ namespace DTRest.Tests
             await Utils.ClearAllEntities();
         }
 
-        [Fact]
+        [Fact, TestPriority(34)]
         public async void RemovePreset()
         {
             // Arrange

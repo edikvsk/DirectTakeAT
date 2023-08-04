@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using Xunit.Abstractions;
 using MediaInfoLib;
 using Newtonsoft.Json.Linq;
+using XUnit.Project.Attributes;
 
 namespace DTRest.Tests
 {
@@ -19,7 +20,7 @@ namespace DTRest.Tests
             this.output = output;
         }
 
-        [Fact]
+        [Fact, TestPriority(19)]
         public async void recUseEmbeddedTimecode()
         {
             // Arrange
@@ -105,7 +106,7 @@ namespace DTRest.Tests
 
         }
 
-        [Fact]
+        [Fact, TestPriority(20)]
         public async void recTimecodeUseSystemTime()
         {
             // Arrange
@@ -188,7 +189,7 @@ namespace DTRest.Tests
 
         }
 
-        [Fact]
+        [Fact, TestPriority(21)]
         public async void recManualTimeCode()
         {
             // Arrange
@@ -275,7 +276,7 @@ namespace DTRest.Tests
             await Utils.ClearAllEntities();
         }
 
-        [Fact]
+        [Fact, TestPriority(22)]
         public async void recDisableTimeCode()
         {
             // Arrange

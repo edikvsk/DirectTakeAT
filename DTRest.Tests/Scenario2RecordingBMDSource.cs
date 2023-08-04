@@ -33,8 +33,7 @@ namespace DTRest.Tests
 
             // Play file
             MFileClass mFile = new MFileClass();
-            string pathToFile = @"C:\Users\qaServer\Videos\Captures\PXL.mp4";
-            mFile.FileNameSet(pathToFile, "");
+            mFile.FileNameSet(Environment.dirFileToPlay, "");
             Thread.Sleep(2000);
             mFile.FilePlayStart();
             // Create an instance of MRenderer object

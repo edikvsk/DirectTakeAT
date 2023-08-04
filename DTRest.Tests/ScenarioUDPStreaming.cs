@@ -20,7 +20,7 @@ namespace DTRest.Tests
             this.output = output;
         }
 
-        [Fact, TestPriority(3)]
+        [Fact, TestPriority(23)]
         public async void udpStreaming()
         {
             // Arrange

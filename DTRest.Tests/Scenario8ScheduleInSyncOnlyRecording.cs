@@ -18,7 +18,7 @@ namespace DTRest.Tests
             this.output = output;
         }
 
-        [Fact]
+        [Fact, TestPriority(8)]
         public async Task scheduleInSyncOnlyRecording()
         {
             // Arrange

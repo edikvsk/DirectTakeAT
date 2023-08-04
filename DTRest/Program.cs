@@ -24,9 +24,9 @@ namespace DTRest
             List<Device> videoDev = new List<Device>();
             List<Source> sourcesList = new List<Source>();
 
-            httpClient.DefaultRequestHeaders.Add("Authorization", "Bearer perm:edb98000-3f93-4a24-b983-1b84f530fea1");
+            //httpClient.DefaultRequestHeaders.Add("Authorization", "Bearer perm:edb98000-3f93-4a24-b983-1b84f530fea1");
             //httpClient.DefaultRequestHeaders.Add("Authorization", "Bearer perm:411b1b7d-2971-42a9-9a0f-9a4503cbe6a9"); 
-            RestApiMethods restApiMethods = new RestApiMethods(httpClient);
+            //RestApiMethods restApiMethods = new RestApiMethods(httpClient);
 
             ///////////////////////////////////////////////// Вызовы методов ////////////////////////////////////////////////////////////////
             //await RestApiMethods.AppState();
@@ -100,6 +100,15 @@ namespace DTRest
             //Thread.Sleep(5000);
             //await RestApiMethods.TakeAction();
             //await RestApiMethods.ClearAllEntities();
+            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, "https://www.google.com");
+            using HttpResponseMessage response = await httpClient.SendAsync(request);
+            Console.WriteLine(response.Content.ReadAsStringAsync());
+
+
+
+
+            // выполняем запрос
+
 
         }
     }

@@ -21,7 +21,7 @@ namespace DTRest.Tests
             this.output = output;
         }
 
-        [Fact, TestPriority(2)]
+        [Fact, TestPriority(9)]
         public async void ndiSourceRecording()
         {
             // Arrange
@@ -32,20 +32,21 @@ namespace DTRest.Tests
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
 
+            // Create NDI Renderer
             MRendererClass m_objRenderer = new MRendererClass();
-            MLiveClass m_objLive = new MLiveClass();
             MFileClass m_objFile = new MFileClass();
 
             // Play file
             m_objFile.FileNameSet(Environment.dirFileToPlay, "");
             m_objFile.FilePlayStart();
 
-            // NDI Renderer
+            // Set NDI Renderer
             m_objRenderer.DeviceSet("renderer", "NDI Renderer", "");
             m_objRenderer.DeviceSet("renderer::line-out", "My_NDI_Stream", "");
             m_objRenderer.ObjectStart(m_objFile);
 
             Thread.Sleep(3000);
+            
             // Act
             try
             {

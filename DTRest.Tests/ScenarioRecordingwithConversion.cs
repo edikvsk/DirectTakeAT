@@ -19,7 +19,7 @@ namespace DTRest.Tests
             this.output = output;
         }
 
-        [Fact]
+        [Fact, TestPriority(10)]
         public async void bmdRecConvDefault()
         {
             // Arrange
@@ -74,7 +74,7 @@ namespace DTRest.Tests
     
         }
 
-        [Fact]
+        [Fact, TestPriority(11)]
         public async void bmdRecConvField1First()
         {
             // Arrange
@@ -104,7 +104,7 @@ namespace DTRest.Tests
             await Utils.ClearAllEntities();
         }
 
-        [Fact]
+        [Fact, TestPriority(12)]
         public async void bmdRecConvField2First()
         {
             // Arrange
@@ -133,7 +133,7 @@ namespace DTRest.Tests
             await Utils.ClearAllEntities();
         }
 
-        [Fact]
+        [Fact, TestPriority(13)]
         public async void bmdRecConvProgressive()
         {
             // Arrange
@@ -163,7 +163,7 @@ namespace DTRest.Tests
             await Utils.ClearAllEntities();
         }
 
-        [Fact]
+        [Fact, TestPriority(14)]
         public async void bmdRecConvInverse()
         {
             // Arrange
@@ -194,7 +194,7 @@ namespace DTRest.Tests
 
         }
 
-        [Fact]
+        [Fact, TestPriority(15)]
         public async void bmdRecConvOneField()
         {
             // Arrange
@@ -226,7 +226,7 @@ namespace DTRest.Tests
 
         }
 
-        [Fact]
+        [Fact, TestPriority(16)]
         public async void bmdRecConvDeinterlaceF1()
         {
             // Arrange
@@ -257,7 +257,7 @@ namespace DTRest.Tests
 
         }
 
-        [Fact]
+        [Fact, TestPriority(17)]
         public async void bmdRecConvDeinterlaceF2()
         {
             // Arrange

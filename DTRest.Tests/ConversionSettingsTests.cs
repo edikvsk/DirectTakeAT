@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Text.Json;
+using XUnit.Project.Attributes;
 //using JsonSerializer = System.Text.Json.JsonSerializer;
 
 namespace DTRest.Tests
@@ -12,7 +13,7 @@ namespace DTRest.Tests
     public class ConversionSettingsTests
     {
 
-        [Fact]
+        [Fact, TestPriority(44)]
         public async void GetConversionSettings()
         {
             // Arrange
@@ -44,7 +45,7 @@ namespace DTRest.Tests
             await Utils.ClearAllEntities();
         }
 
-        [Fact]
+        [Fact, TestPriority(45)]
         public async void SetConversionSettings()
         {
             // Arrange
@@ -61,7 +62,7 @@ namespace DTRest.Tests
             await Utils.ClearAllEntities();
         }
 
-        [Fact]
+        [Fact, TestPriority(46)]
         public async void GetConversionConfig()
         {
             // Arrange

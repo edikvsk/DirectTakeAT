@@ -21,7 +21,7 @@ namespace DTRest.Tests
             this.output = output;
         }
 
-        [Fact]
+        [Fact, TestPriority(40)]
         public async void AppState()
         {
             // Arrange
@@ -38,7 +38,7 @@ namespace DTRest.Tests
             await Utils.ClearAllEntities();
         }
 
-        [Fact]
+        [Fact, TestPriority(41)]
         public async void StartNewProject()
         {
             // Arrange
@@ -76,7 +76,7 @@ namespace DTRest.Tests
             await Utils.ClearAllEntities();
         }
 
-        [Fact]
+        [Fact, TestPriority(42)]
         public async void SaveProject()
         {
             // Arrange
@@ -109,7 +109,7 @@ namespace DTRest.Tests
             await Utils.ClearAllEntities();
         }
 
-        [Fact]
+        [Fact, TestPriority(43)]
         public async void LoadProject()
         {
             // Arrange

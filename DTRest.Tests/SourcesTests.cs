@@ -21,7 +21,7 @@ namespace DTRest.Tests
             this.output = output;
         }
 
-        [Fact, TestPriority(0)]
+        [Fact, TestPriority(24)]
         public async void CreateNewSource()
         {
             // Arrange
@@ -39,7 +39,7 @@ namespace DTRest.Tests
             await Utils.ClearAllEntities();
         }
 
-        [Fact, TestPriority(1)]
+        [Fact, TestPriority(25)]
         public async void GetSource()
         {
             // Arrange
@@ -71,7 +71,7 @@ namespace DTRest.Tests
             await Utils.ClearAllEntities();
         }
 
-        [Fact, TestPriority(2)]
+        [Fact, TestPriority(26)]
         public async void GetSources()
         {
             // Arrange
@@ -103,7 +103,7 @@ namespace DTRest.Tests
             await Utils.ClearAllEntities();
         }
 
-        [Fact, TestPriority(3)]
+        [Fact, TestPriority(27)]
         public async void UpdateSource()
         {
             // Arrange
@@ -121,7 +121,7 @@ namespace DTRest.Tests
             await Utils.ClearAllEntities();
         }
 
-        [Fact, TestPriority(4)]
+        [Fact, TestPriority(28)]
         public async void RemoveSource()
         {
             // Arrange
