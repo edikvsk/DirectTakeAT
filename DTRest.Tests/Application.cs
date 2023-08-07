@@ -35,6 +35,9 @@ namespace DTRest.Tests
             string result = await RestApiMethods.AppState();
             // Assert
             Assert.Equal("OK", result);
+
+            output.WriteLine("Getting app state result: " + result);
+
             await Utils.ClearAllEntities();
         }
 
@@ -72,7 +75,16 @@ namespace DTRest.Tests
             }
 
             Assert.True(result);
-            
+
+            output.WriteLine("Source adding result: " + sourceAddingResult);
+            output.WriteLine("Source setting to channel result: " + sourceSettingToChannel);
+            output.WriteLine("Preset adding result: " + presetAddingResult);
+            output.WriteLine("Destination adding result: " + destinationAddingResult);
+            output.WriteLine("Destination setting to channel result: " + destinationSettingToChannel);
+            output.WriteLine("Set conversion settings result: " + setConversionResult);
+            output.WriteLine("Set schedule result: " + setScheduleResult);
+            output.WriteLine("Starting new project result: " + startNewProjectResult);
+
             await Utils.ClearAllEntities();
         }
 
@@ -105,6 +117,15 @@ namespace DTRest.Tests
 
             //Assert
             Assert.True(result);
+
+            output.WriteLine("Source adding result: " + sourceAddingResult);
+            output.WriteLine("Source setting to channel result: " + sourceSettingToChannel);
+            output.WriteLine("Preset adding result: " + presetAddingResult);
+            output.WriteLine("Destination adding result: " + destinationAddingResult);
+            output.WriteLine("Destination setting to channel result: " + destinationSettingToChannel);
+            output.WriteLine("Set conversion settings result: " + setConversionResult);
+            output.WriteLine("Set schedule result: " + setScheduleResult);
+            output.WriteLine("Saving project result: " + saveProject);
 
             await Utils.ClearAllEntities();
         }
@@ -149,6 +170,16 @@ namespace DTRest.Tests
 
             //Assert
             Assert.True(result);
+
+            output.WriteLine("Source adding result: " + sourceAddingResult);
+            output.WriteLine("Source setting to channel result: " + sourceSettingToChannel);
+            output.WriteLine("Preset adding result: " + presetAddingResult);
+            output.WriteLine("Destination adding result: " + destinationAddingResult);
+            output.WriteLine("Destination setting to channel result: " + destinationSettingToChannel);
+            output.WriteLine("Set conversion settings result: " + setConversionResult);
+            output.WriteLine("Set schedule result: " + setScheduleResult);
+            output.WriteLine("Starting new project result: " + startNewProject);
+            output.WriteLine("Loading project result: " + loadProject);
 
             await Utils.ClearAllEntities();
         }

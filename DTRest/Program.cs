@@ -100,14 +100,7 @@ namespace DTRest
             //Thread.Sleep(5000);
             //await RestApiMethods.TakeAction();
             //await RestApiMethods.ClearAllEntities();
-            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, "https://www.google.com");
-            using HttpResponseMessage response = await httpClient.SendAsync(request);
-            Console.WriteLine(response.Content.ReadAsStringAsync());
-
-
-
-
-            // выполняем запрос
+        
 
 
         }
