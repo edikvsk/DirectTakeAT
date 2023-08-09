@@ -47,7 +47,7 @@ namespace DTRest.Tests
             myLive.DeviceSet("mplink", "mp://mplaylist", "");
             myLive.ObjectStart(null);
 
-            bool isFormatCorrect = false;
+            bool isParametersCorrect = false;
             // Act
             try
             {
@@ -66,27 +66,39 @@ namespace DTRest.Tests
                 mediainfo.Open(Environment.destination.Location + $"\\{Environment.mplink_source.Name}-{Environment.destination.Name}.asf");
 
                 string format = "";
-                format += mediainfo.Get(StreamKind.General, 0, "Format");
+                string videoCodec = "";
+                string audioCodec = "";
 
-                
-                if (format == "Windows Media")
+                format += mediainfo.Get(StreamKind.General, 0, "Format");
+                videoCodec += mediainfo.Get(StreamKind.Video, 0, "Format");
+                audioCodec += mediainfo.Get(StreamKind.Audio, 0, "Format");
+
+
+                if (format == "Windows Media" & videoCodec == "AVC" & audioCodec == "MPEG Audio")
                 {
-                    isFormatCorrect = true;
+                    isParametersCorrect = true;
                 }
 
                 output.WriteLine("\nSource adding result: " + result_source_adding);
                 output.WriteLine("\nPreset adding result: " + result_preset_adding);
                 output.WriteLine("\nDestination adding result: " + result_adding_dest);
                 output.WriteLine("\nExpected Format: Windows Media. Actual Format: " + format);
+                output.WriteLine("Expected video codec: AVC. Actual video codec: " + videoCodec);
+                output.WriteLine("Expected audio codec: MPEG Audio. Actual video codec: " + audioCodec);
 
+                mediainfo.Close();
             }
 
             catch (Exception ex)
             {
                 output.WriteLine(ex.ToString());
             }
-            Assert.True(isFormatCorrect);
+
             await Utils.ClearAllEntities();
+
+            //Assert
+            Assert.True(isParametersCorrect);
+            
         }
     }
 }

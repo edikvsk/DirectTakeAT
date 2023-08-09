@@ -35,8 +35,10 @@ namespace DTRest.Tests
             string result = await RestApiMethods.CreatePreset(Environment.second_preset); 
             // Assert
             Assert.Equal("OK", result);
+
             output.WriteLine("Result: " + result);
-            //await Utils.ClearAllEntities();
+
+            await Utils.ClearAllEntities();
         }
 
         [Fact, TestPriority(30)]

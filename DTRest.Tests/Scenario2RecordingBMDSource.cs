@@ -8,6 +8,7 @@ using Xunit;
 using Xunit.Abstractions;
 using XUnit.Project.Attributes;
 using MPLATFORMLib;
+using MediaInfoLib;
 
 namespace DTRest.Tests
 {
@@ -30,12 +31,14 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            bool isParametersCorrect = false;
 
             // Play file
             MFileClass mFile = new MFileClass();
             mFile.FileNameSet(Environment.dirFileToPlay, "");
             Thread.Sleep(2000);
             mFile.FilePlayStart();
+            mFile.PropsSet("loop", "true");
             // Create an instance of MRenderer object
             MRendererClass pRender = new MRendererClass();
             //Enumerate devices
@@ -51,16 +54,7 @@ namespace DTRest.Tests
                 pRender.DeviceGetByIndex(0, "renderer", i, out strName, out strXML);
                 renderersList.Add(strName);
             }
-            //Specify the required device name
-            /*int indexDevice = 0;
-            
-            for (int i = 0; i < renderersList.Count; i++)
-            {
-                if (renderersList[i].Contains("Decklink"))
-                {
-                    indexDevice = i;
-                }
-            }*/
+
             pRender.DeviceSet("renderer", "DeckLink 8K Pro", "");
             // Set output line
             int nCount = 0;
@@ -93,25 +87,43 @@ namespace DTRest.Tests
             Thread.Sleep(2000);
 
             // Act
-            try
+            string result_source_adding = await RestApiMethods.CreateNewSource(Environment.bmd8kProSource);
+            string result_preset_adding = await RestApiMethods.CreatePreset(Environment.mxfMpeg2PCM16);
+            string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destinationMxfMpeg2PCM16);
+            string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, "bmd8kProSource");
+            string result_dest_setting = await RestApiMethods.SetDestToChannel(0, "destinationMxfMpeg2PCM16");
+            string result_start_rec = await RestApiMethods.StartRecord(0);
+            Thread.Sleep(10000);
+            string result_stop_rec = await RestApiMethods.StopRecord(0);
+
+            Thread.Sleep(3000);
+
+            MediaInfo mediainfo = new MediaInfo();
+            mediainfo.Open(Environment.destinationMxfMpeg2PCM16.Location + $"\\{Environment.bmd8kProSource.Name}-{Environment.destinationMxfMpeg2PCM16.Name}.mxf");
+
+            string format = "";
+            string videoCodec = "";
+            string audioCodec = "";
+
+            format += mediainfo.Get(StreamKind.General, 0, "Format");
+            videoCodec += mediainfo.Get(StreamKind.Video, 0, "Format");
+            audioCodec += mediainfo.Get(StreamKind.Audio, 0, "Format");
+
+            if (format == "MXF" & videoCodec == "MPEG Video" & audioCodec == "PCM")
             {
-                string result_source_adding = await RestApiMethods.CreateNewSource(Environment.bmd8kProSource);
-                string result_preset_adding = await RestApiMethods.CreatePreset(Environment.mxfMpeg2PCM16);
-                string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destinationMxfMpeg2PCM16);
-                string result_channel_setting = await RestApiMethods.SetSourceForChannel(1, "bmd8kProSource");
-                string result_dest_setting = await RestApiMethods.SetDestToChannel(1, "destinationMxfMpeg2PCM16");
-                string result_start_rec = await RestApiMethods.StartRecord(1);
-                Thread.Sleep(10000);
-                string result_stop_rec = await RestApiMethods.StopRecord(1);
-                //Assert
-                Assert.Equal("OK", result_stop_rec);
+                isParametersCorrect = true;
             }
-            
-            catch (Exception ex)
-            {
-                output.WriteLine(ex.ToString());
-            }
+
+            output.WriteLine("Expected format: MXF. Actual format: " + format);
+            output.WriteLine("Expected video codec: MPEG Video. Actual video codec: " + videoCodec);
+            output.WriteLine("Expected audio codec: PCM. Actual video codec: " + audioCodec);
+
+            mediainfo.Close();
+
             await Utils.ClearAllEntities();
+
+            //Assert
+            Assert.True(isParametersCorrect);
 
         }
     }

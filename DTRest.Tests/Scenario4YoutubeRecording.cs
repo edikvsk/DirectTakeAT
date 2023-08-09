@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using XUnit.Project.Attributes;
 using Xunit;
 using Xunit.Abstractions;
+using MPLATFORMLib;
 
 
 namespace DTRest.Tests
@@ -30,6 +31,60 @@ namespace DTRest.Tests
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
             bool isStopOk = false;
+
+            // Play file
+            MFileClass mFile = new MFileClass();
+            mFile.FileNameSet(Environment.dirFileToPlay, "");
+            Thread.Sleep(2000);
+            mFile.FilePlayStart();
+            mFile.PropsSet("loop", "true");
+            // Create an instance of MRenderer object
+            MRendererClass pRender = new MRendererClass();
+            //Enumerate devices
+            int devices = 0;
+
+            pRender.DeviceGetCount(0, "renderer", out devices);
+
+            List<string> renderersList = new List<string>();
+            for (int i = 0; i < devices; i++)
+            {
+                string strName;
+                string strXML;
+                pRender.DeviceGetByIndex(0, "renderer", i, out strName, out strXML);
+                renderersList.Add(strName);
+            }
+
+            pRender.DeviceSet("renderer", "DeckLink 8K Pro", "");
+            // Set output line
+            int nCount = 0;
+            try
+            {
+                pRender.DeviceGetCount(0, "renderer::line-out", out nCount);
+
+            }
+            catch { }
+
+            List<string> myLinesList = new List<string>();
+            if (nCount > 0)
+            {
+                for (int i = 0; i < nCount; i++)
+                {
+                    string strName;
+                    string strDesc;
+                    pRender.DeviceGetByIndex(0, "renderer::line-out", i, out strName, out strDesc);
+                    myLinesList.Add(strName);
+                    Console.WriteLine(myLinesList);
+
+                }
+            }
+
+            // Set the desired line
+            pRender.DeviceSet("renderer::line-out", myLinesList[0], "");
+            // Start output
+            (pRender as IMObject).ObjectStart(mFile);
+            //pRender.ObjectStart(mFile);
+            Thread.Sleep(2000);
+
             // Act
             try
             {
@@ -57,9 +112,12 @@ namespace DTRest.Tests
                 output.WriteLine(ex.ToString());
             }
 
+            await Utils.ClearAllEntities();
+            
+            //Assert
             Assert.True(isStopOk);
 
-            await Utils.ClearAllEntities();
+            
         }
     }
 }

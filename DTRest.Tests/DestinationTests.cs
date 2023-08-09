@@ -61,13 +61,12 @@ namespace DTRest.Tests
             {
                 DestinationRequest? dest = JsonSerializer.Deserialize<DestinationRequest>(resultGettingDestination);
                 isTypeEqual = true;
-                output.WriteLine("Destination: " + resultGettingDestination);
+                output.WriteLine("You create and then get destination: " + resultGettingDestination);
             }
 
             catch (Exception ex)
             {
                 output.WriteLine(ex.Message);
-                output.WriteLine("Destination: " + resultGettingDestination);
             }
             // Assert
             Assert.True(isTypeEqual);
@@ -151,7 +150,9 @@ namespace DTRest.Tests
 
             // Assert
             Assert.Equal("OK", resultRemovingDestination);
+
             output.WriteLine("Result: " + resultRemovingDestination);
+
             await Utils.ClearAllEntities();
 
         }

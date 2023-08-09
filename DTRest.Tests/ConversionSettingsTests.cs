@@ -6,12 +6,20 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Text.Json;
 using XUnit.Project.Attributes;
+using Microsoft.VisualStudio.TestPlatform.Utilities;
+using Xunit.Abstractions;
 //using JsonSerializer = System.Text.Json.JsonSerializer;
 
 namespace DTRest.Tests
 {
     public class ConversionSettingsTests
     {
+        private readonly ITestOutputHelper output;
+
+        public ConversionSettingsTests(ITestOutputHelper output)
+        {
+            this.output = output;
+        }
 
         [Fact, TestPriority(44)]
         public async void GetConversionSettings()
@@ -34,14 +42,15 @@ namespace DTRest.Tests
                 {
                     isTypeEqual = true;
                 }
-
-
+                output.WriteLine("Get conversion settings result: " + result);
             }
             catch (Exception e)
             {
-                Console.WriteLine(e);
+                output.WriteLine(e.ToString());
             }
             Assert.True(isTypeEqual);
+
+
             await Utils.ClearAllEntities();
         }
 
@@ -57,8 +66,28 @@ namespace DTRest.Tests
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
             // Act
             string result = await RestApiMethods.SetConversionSettings(Environment.conversionDefault);
+            string getConfig = await RestApiMethods.GetConversionConfig();
+
+            bool isConfigsEqual = false;
+
+            try
+            {
+                ConversionSettings? config = JsonSerializer.Deserialize<ConversionSettings>(getConfig);
+                if (config.IsEnabled == Environment.conversionDefault.IsEnabled & config.VideoFormat == Environment.conversionDefault.VideoFormat &
+                    config.Interlace == Environment.conversionDefault.Interlace & config.FrameRate == Environment.conversionDefault.FrameRate &
+                    config.AudioSampleRate == Environment.conversionDefault.AudioSampleRate & config.AudioChannel == Environment.conversionDefault.AudioChannel
+                    & config.AudioBit == Environment.conversionDefault.AudioBit)
+                {
+                    isConfigsEqual = true;
+                    output.WriteLine("You setted config: " + getConfig);
+                }
+
+            }
+            catch (Exception e) { output.WriteLine(e.ToString()); }
+            
             // Assert
-            Assert.Equal("OK", result);
+            Assert.True(isConfigsEqual);
+
             await Utils.ClearAllEntities();
         }
 
@@ -86,6 +115,8 @@ namespace DTRest.Tests
                 Console.WriteLine(e);
             }
             Assert.True(isTypeEqual);
+
+            output.WriteLine("Get conversion config result: " + result);
 
             await Utils.ClearAllEntities();
         }

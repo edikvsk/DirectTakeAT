@@ -29,7 +29,7 @@ namespace DTRest.Tests
 
         internal static string ComputerName = "DESKTOP-31I5KD5";
 
-        internal static string dirFileToPlay = @"C:\Users\makho\Desktop\Movies\Wednesday_Season_1\Wednesday.S01E03.avi";
+        internal static string dirFileToPlay = @"C:\Users\makho\Videos\DirectTake\TestVideos\PXL.mp4";
         /////////////////////////////////////////////////// Sources ////////////////////////////////////////////////////////////////
         internal static SourceRequest logitech_brio_source { get; set; } = new(
                 "0",
@@ -738,7 +738,7 @@ namespace DTRest.Tests
 
         internal static SourceRequest webcam_source { get; set; } = new(
                 "0",
-                new Device(2, 3, "Микрофон(2 - HD Pro Webcam C920)"),
+                new Device(2, 4, "Микрофон(2 - HD Pro Webcam C920)"),
                 null,
                 "HD1080-30p MJPG 1920x1080@30.00p 16:9",
                 null,

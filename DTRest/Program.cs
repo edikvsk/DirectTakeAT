@@ -9,6 +9,8 @@ using DTRest.Models;
 using MPLATFORMLib;
 
 
+
+
 namespace DTRest
 {
 
@@ -100,8 +102,6 @@ namespace DTRest
             //Thread.Sleep(5000);
             //await RestApiMethods.TakeAction();
             //await RestApiMethods.ClearAllEntities();
-        
-
 
         }
     }

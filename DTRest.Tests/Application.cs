@@ -9,6 +9,7 @@ using Xunit.Abstractions;
 using XUnit.Project;
 using XUnit.Project.Attributes;
 using XUnit.Project.Orderers;
+using MPLATFORMLib;
 
 namespace DTRest.Tests
 {
@@ -33,12 +34,11 @@ namespace DTRest.Tests
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
             // Act
             string result = await RestApiMethods.AppState();
+            
             // Assert
             Assert.Equal("OK", result);
 
             output.WriteLine("Getting app state result: " + result);
-
-            await Utils.ClearAllEntities();
         }
 
         [Fact, TestPriority(41)]
@@ -51,6 +51,22 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
+            bool isFormatCorrect = false;
+
             // Act
             string sourceAddingResult = await RestApiMethods.CreateNewSource(Environment.mplink_source);
             string sourceSettingToChannel = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
@@ -73,7 +89,9 @@ namespace DTRest.Tests
             {
                 result = true;
             }
-
+            await Utils.ClearAllEntities();
+            
+            //Assert
             Assert.True(result);
 
             output.WriteLine("Source adding result: " + sourceAddingResult);
@@ -85,7 +103,6 @@ namespace DTRest.Tests
             output.WriteLine("Set schedule result: " + setScheduleResult);
             output.WriteLine("Starting new project result: " + startNewProjectResult);
 
-            await Utils.ClearAllEntities();
         }
 
         [Fact, TestPriority(42)]
@@ -98,6 +115,22 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
+            bool isFormatCorrect = false;
+
             // Act
             string sourceAddingResult = await RestApiMethods.CreateNewSource(Environment.mplink_source);
             string sourceSettingToChannel = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
@@ -115,6 +148,8 @@ namespace DTRest.Tests
                 result = true;
             }
 
+            await Utils.ClearAllEntities();
+
             //Assert
             Assert.True(result);
 
@@ -126,8 +161,6 @@ namespace DTRest.Tests
             output.WriteLine("Set conversion settings result: " + setConversionResult);
             output.WriteLine("Set schedule result: " + setScheduleResult);
             output.WriteLine("Saving project result: " + saveProject);
-
-            await Utils.ClearAllEntities();
         }
 
         [Fact, TestPriority(43)]
@@ -140,6 +173,22 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
+            bool isFormatCorrect = false;
+
             // Act
             string sourceAddingResult = await RestApiMethods.CreateNewSource(Environment.mplink_source);
             string sourceSettingToChannel = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name); //"mplink_source"
@@ -168,6 +217,8 @@ namespace DTRest.Tests
                 result = true;
             }
 
+            await Utils.ClearAllEntities();
+
             //Assert
             Assert.True(result);
 
@@ -178,10 +229,9 @@ namespace DTRest.Tests
             output.WriteLine("Destination setting to channel result: " + destinationSettingToChannel);
             output.WriteLine("Set conversion settings result: " + setConversionResult);
             output.WriteLine("Set schedule result: " + setScheduleResult);
+            output.WriteLine("Saving project result: " + saveProject);
             output.WriteLine("Starting new project result: " + startNewProject);
             output.WriteLine("Loading project result: " + loadProject);
-
-            await Utils.ClearAllEntities();
         }
 
     }

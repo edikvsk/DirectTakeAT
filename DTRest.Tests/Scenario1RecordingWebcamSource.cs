@@ -29,7 +29,7 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
-            bool isCodecCorrect = false;
+            bool isParametersCorrect = false;
             // Act
             try
             {
@@ -47,17 +47,29 @@ namespace DTRest.Tests
                 MediaInfo mediainfo = new MediaInfo();
                 mediainfo.Open(Environment.destination_mp4_nvidiah265_aac.Location + $"\\{Environment.webcam_source.Name}-{Environment.destination_mp4_nvidiah265_aac.Name}.mp4");
 
+                string format = "";
                 string codecId = "";
-                codecId += mediainfo.Get(StreamKind.Video, 0, "CodecID");
+                string videoCodec = "";
+                string audioCodec = "";
 
-                if (codecId == "hev1")
+                format += mediainfo.Get(StreamKind.General, 0, "Format");
+                codecId += mediainfo.Get(StreamKind.Video, 0, "CodecID");
+                videoCodec += mediainfo.Get(StreamKind.Video, 0, "Format");
+                audioCodec += mediainfo.Get(StreamKind.Audio, 0, "Format");
+
+                if (format == "MPEG-4" & codecId == "hev1" & videoCodec == "HEVC" & audioCodec.Contains("AAC"))
                 {
-                    isCodecCorrect = true;
+                    isParametersCorrect = true;
                 }
                 output.WriteLine("\nSource adding result: " + result_source_adding);
                 output.WriteLine("\nPreset adding result: " + result_preset_adding);
                 output.WriteLine("\nDestination adding result: " + result_adding_dest);
-                output.WriteLine("\nExpected CodecID: hev1. Actual CodecID" + codecId);
+                output.WriteLine("\nExpected format: MPEG-4. Actual format: " + format);
+                output.WriteLine("\nExpected CodecID: hev1. Actual CodecID: " + codecId);
+                output.WriteLine("\nExpected video codec: HEVC. Actual video codec: " + videoCodec);
+                output.WriteLine("\nExpected audio codec: AAC. Actual audio codec: " + audioCodec);
+
+                mediainfo.Close();
                 
             }
             catch (Exception ex)
@@ -65,9 +77,10 @@ namespace DTRest.Tests
                 output.WriteLine(ex.ToString());
             }
 
-            Assert.True(isCodecCorrect);
-
             await Utils.ClearAllEntities();
+
+            // Assert
+            Assert.True(isParametersCorrect);
         }
     }
 }
