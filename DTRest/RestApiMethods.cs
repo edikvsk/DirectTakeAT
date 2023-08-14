@@ -654,20 +654,15 @@ namespace DTRest
             Console.WriteLine($"Status: {setGridSizeResponse.StatusCode}\n. Set grid size request response" + contentResponse);
         }
 
-        public static async Task GetPreview()
+        public static async Task<string> GetPreview(int index)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tGetting Channel Preview has invoked");
-            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, Program.url+"/channels/0/preview");
+            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, Program.url + $"/channels/{index}/preview");
             using HttpResponseMessage response = await HttpClient.SendAsync(request);
-            Console.WriteLine($"Status: {response.StatusCode}\n");
             var previewContent = await response.Content.ReadAsStringAsync();
-            var bytes = Convert.FromBase64String(previewContent);
-            using (var imageFile = new FileStream(Environment.urlSaveImage, FileMode.Create))
-            {
-                imageFile.Write(bytes, 0, bytes.Length);
-                imageFile.Flush();
-            }
+            Console.WriteLine($"Status: {response.StatusCode}\n");
             Console.WriteLine($"\nGet preview source request response: {response}");
+            return previewContent;
         }
 
         public static async Task<string> SetDestToChannel(int destIndex, string destName)

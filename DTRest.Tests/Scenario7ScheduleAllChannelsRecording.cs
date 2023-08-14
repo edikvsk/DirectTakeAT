@@ -7,6 +7,7 @@ using XUnit.Project.Attributes;
 using Xunit;
 using Xunit.Abstractions;
 using MPLATFORMLib;
+using MediaInfoLib;
 
 namespace DTRest.Tests
 {
@@ -29,7 +30,7 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
-
+            bool isFormatCorrect = false;
             // Play file
             MFileClass mFile = new MFileClass();
             mFile.FileNameSet(Environment.dirFileToPlay, "");
@@ -84,25 +85,47 @@ namespace DTRest.Tests
             Thread.Sleep(2000);
 
             // Act
-            try
-            {
-                string result_source_adding = await RestApiMethods.CreateNewSource(Environment.bmd8kProSource); 
-                string result_preset_adding = await RestApiMethods.CreatePreset(Environment.mxfMpeg2PCM16);
-                string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destinationMxfMpeg2PCM16);
-                string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, "bmd8kProSource");
-                string result_dest_setting = await RestApiMethods.SetDestToChannel(0, "destinationMxfMpeg2PCM16"); 
-                string result_set_schedule = await RestApiMethods.SetScheduleParameters(Environment.scheduleAllChannels);
+            string result_source_adding = await RestApiMethods.CreateNewSource(Environment.bmd8kProSource);
+            string result_preset_adding = await RestApiMethods.CreatePreset(Environment.mxfMpeg2PCM16);
+            string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destinationMxfMpeg2PCM16);
+            string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, "bmd8kProSource");
+            string result_dest_setting = await RestApiMethods.SetDestToChannel(0, "destinationMxfMpeg2PCM16");
+            string result_set_schedule = await RestApiMethods.SetScheduleParameters(Environment.scheduleAllChannels);
 
-                //Assert
-                Assert.Equal("OK", result_set_schedule);
-            }
-            catch (Exception ex)
-            {
-                output.WriteLine(ex.ToString());
-            }
+            Thread.Sleep(190000);
 
-            Thread.Sleep(180000);
+            string path = Environment.destinationMxfMpeg2PCM16.Location + $"\\{Environment.bmd8kProSource.Name}-{Environment.destinationMxfMpeg2PCM16.Name}.mxf";
+            FileInfo fileInfo = new FileInfo(path);
+
+            string format = "";
+
+            if (fileInfo.Exists)
+            {
+                MediaInfo mediainfo = new MediaInfo();
+                mediainfo.Open(Environment.destinationMxfMpeg2PCM16.Location + $"\\{Environment.bmd8kProSource.Name}-{Environment.destinationMxfMpeg2PCM16.Name}.mxf");
+
+                format += mediainfo.Get(StreamKind.Video, 0, "CodecID");
+
+                if (format == "MXF")
+                {
+                    isFormatCorrect = true;
+                }
+                mediainfo.Close();
+            }
+            else
+            {
+                output.WriteLine("File doesn`t exist!");
+            }
+            output.WriteLine("\nSource adding result: " + result_source_adding);
+            output.WriteLine("\nPreset adding result: " + result_preset_adding);
+            output.WriteLine("\nDestination adding result: " + result_adding_dest);
+            output.WriteLine("\nExpected format: hev1. Actual format" + format);
+
             await Utils.ClearAllEntities();
+
+            //Assert
+            Assert.True(isFormatCorrect);
         }
     }
 }
+

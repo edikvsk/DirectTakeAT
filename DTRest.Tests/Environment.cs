@@ -14,11 +14,12 @@ namespace DTRest.Tests
         internal static HttpClient httpClient;
 
         //////////////////////////////////////////          URLS and directories      /////////////////////////////////////
-        internal static string urlSaveImage = "C:\\Users\\qaServer\\Videos\\DirectTake\\SavedPictures\\image.png";
+        //internal static string urlSaveImage = "C:\\Users\\qaServer\\Videos\\DirectTake\\SavedPictures\\image.png";
+        internal static string urlSaveImage = @"C:\Users\makho\Videos\DirectTake\SavedPictures\image.png";
         //internal static string url = "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles";
         //internal static string urlCopyFileTo = "C:\\Users\\qaServer\\Videos\\DirectTake\\Copy";
         internal static string urlCopyFileTo = @"C:\\Users\\makho\\Videos\\DirectTake_copy_folder";
-        internal static string url = "C:\\Users\\makho\\Videos\\DirectTake";
+        internal static string url = @"C:\Users\makho\Videos\DirectTake";
         internal static string urlSaveProject = "C:\\Users\\makho\\Desktop\\Direct Take\\Projects\\dtproject.dtproj";
         internal static string urlUDP = "udp://239.1.2.3:12345";
         internal static string urlHlsYoutube = "https://a.upload.youtube.com/http_upload_hls?cid=x4d1-pfr3-bvx2-pfx2-42wm&copy=0&file=";
@@ -172,6 +173,19 @@ namespace DTRest.Tests
            "00:00:00:00",
            "format='avi' start_timecode='auto' video::codec='mjpeg' audio::codec='libvorbis'"
            );
+
+        internal static PresetRequest mp4Mpeg4Aac { get; set; } = new(
+            "mp4Mpeg4Aac",
+            "Local File Recording",
+            "MP4 (MPEG-4 Part 14)",
+            "MPEG-4 part 2 Video",
+            "AAC (Advanced Audio Coding)",
+            "5M",
+            null,
+            timecode,
+           "00:00:00:00",
+           "format='mp4' start_timecode='auto' video::codec='mpeg4' video::b='5M' audio::codec='aac' audio::profile='aac_main'"
+            );
 
         internal static PresetRequest mkvDvcproAac { get; set; } = new(
            "mkvDvcproAac",
@@ -513,7 +527,19 @@ namespace DTRest.Tests
                 "aviMpeg1Atsc52a",
                 "Do nothing",
                 null);
-        
+       
+        internal static DestinationRequest destMp4Mpeg4Aac { get; set; } = new(
+                "destMp4Mpeg4Aac",
+                url,
+                "Local File Recording",
+                null,
+                null,
+                "{source_name}-{destination_name}",
+                false,
+                "00:00:00",
+                "mp4Mpeg4Aac",
+                "Do nothing",
+                null);
         internal static DestinationRequest destAviMjpegOggVorbis { get; set; } = new(
                 "destAviMjpegOggVorbis",
                 url,
@@ -716,8 +742,8 @@ namespace DTRest.Tests
 
         internal static ScheduleRequest scheduleAllChannels { get; set; } = new(
                 true,
-                DateTime.Now.AddMinutes(1).ToString("HH:mm") + ":00",
                 DateTime.Now.AddMinutes(2).ToString("HH:mm") + ":00",
+                DateTime.Now.AddMinutes(3).ToString("HH:mm") + ":00",
                 "All channels"
                 );
 
