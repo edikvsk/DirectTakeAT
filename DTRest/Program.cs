@@ -26,12 +26,12 @@ namespace DTRest
             List<Device> videoDev = new List<Device>();
             List<Source> sourcesList = new List<Source>();
 
-            //httpClient.DefaultRequestHeaders.Add("Authorization", "Bearer perm:edb98000-3f93-4a24-b983-1b84f530fea1");
+            httpClient.DefaultRequestHeaders.Add("Authorization", "Bearer perm:edb98000-3f93-4a24-b983-1b84f530fea1");
             //httpClient.DefaultRequestHeaders.Add("Authorization", "Bearer perm:411b1b7d-2971-42a9-9a0f-9a4503cbe6a9"); 
-            //RestApiMethods restApiMethods = new RestApiMethods(httpClient);
+            RestApiMethods restApiMethods = new RestApiMethods(httpClient);
 
             ///////////////////////////////////////////////// Вызовы методов ////////////////////////////////////////////////////////////////
-            //await RestApiMethods.AppState();
+            await RestApiMethods.AppState();
 
             //stateContent = await RestApiMethods.AppState();
             //videoDev =
@@ -91,7 +91,7 @@ namespace DTRest
             //await RestApiMethods.UpdatePreferences();
             //await RestApiMethods.GetCurrentRecources();
             //await RestApiMethods.GetChannelStat();
-            //await RestApiMethods.SetGridSize();
+            await RestApiMethods.SetGridSize(1);
             //await RestApiMethods.GetScheduleInfo();
             //await RestApiMethods.SetScheduleParameters();
             //await RestApiMethods.SaveProject();

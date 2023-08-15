@@ -72,5 +72,214 @@ namespace DTRest.Tests
             //Assert
             Assert.True(isImageExists);
         }
+
+        [Fact]
+        public async void SetGridSizeOneCell()
+        {
+            //Arrange
+            if (Environment.httpClient == null)
+            {
+                Environment.httpClient = new HttpClient();
+                Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
+            }
+            RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
+            bool isChannelNotSetted = true;
+            
+            //Act
+            string result = await RestApiMethods.SetGridSize(1);
+            string addSourceResult = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+            string addSourceToChannel = await RestApiMethods.SetSourceForChannel(1, Environment.mplink_source.Name);
+            if (addSourceToChannel == "OK")
+            {
+                isChannelNotSetted = false;
+            }
+            string setDefaultGridSize = await RestApiMethods.SetGridSize(4);
+
+            output.WriteLine("Setting grid size 1 cell result: " + result);
+            
+            await Utils.ClearAllEntities();
+
+            //Assert
+            Assert.True(isChannelNotSetted);
+        }
+
+        [Fact]
+        public async void SetGridSizeNineCells()
+        {
+            //Arrange
+            if (Environment.httpClient == null)
+            {
+                Environment.httpClient = new HttpClient();
+                Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
+            }
+            RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
+            bool isGridSizeSetted = false;
+
+            //Act
+            string result = await RestApiMethods.SetGridSize(9);
+            string addSourceResult = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+            string addSourceToLastCell = await RestApiMethods.SetSourceForChannel(8, Environment.mplink_source.Name);
+            Thread.Sleep(2000);
+            string removeSourceFromChannelResult = await RestApiMethods.RemoveSourceFromChannel(8);
+            string addSourceToChannel = await RestApiMethods.SetSourceForChannel(9, Environment.webcam_source.Name);
+            string setDefaultGridSize = await RestApiMethods.SetGridSize(4);
+            if (addSourceToLastCell == "OK" & addSourceToChannel == "NotFound")
+            {
+                isGridSizeSetted = true;
+            }
+
+            output.WriteLine("Setting grid size 9 cells result: " + result);
+
+            await Utils.ClearAllEntities();
+
+            //Assert
+            Assert.True(isGridSizeSetted);
+        }
+
+        [Fact]
+        public async void SetGridSizeSixteenCells()
+        {
+            //Arrange
+            if (Environment.httpClient == null)
+            {
+                Environment.httpClient = new HttpClient();
+                Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
+            }
+            RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
+            bool isGridSizeSetted = false;
+
+            //Act
+            string result = await RestApiMethods.SetGridSize(16);
+            string addSourceResult = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+            string addSourceToLastCell = await RestApiMethods.SetSourceForChannel(15, Environment.mplink_source.Name);
+            Thread.Sleep(2000);
+            string removeSourceFromChannelResult = await RestApiMethods.RemoveSourceFromChannel(15);
+            string addSourceToChannel = await RestApiMethods.SetSourceForChannel(16, Environment.mplink_source.Name);
+            string setDefaultGridSize = await RestApiMethods.SetGridSize(4);
+            if (addSourceToLastCell == "OK" & addSourceToChannel == "NotFound")
+            {
+                isGridSizeSetted = true;
+            }
+
+            output.WriteLine("Setting grid size 16 cells result: " + result);
+
+            await Utils.ClearAllEntities();
+
+            //Assert
+            Assert.True(isGridSizeSetted);
+        }
+
+        [Fact]
+        public async void SetSourceForChannel()
+        {
+            //Arrange
+            if (Environment.httpClient == null)
+            {
+                Environment.httpClient = new HttpClient();
+                Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
+            }
+            RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
+            //Act
+            string addSource = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+            string addSourceToChannel = await RestApiMethods.SetSourceForChannel(2, Environment.mplink_source.Name);
+
+            await Utils.ClearAllEntities();
+            output.WriteLine("Adding source to channel result: " + addSourceToChannel);
+            //Assert
+            Assert.Equal(addSourceToChannel, "OK");
+        }
+
+        [Fact]
+        public async void RemoveSourceForChannel()
+        {
+            //Arrange
+            if (Environment.httpClient == null)
+            {
+                Environment.httpClient = new HttpClient();
+                Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
+            }
+            RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
+            //Act
+            string addSource = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+            string addSourceToChannel = await RestApiMethods.SetSourceForChannel(2, Environment.mplink_source.Name);
+            Thread.Sleep(2000);
+            string removeSourceFromChannel = await RestApiMethods.RemoveSourceFromChannel(2);
+            Thread.Sleep(2000);
+
+            await Utils.ClearAllEntities();
+            output.WriteLine("Removing source from channel result: " + removeSourceFromChannel);
+            //Assert
+            Assert.Equal(removeSourceFromChannel, "OK");
+        }
     }
 }

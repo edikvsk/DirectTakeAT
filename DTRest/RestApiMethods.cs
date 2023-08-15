@@ -612,26 +612,28 @@ namespace DTRest
             Console.WriteLine("\nAll Channels request response: " + allChannelsContent);
         }
 
-        public static async Task<string> SetSourceForChannel(int sourceIndex, string sourceName)
+        public static async Task<string> SetSourceForChannel(int channelIndex, string sourceName)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tSetting Source for Channel has invoked");
-            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Put, Program.url+$"/channels/{sourceIndex}/set-source/{sourceName}");
+            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Put, Program.url+$"/channels/{channelIndex}/set-source/{sourceName}");
             using HttpResponseMessage response = await HttpClient.SendAsync(request);
+            var content = await response.Content.ReadAsStringAsync();
             string statusCode = response.StatusCode.ToString();
             Console.WriteLine($"Status: {statusCode}\n");
-            var contentResponse = await response.Content.ReadAsStringAsync();
-            Console.WriteLine("\nSet source request response: " + contentResponse);
+            Console.WriteLine("\nSet source request response: " + content);
             return statusCode;
         }
 
-        public static async Task RemoveSourceFromChannel()
+        public static async Task<string> RemoveSourceFromChannel(int channelIndex)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tRemoving VT Source from Channel has invoked");
-            using HttpRequestMessage removeSourceForChannelRequest = new HttpRequestMessage(HttpMethod.Put, Program.url+"/channels/1/unset-source/");
-            using HttpResponseMessage removeSourceForChannelResponse = await HttpClient.SendAsync(removeSourceForChannelRequest);
-            Console.WriteLine($"Status: {removeSourceForChannelResponse.StatusCode}\n");
-            var contentResponse = await removeSourceForChannelResponse.Content.ReadAsStringAsync();
-            Console.WriteLine("\nRemove source request response: " + contentResponse);
+            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Put, Program.url + $"/channels/{channelIndex}/unset-source/");
+            using HttpResponseMessage response = await HttpClient.SendAsync(request);
+            var content = await response.Content.ReadAsStringAsync();
+            string statusCode = response.StatusCode.ToString();
+            Console.WriteLine($"Status: {statusCode}\n");
+            Console.WriteLine("\nRemove source request response: " + content);
+            return statusCode;
         }
 
         public static async Task GetChannelStat()
@@ -645,13 +647,15 @@ namespace DTRest
 
         }
 
-        public static async Task SetGridSize()
+        public static async Task<string> SetGridSize(int index)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tGetting Grid Size has invoked");
-            using HttpRequestMessage setGridSizeRequest = new HttpRequestMessage(HttpMethod.Put, Program.url+"/channels/count/9");
-            using HttpResponseMessage setGridSizeResponse = await HttpClient.SendAsync(setGridSizeRequest);
-            var contentResponse = await setGridSizeResponse.Content.ReadAsStringAsync();
-            Console.WriteLine($"Status: {setGridSizeResponse.StatusCode}\n. Set grid size request response" + contentResponse);
+            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Put, Program.url + $"/channels/count/{index}");
+            using HttpResponseMessage response = await HttpClient.SendAsync(request);
+            var content = await response.Content.ReadAsStringAsync();
+            string status = response.StatusCode.ToString();
+            Console.WriteLine($"Status: {response.StatusCode}\n. Set grid size request response" + content);
+            return status;
         }
 
         public static async Task<string> GetPreview(int index)
