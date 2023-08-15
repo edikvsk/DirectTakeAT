@@ -246,7 +246,7 @@ namespace DTRest.Tests
         }
 
         [Fact]
-        public async void RemoveSourceForChannel()
+        public async void RemoveSourceFromChannel()
         {
             //Arrange
             if (Environment.httpClient == null)
@@ -272,9 +272,7 @@ namespace DTRest.Tests
             //Act
             string addSource = await RestApiMethods.CreateNewSource(Environment.mplink_source);
             string addSourceToChannel = await RestApiMethods.SetSourceForChannel(2, Environment.mplink_source.Name);
-            Thread.Sleep(2000);
             string removeSourceFromChannel = await RestApiMethods.RemoveSourceFromChannel(2);
-            Thread.Sleep(2000);
 
             await Utils.ClearAllEntities();
             output.WriteLine("Removing source from channel result: " + removeSourceFromChannel);
