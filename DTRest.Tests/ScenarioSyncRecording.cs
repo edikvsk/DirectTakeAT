@@ -29,16 +29,17 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
-            bool isTimecodesEqual = true; 
+            bool isTimecodesEqual = false; 
+            
             // Act
             string resultSource1Adding = await RestApiMethods.CreateNewSource(Environment.mplink_source); // bmd8kProSource
             string resultSource2Adding = await RestApiMethods.CreateNewSource(Environment.webcam_source); // bmd8kProSource2
-            string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mp4_nvidiah265_aac); //mp4_h265_aac
-            string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destination_mp4_nvidiah265_aac); //destination_mp4_h265_aac
+            string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.movMpeg4TimecodeSystemTime); //mp4_h265_aac
+            string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destMovMpeg4TimecodeSystemTime); //destination_mp4_h265_aac
             string resultChannel1Setting = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name); // Environment.bmd8kProSource.Name
             string resultChannel2Setting = await RestApiMethods.SetSourceForChannel(1, Environment.webcam_source.Name); // Environment.bmd8kProSource2.Name
-            string resultDest1Setting = await RestApiMethods.SetDestToChannel(0, Environment.destination_mp4_nvidiah265_aac.Name);
-            string resultDest2Setting = await RestApiMethods.SetDestToChannel(1, Environment.destination_mp4_nvidiah265_aac.Name);
+            string resultDest1Setting = await RestApiMethods.SetDestToChannel(0, Environment.destMovMpeg4TimecodeSystemTime.Name);
+            string resultDest2Setting = await RestApiMethods.SetDestToChannel(1, Environment.destMovMpeg4TimecodeSystemTime.Name);
             string resultSetConversion = await RestApiMethods.SetConversionSettings(Environment.conversionProgressive);
             string resultInsync1Setting = await RestApiMethods.EnableInSync(0);
             string resultInsync2Setting = await RestApiMethods.EnableInSync(1);
@@ -60,7 +61,7 @@ namespace DTRest.Tests
             int lfTimecodesDiff;
 
             MediaInfo mediainfo1 = new MediaInfo();
-            mediainfo1.Open(Environment.destination_mp4_nvidiah265_aac.Location + $"\\{Environment.mplink_source.Name}-{Environment.destination_mp4_nvidiah265_aac.Name}.mp4");
+            mediainfo1.Open(Environment.destMovMpeg4TimecodeSystemTime.Location + $"\\{Environment.mplink_source.Name}-{Environment.destMovMpeg4TimecodeSystemTime.Name}.mp4");
             
             string timecodeFF1 = "";
             string timecodeLF1 = "";
@@ -105,18 +106,23 @@ namespace DTRest.Tests
             }
 
             ffTimecodesDiff = Convert.ToInt32(v1firstFrameTimeCode.Subtract(v2firstFrameTimeCode).TotalSeconds);
-            if (ffTimecodesDiff > 1 | ffTimecodesDiff < -1)
+            /*if (ffTimecodesDiff > 1 | ffTimecodesDiff < -1)
             {
                 isTimecodesEqual = false;
-            }
+            } */
 
             lfTimecodesDiff = Convert.ToInt32(v1lastFrameTimeCode.Subtract(v2lastFrameTimeCode).TotalSeconds);
-            if (lfTimecodesDiff > 1 | lfTimecodesDiff < -1)
+            /*if (lfTimecodesDiff > 1 | lfTimecodesDiff < -1)
             {
                 isTimecodesEqual = false;
+            } */
+            if(ffTimecodesDiff <= 1 & ffTimecodesDiff >= -1 & lfTimecodesDiff <= 1 & lfTimecodesDiff >= -1)
+            {
+                isTimecodesEqual = true;
             }
-
             mediainfo2.Close();
+
+            await Utils.ClearAllEntities();
 
             output.WriteLine("\nFirst Source adding result: " + resultSource1Adding);
             output.WriteLine("\nSecond Source adding result: " + resultSource2Adding);
@@ -139,10 +145,6 @@ namespace DTRest.Tests
 
             //Assert
             Assert.True(isTimecodesEqual);
-
-            await Utils.ClearAllEntities();
-
         }
-
     }
 }
