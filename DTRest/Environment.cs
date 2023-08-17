@@ -110,6 +110,17 @@ namespace DTRest
                 "bmd8kProSource",
                 new Device(0, 2, "DeckLink 8K Pro (3)"));
 
+        internal static SourceRequest upd_bmd8kProSource { get; set; } = new(
+                "0",
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "upd_bmd8kProSource",
+                new Device(0, 2, "DeckLink 8K Pro (3)"));
+
         internal static SourceRequest source { get; set; } = new(
                 "0",
                 new Device(2, 3, "Микрофон(2 - HD Pro Webcam C920)"),

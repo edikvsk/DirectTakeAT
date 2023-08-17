@@ -278,6 +278,19 @@ namespace DTRest.Tests
            "format='mp4' start_timecode='local_time' video::codec='n265' video::b='15M' audio::codec='aac' audio::profile='aac_main'"
            );
 
+        internal static PresetRequest movMpeg4TimecodeSystemTime { get; set; } = new(
+           "movMpeg4TimecodeSystemTime",
+           "Local File Recording",
+           "MOV (QuickTime File Format)",
+           "MPEG-4 part 2 Video",
+           "AAC (Advanced Audio Coding)",
+           "10M",
+           null,
+           timecodeLocalTime,
+           "00:00:00:00",
+           "format='mov' start_timecode='local_time' video::codec='mpeg4' video::b='10M' audio::codec='aac' audio::profile='aac_main'"
+           );
+
         internal static PresetRequest movH264TimecodeManual { get; set; } = new(
            "movH264TimecodeManual",
            "Local File Recording",
@@ -291,7 +304,33 @@ namespace DTRest.Tests
            "format='mov' start_timecode='00:00:00:00' video::codec='h264_amf' audio::codec='aac' audio::profile='aac_main'"
            );
 
-        internal static PresetRequest mp4H265TimecodeDisable { get; set; } = new(
+        internal static PresetRequest movMpeg4TimecodeManual { get; set; } = new(
+           "movMpeg4TimecodeManual",
+           "Local File Recording",
+           "MOV (QuickTime File Format)",
+           "Cisco OpenH264 Encoder",
+           "AAC (Advanced Audio Coding)",
+           null,
+           null,
+           timecodeManual,
+           "00:00:00:00",
+           "format='mov' start_timecode='auto' video::codec='libopenh264' audio::codec='aac' audio::profile='aac_main'"
+           );
+
+        internal static PresetRequest movCiscoTimecodeManual { get; set; } = new(
+           "movCiscoTimecodeManual",
+           "Local File Recording",
+           "MOV (QuickTime File Format)",
+           "Cisco OpenH264 Encoder",
+           "AAC (Advanced Audio Coding)",
+           null,
+           null,
+           timecodeManual,
+           "00:00:00:00",
+           "format='mov' start_timecode='00:00:00:00' video::codec='libopenh264' audio::codec='aac' audio::profile='aac_main'"
+           );
+
+        internal static PresetRequest mp4AmdH265TimecodeDisable { get; set; } = new(
            "mp4H265TimecodeDisable",
            "Local File Recording",
            "MP4 (MPEG-4 Part 14)",
@@ -303,6 +342,20 @@ namespace DTRest.Tests
            "00:00:00:00",
            "format='mp4' start_timecode='disabled' video::codec='hevc_amf' audio::codec='aac' audio::profile='aac_main'"
            );
+
+        internal static PresetRequest mp4CiscoTimecodeDisable { get; set; } = new(
+           "mp4CiscoTimecodeDisable",
+           "Local File Recording",
+           "MP4 (MPEG-4 Part 14)",
+           "Cisco OpenH264 Encoder",
+           "AAC (Advanced Audio Coding)",
+           null,
+           null,
+           timecodeDisabled,
+           "00:00:00:00",
+           "format='mp4' start_timecode='disabled' video::codec='libopenh264' audio::codec='aac' audio::profile='aac_main'"
+           );
+
 
         internal static PresetRequest udpHevcAac { get; set; } = new(
                 "udpHevcAac",
@@ -488,7 +541,20 @@ namespace DTRest.Tests
                 "mp4HevcTimecodeSystemTime",
                 "Do nothing",
                 null);
-        
+
+        internal static DestinationRequest destMovMpeg4TimecodeSystemTime { get; set; } = new(
+                "destMovMpeg4TimecodeSystemTime",
+                url,
+                "Local File Recording",
+                null,
+                null,
+                "{source_name}-{destination_name}",
+                false,
+                "00:00:00",
+                "movMpeg4TimecodeSystemTime",
+                "Do nothing",
+                null);
+
         internal static DestinationRequest destMovH264TimecodeManual { get; set; } = new(
                 "destMovH264TimecodeManual",
                 url,
@@ -499,6 +565,19 @@ namespace DTRest.Tests
                 false,
                 "00:00:00",
                 "movH264TimecodeManual",
+                "Do nothing",
+                null);
+
+        internal static DestinationRequest destMovCiscoTimecodeManual { get; set; } = new(
+                "destMovCiscoTimecodeManual",
+                url,
+                "Local File Recording",
+                null,
+                null,
+                "{source_name}-{destination_name}",
+                false,
+                "00:00:00",
+                "movCiscoTimecodeManual",
                 "Do nothing",
                 null);
 
@@ -514,7 +593,20 @@ namespace DTRest.Tests
                 "mp4H265TimecodeDisable",
                 "Do nothing",
                 null);
-        
+
+        internal static DestinationRequest destMp4CiscoTimecodeDisable { get; set; } = new(
+                "destMp4CiscoTimecodeDisable",
+                url,
+                "Local File Recording",
+                null,
+                null,
+                "{source_name}-{destination_name}",
+                false,
+                "00:00:00",
+                "mp4CiscoTimecodeDisable",
+                "Do nothing",
+                null);
+
         internal static DestinationRequest destAviMpeg1Atsc52a { get; set; } = new(
                 "destAviMpeg1Atsc52a",
                 url,

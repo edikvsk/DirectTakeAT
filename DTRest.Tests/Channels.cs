@@ -279,5 +279,397 @@ namespace DTRest.Tests
             //Assert
             Assert.Equal(removeSourceFromChannel, "OK");
         }
+
+        [Fact]
+        public async void AddDestToChannel()
+        {
+            //Arrange
+            if (Environment.httpClient == null)
+            {
+                Environment.httpClient = new HttpClient();
+                Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
+            }
+            RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
+            //Act
+            string addPreset = await RestApiMethods.CreatePreset(Environment.my_preset);
+            string addDest = await RestApiMethods.CreateDestination(Environment.destination);
+            string addDestToChannel = await RestApiMethods.SetDestToChannel(0, Environment.destination.Name);
+
+            await Utils.ClearAllEntities();
+            output.WriteLine("Adding destination to channel result: " + addDestToChannel);
+
+            //Assert
+            Assert.Equal(addDestToChannel, "OK");
+        }
+
+        [Fact]
+        public async void DeleteDestFromChannel()
+        {
+            //Arrange
+            if (Environment.httpClient == null)
+            {
+                Environment.httpClient = new HttpClient();
+                Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
+            }
+            RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
+            //Act
+            string addPreset = await RestApiMethods.CreatePreset(Environment.my_preset);
+            string addDest = await RestApiMethods.CreateDestination(Environment.destination);
+            string addDestToChannel = await RestApiMethods.SetDestToChannel(0, Environment.destination.Name);
+            string deleteDest = await RestApiMethods.DeleteDestinationFromChannel(0, Environment.destination.Name);
+
+            await Utils.ClearAllEntities();
+            output.WriteLine("Deleting destination from channel result: " + deleteDest);
+
+            //Assert
+            Assert.Equal(deleteDest, "OK");
+        }
+
+        [Fact]
+        public async void EnableInSyncForChannel()
+        {
+            //Arrange
+            if (Environment.httpClient == null)
+            {
+                Environment.httpClient = new HttpClient();
+                Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
+            }
+            RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
+            //Act
+            string addSourceResult = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+            string addSourceToChannel = await RestApiMethods.SetSourceForChannel(1, Environment.mplink_source.Name);
+            string setInSync = await RestApiMethods.EnableInSync(1);
+
+            await Utils.ClearAllEntities();
+            output.WriteLine("Setting channel in sync result: " + setInSync);
+
+            //Assert
+            Assert.Equal(setInSync, "OK");
+        }
+
+        [Fact]
+        public async void DisableInSyncForChannel()
+        {
+            //Arrange
+            if (Environment.httpClient == null)
+            {
+                Environment.httpClient = new HttpClient();
+                Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
+            }
+            RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
+            //Act
+            string addSourceResult = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+            string addSourceToChannel = await RestApiMethods.SetSourceForChannel(1, Environment.mplink_source.Name);
+            string setInSync = await RestApiMethods.EnableInSync(1);
+            string disableInSync = await RestApiMethods.DisableInSync(1);
+
+            await Utils.ClearAllEntities();
+            output.WriteLine("Disabling channel in sync result: " + setInSync);
+
+            //Assert
+            Assert.Equal(disableInSync, "OK");
+        }
+
+        [Fact]
+        public async void StartRecordingForChannel()
+        {
+            //Arrange
+            if (Environment.httpClient == null)
+            {
+                Environment.httpClient = new HttpClient();
+                Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
+            }
+            RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
+            //Act
+            string addSourceResult = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+            string addSourceToChannel = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
+            string addPreset = await RestApiMethods.CreatePreset(Environment.my_preset);
+            string addDest = await RestApiMethods.CreateDestination(Environment.destination);
+            string addDestToChannel = await RestApiMethods.SetDestToChannel(0, Environment.destination.Name);
+            string startRec = await RestApiMethods.StartRecord(0);
+            Thread.Sleep(1000);
+            string stopRec = await RestApiMethods.StopRecord(0);
+
+            await Utils.ClearAllEntities();
+            output.WriteLine("Starting channel recording result: " + startRec);
+
+            //Assert
+            Assert.Equal(startRec, "OK");
+        }
+
+        [Fact]
+        public async void PauseRecordingForChannel()
+        {
+            //Arrange
+            if (Environment.httpClient == null)
+            {
+                Environment.httpClient = new HttpClient();
+                Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
+            }
+            RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
+            //Act
+            string addSourceResult = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+            string addSourceToChannel = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
+            string addPreset = await RestApiMethods.CreatePreset(Environment.my_preset);
+            string addDest = await RestApiMethods.CreateDestination(Environment.destination);
+            string addDestToChannel = await RestApiMethods.SetDestToChannel(0, Environment.destination.Name);
+            string startRec = await RestApiMethods.StartRecord(0);
+            Thread.Sleep(1000);
+            string pause = await RestApiMethods.PauseRecord(0);
+            Thread.Sleep(1000);
+            string stopRec = await RestApiMethods.StopRecord(0);
+
+            await Utils.ClearAllEntities();
+            output.WriteLine("Channel recording pause result: " + pause);
+
+            //Assert
+            Assert.Equal(pause, "OK");
+        }
+
+
+        [Fact]
+        public async void StopRecordingForChannel()
+        {
+            //Arrange
+            if (Environment.httpClient == null)
+            {
+                Environment.httpClient = new HttpClient();
+                Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
+            }
+            RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
+            //Act
+            string addSourceResult = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+            string addSourceToChannel = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
+            string addPreset = await RestApiMethods.CreatePreset(Environment.my_preset);
+            string addDest = await RestApiMethods.CreateDestination(Environment.destination);
+            string addDestToChannel = await RestApiMethods.SetDestToChannel(0, Environment.destination.Name);
+            string startRec = await RestApiMethods.StartRecord(0);
+            Thread.Sleep(1000);
+            string stopRec = await RestApiMethods.StopRecord(0);
+
+            await Utils.ClearAllEntities();
+            output.WriteLine("Result of stopping channel recording: " + stopRec);
+
+            //Assert
+            Assert.Equal(stopRec, "OK");
+        }
+
+        [Fact]
+        public async void StartSynchronousRecording()
+        {
+            //Arrange
+            if (Environment.httpClient == null)
+            {
+                Environment.httpClient = new HttpClient();
+                Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
+            }
+            RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
+            //Act
+            string addSource = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+            string addSecondSource = await RestApiMethods.CreateNewSource(Environment.webcam_source);
+            string addSourceToChannel = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
+            string addSecondSourceToChannel = await RestApiMethods.SetSourceForChannel(1, Environment.webcam_source.Name);
+            string addPreset = await RestApiMethods.CreatePreset(Environment.my_preset);
+            string addDest = await RestApiMethods.CreateDestination(Environment.destination);
+            string addDestToChannel = await RestApiMethods.SetDestToChannel(0, Environment.destination.Name);
+            string addDestToSecondChannel = await RestApiMethods.SetDestToChannel(1, Environment.destination.Name);
+            string enableInSyncFirstCh = await RestApiMethods.EnableInSync(0);
+            string enableInSyncSecondCh = await RestApiMethods.EnableInSync(1);
+            string startSyncRec = await RestApiMethods.SyncRecStart();
+            Thread.Sleep(1000);
+            string stopSyncRec = await RestApiMethods.SyncRecStop();
+            string disableInSyncFirstCh = await RestApiMethods.DisableInSync(0);
+            string disableInSyncSecondCh = await RestApiMethods.DisableInSync(1);
+
+            await Utils.ClearAllEntities();
+            output.WriteLine("Starting synchronous recording result: " + startSyncRec);
+
+            //Assert
+            Assert.Equal(startSyncRec, "OK");
+        }
+
+        [Fact]
+        public async void PauseSynchronousRecording()
+        {
+            //Arrange
+            if (Environment.httpClient == null)
+            {
+                Environment.httpClient = new HttpClient();
+                Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
+            }
+            RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
+            //Act
+            string addSource = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+            string addSecondSource = await RestApiMethods.CreateNewSource(Environment.webcam_source);
+            string addSourceToChannel = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
+            string addSecondSourceToChannel = await RestApiMethods.SetSourceForChannel(1, Environment.webcam_source.Name);
+            string addPreset = await RestApiMethods.CreatePreset(Environment.my_preset);
+            string addDest = await RestApiMethods.CreateDestination(Environment.destination);
+            string addDestToChannel = await RestApiMethods.SetDestToChannel(0, Environment.destination.Name);
+            string addDestToSecondChannel = await RestApiMethods.SetDestToChannel(1, Environment.destination.Name);
+            string enableInSyncFirstCh = await RestApiMethods.EnableInSync(0);
+            string enableInSyncSecondCh = await RestApiMethods.EnableInSync(1);
+            string startSyncRec = await RestApiMethods.SyncRecStart();
+            Thread.Sleep(1000);
+            string pause = await RestApiMethods.SyncRecPause();
+            Thread.Sleep(1000);
+            string stopSyncRec = await RestApiMethods.SyncRecStop();
+            string disableInSyncFirstCh = await RestApiMethods.DisableInSync(0);
+            string disableInSyncSecondCh = await RestApiMethods.DisableInSync(1);
+
+            await Utils.ClearAllEntities();
+            output.WriteLine("Сhannel sync pause result: " + pause);
+
+            //Assert
+            Assert.Equal(pause, "OK");
+        }
+
+        [Fact]
+        public async void StopSynchronousRecording()
+        {
+            //Arrange
+            if (Environment.httpClient == null)
+            {
+                Environment.httpClient = new HttpClient();
+                Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
+            }
+            RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
+            //Act
+            string addSource = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+            string addSecondSource = await RestApiMethods.CreateNewSource(Environment.webcam_source);
+            string addSourceToChannel = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
+            string addSecondSourceToChannel = await RestApiMethods.SetSourceForChannel(1, Environment.webcam_source.Name);
+            string addPreset = await RestApiMethods.CreatePreset(Environment.my_preset);
+            string addDest = await RestApiMethods.CreateDestination(Environment.destination);
+            string addDestToChannel = await RestApiMethods.SetDestToChannel(0, Environment.destination.Name);
+            string addDestToSecondChannel = await RestApiMethods.SetDestToChannel(1, Environment.destination.Name);
+            string enableInSyncFirstCh = await RestApiMethods.EnableInSync(0);
+            string enableInSyncSecondCh = await RestApiMethods.EnableInSync(1);
+            string startSyncRec = await RestApiMethods.SyncRecStart();
+            Thread.Sleep(1000);
+            string stopSyncRec = await RestApiMethods.SyncRecStop();
+            string disableInSyncFirstCh = await RestApiMethods.DisableInSync(0);
+            string disableInSyncSecondCh = await RestApiMethods.DisableInSync(1);
+
+            await Utils.ClearAllEntities();
+            output.WriteLine("Result of stopping synchronous recording: " + stopSyncRec);
+
+            //Assert
+            Assert.Equal(stopSyncRec, "OK");
+        }
     }
 }

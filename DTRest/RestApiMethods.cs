@@ -334,31 +334,18 @@ namespace DTRest
             Console.WriteLine($"Status: {response.StatusCode}\n");
             string sourcesList = await response.Content.ReadAsStringAsync(); 
             Console.WriteLine("\nGet All Sources request response:" + sourcesList);
-            /*try
-            {
-                sourcesList = await response.Content.ReadFromJsonAsync<List<Source>>();
-                foreach (Source s in sourcesList)
-                {
-                    Console.WriteLine($"Name: {s.Name}. Index: {s.Index}. Device: {s.Device}");
-                }
-            }
-            catch (Exception e)
-            {
-                Console.WriteLine(e);
-            }*/
             return sourcesList;
         }
 
         //public static async Task<string> UpdateSource(List<Source> sources)
-        public static async Task<string> UpdateSource(int sourceIndex)
+        public static async Task<string> UpdateSource(int sourceIndex, SourceRequest? sourceRequest)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tSource Changing has invoked");
-            string strToSend = JsonSerializer.Serialize(Environment.upd_ndi_source);
+            string strToSend = JsonSerializer.Serialize(sourceRequest ?? Environment.source);
             var content = new System.Net.Http.StringContent(strToSend, Encoding.UTF8, "application/json");
             var request = new HttpRequestMessage
             {
                 Method = HttpMethod.Put,
-                //RequestUri = new Uri(Program.url + $"/sources/{sources[1].Index}"),
                 RequestUri = new Uri(Program.url + $"/sources/{sourceIndex}"),
                 Content = content
             };
@@ -669,10 +656,10 @@ namespace DTRest
             return previewContent;
         }
 
-        public static async Task<string> SetDestToChannel(int destIndex, string destName)
+        public static async Task<string> SetDestToChannel(int channelIndex, string destName)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tAdding Destination to Channel has invoked");
-            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Put, Program.url + $"/channels/{destIndex}/add-dest/{destName}");
+            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Put, Program.url + $"/channels/{channelIndex}/add-dest/{destName}");
             using HttpResponseMessage response = await HttpClient.SendAsync(request);
             string statusCode = response.StatusCode.ToString();
             Console.WriteLine($"Status: {statusCode}\n");
@@ -681,24 +668,16 @@ namespace DTRest
             return statusCode;
         }
 
-        public static async Task AddDestToChannel2()
-        {
-            Console.WriteLine("\n\n" + DateTime.Now + "\tAdding Destination to VT Channel has invoked");
-            using HttpRequestMessage addDestToChRequest = new HttpRequestMessage(HttpMethod.Put, Program.url+"/channels/1/add-dest/my_second_destination");
-            using HttpResponseMessage addDestToChResponse = await HttpClient.SendAsync(addDestToChRequest);
-            Console.WriteLine($"Status: {addDestToChResponse.StatusCode}\n");
-            var responseContent = await addDestToChResponse.Content.ReadAsStringAsync();
-            Console.WriteLine("\nAdding channel destination request response: " + responseContent);
-        }
-
-        public static async Task DeleteDestinationFromChannel()
+        public static async Task<string> DeleteDestinationFromChannel(int channelIndex, string destName)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tDeleting Destination from channel has invoked");
-            using HttpRequestMessage delChDestRequest = new HttpRequestMessage(HttpMethod.Put, Program.url+"/channels/1/delete-dest/my_second_destination");
-            using HttpResponseMessage delChDestResponse = await HttpClient.SendAsync(delChDestRequest);
-            Console.WriteLine($"Status: {delChDestResponse.StatusCode}\n");
-            var responseContent = await delChDestResponse.Content.ReadAsStringAsync();
-            Console.WriteLine("\nDeleting channel destination request response: " + responseContent);
+            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Put, Program.url + $"/channels/{channelIndex}/delete-dest/{destName}");
+            using HttpResponseMessage response = await HttpClient.SendAsync(request);
+            string statusCode = response.StatusCode.ToString();
+            var content = await response.Content.ReadAsStringAsync();
+            Console.WriteLine($"Status: {statusCode}\n");
+            Console.WriteLine("\nDeleting channel destination request response: " + content);
+            return statusCode;
         }
 
         public static async Task<string> StartRecord(int sourceIndex)
@@ -713,14 +692,16 @@ namespace DTRest
             return statusCode;
         }
 
-        public static async Task PauseRecord()
+        public static async Task<string> PauseRecord(int channelIndex)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tPausing Record has invoked");
-            using HttpRequestMessage pauseRequest = new HttpRequestMessage(HttpMethod.Put, Program.url+"/channels/0/rec-pause");
-            using HttpResponseMessage pauseResponse = await HttpClient.SendAsync(pauseRequest);
-            Console.WriteLine($"Status: {pauseResponse.StatusCode}\n");
-            var pauseResponseContent = await pauseResponse.Content.ReadAsStringAsync();
-            Console.WriteLine("\nPausing record response: " + pauseResponseContent);
+            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Put, Program.url + $"/channels/{channelIndex}/rec-pause");
+            using HttpResponseMessage response = await HttpClient.SendAsync(request);
+            string statusCode = response.StatusCode.ToString();
+            var content = await response.Content.ReadAsStringAsync();
+            Console.WriteLine($"Status: {statusCode}\n");
+            Console.WriteLine("\nPausing record response: " + content);
+            return statusCode;
         }
 
         public static async Task<string> StopRecord(int sourceIndex)
@@ -747,24 +728,16 @@ namespace DTRest
             return statusCode;
         }
 
-        public static async Task EnableInSync2()
-        {
-            Console.WriteLine("\n\n" + DateTime.Now + "\tEnabling in Sync second source has invoked");
-            using HttpRequestMessage enableInSyncRequest = new HttpRequestMessage(HttpMethod.Put, Program.url+"/channels/1/sync-on");
-            using HttpResponseMessage enableInSyncResponse = await HttpClient.SendAsync(enableInSyncRequest);
-            Console.WriteLine($"Status: {enableInSyncResponse.StatusCode}\n");
-            var enableInSyncResponseContent = await enableInSyncResponse.Content.ReadAsStringAsync();
-            Console.WriteLine("\nEnabling in sync second channel response: " + enableInSyncResponseContent);
-        }
-
-        public static async Task DisableInSync()
+        public static async Task<string> DisableInSync(int channelIndex)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tDisabling in Sync source has invoked");
-            using HttpRequestMessage disableInSyncRequest = new HttpRequestMessage(HttpMethod.Put, Program.url+"/channels/1/sync-off");
-            using HttpResponseMessage disableInSyncResponse = await HttpClient.SendAsync(disableInSyncRequest);
-            Console.WriteLine($"Status: {disableInSyncResponse.StatusCode}\n");
-            var disableInSyncResponseContent = await disableInSyncResponse.Content.ReadAsStringAsync();
-            Console.WriteLine("\nDisabling in sync second channel response: " + disableInSyncResponseContent);
+            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Put, Program.url + $"/channels/{channelIndex}/sync-off");
+            using HttpResponseMessage response = await HttpClient.SendAsync(request);
+            string statusCode = response.StatusCode.ToString();
+            var content = await response.Content.ReadAsStringAsync();
+            Console.WriteLine($"Status: {statusCode}\n");
+            Console.WriteLine("\nDisabling in sync second channel response: " + content);
+            return statusCode;
         }
 
         public static async Task<string> SyncRecStart()

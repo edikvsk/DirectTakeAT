@@ -32,8 +32,8 @@ namespace DTRest.Tests
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
             MFileClass _myFile = new MFileClass();
             // Act
-            try
-            {
+            try 
+            { 
                 string result_source_adding = await RestApiMethods.CreateNewSource(Environment.mplink_source); // bmd8kProSource 
                 string result_preset_adding = await RestApiMethods.CreatePreset(Environment.udpIntelQuickSyncHevcAac); // udpHevcAac для AMD-машины
                 string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destUdpIntelQuickSyncHevcAac); // destUdpHevcAac для AMD-машины
