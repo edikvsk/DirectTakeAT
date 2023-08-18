@@ -50,7 +50,7 @@ namespace DTRest.Tests
 
             //Act
             string result = await RestApiMethods.CreateNewSource(Environment.mplink_source);
-            string setToChannel = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
+            string setSource = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
             string getPreview = await RestApiMethods.GetPreview(0);
 
             var bytes = Convert.FromBase64String(getPreview);
@@ -67,7 +67,10 @@ namespace DTRest.Tests
             }
 
             await Utils.ClearAllEntities();
-            output.WriteLine("Getting preview result: " + getPreview);
+
+            output.WriteLine("\nCreate new source result: " + result);
+            output.WriteLine("\nSetting to channel result: " + setSource);
+            output.WriteLine("\nGetting preview result: " + getPreview);
             
             //Assert
             Assert.True(isImageExists);
@@ -103,13 +106,16 @@ namespace DTRest.Tests
             string result = await RestApiMethods.SetGridSize(1);
             string addSourceResult = await RestApiMethods.CreateNewSource(Environment.mplink_source);
             string addSourceToChannel = await RestApiMethods.SetSourceForChannel(1, Environment.mplink_source.Name);
+            
             if (addSourceToChannel == "OK")
             {
                 isChannelNotSetted = false;
             }
             string setDefaultGridSize = await RestApiMethods.SetGridSize(4);
 
-            output.WriteLine("Setting grid size 1 cell result: " + result);
+            output.WriteLine("\nSetting grid size 1 cell result: " + result);
+            output.WriteLine("\nAdding source result: " + addSourceResult);
+            output.WriteLine("\nAdding source to channel result: " + addSourceResult);
             
             await Utils.ClearAllEntities();
 
@@ -149,14 +155,20 @@ namespace DTRest.Tests
             string addSourceToLastCell = await RestApiMethods.SetSourceForChannel(8, Environment.mplink_source.Name);
             Thread.Sleep(2000);
             string removeSourceFromChannelResult = await RestApiMethods.RemoveSourceFromChannel(8);
-            string addSourceToChannel = await RestApiMethods.SetSourceForChannel(9, Environment.webcam_source.Name);
+            string addSourceToNonExistentCell = await RestApiMethods.SetSourceForChannel(9, Environment.webcamSource.Name);
             string setDefaultGridSize = await RestApiMethods.SetGridSize(4);
-            if (addSourceToLastCell == "OK" & addSourceToChannel == "NotFound")
+
+            if (addSourceToLastCell == "OK" & addSourceToNonExistentCell == "NotFound")
             {
                 isGridSizeSetted = true;
             }
 
-            output.WriteLine("Setting grid size 9 cells result: " + result);
+            output.WriteLine("\nSetting grid size 9 cells result: " + result);
+            output.WriteLine("\nAdding source result: " + addSourceResult);
+            output.WriteLine("\nAdding source to last cell of preview: " + addSourceToLastCell);
+            output.WriteLine("\nRemoving source from cell of preview result: " + removeSourceFromChannelResult);
+            output.WriteLine("\nAdding source to non-existant cell: " + addSourceToNonExistentCell);
+            output.WriteLine("\nSetting default grid size result: " + setDefaultGridSize);
 
             await Utils.ClearAllEntities();
 
@@ -196,14 +208,20 @@ namespace DTRest.Tests
             string addSourceToLastCell = await RestApiMethods.SetSourceForChannel(15, Environment.mplink_source.Name);
             Thread.Sleep(2000);
             string removeSourceFromChannelResult = await RestApiMethods.RemoveSourceFromChannel(15);
-            string addSourceToChannel = await RestApiMethods.SetSourceForChannel(16, Environment.mplink_source.Name);
+            string addSourceToNonExistentCell = await RestApiMethods.SetSourceForChannel(16, Environment.mplink_source.Name);
             string setDefaultGridSize = await RestApiMethods.SetGridSize(4);
-            if (addSourceToLastCell == "OK" & addSourceToChannel == "NotFound")
+            
+            if (addSourceToLastCell == "OK" & addSourceToNonExistentCell == "NotFound")
             {
                 isGridSizeSetted = true;
             }
 
-            output.WriteLine("Setting grid size 16 cells result: " + result);
+            output.WriteLine("\nSetting grid size 16 cells result: " + result);
+            output.WriteLine("\nAdding source result: " + addSourceResult);
+            output.WriteLine("\nAdding source to last cell of preview: " + addSourceToLastCell);
+            output.WriteLine("\nRemoving source from cell of preview result: " + removeSourceFromChannelResult);
+            output.WriteLine("\nAdding source to non-existant cell: " + addSourceToNonExistentCell);
+            output.WriteLine("\nSetting default grid size result: " + setDefaultGridSize);
 
             await Utils.ClearAllEntities();
 
@@ -240,7 +258,10 @@ namespace DTRest.Tests
             string addSourceToChannel = await RestApiMethods.SetSourceForChannel(2, Environment.mplink_source.Name);
 
             await Utils.ClearAllEntities();
-            output.WriteLine("Adding source to channel result: " + addSourceToChannel);
+
+            output.WriteLine("\nAdding source result: " + addSource);
+            output.WriteLine("\nAdding source to channel result: " + addSourceToChannel);
+
             //Assert
             Assert.Equal(addSourceToChannel, "OK");
         }
@@ -275,7 +296,11 @@ namespace DTRest.Tests
             string removeSourceFromChannel = await RestApiMethods.RemoveSourceFromChannel(2);
 
             await Utils.ClearAllEntities();
-            output.WriteLine("Removing source from channel result: " + removeSourceFromChannel);
+
+            output.WriteLine("\nAdding source result: " + addSource);
+            output.WriteLine("\nAdding source to channel result: " + addSourceToChannel);
+            output.WriteLine("\nRemoving source from channel result: " + removeSourceFromChannel);
+
             //Assert
             Assert.Equal(removeSourceFromChannel, "OK");
         }
@@ -297,7 +322,10 @@ namespace DTRest.Tests
             string addDestToChannel = await RestApiMethods.SetDestToChannel(0, Environment.destination.Name);
 
             await Utils.ClearAllEntities();
-            output.WriteLine("Adding destination to channel result: " + addDestToChannel);
+
+            output.WriteLine("\nAdding preset result: " + addPreset);
+            output.WriteLine("\nAdding destination result: " + addDest);
+            output.WriteLine("\nAdding destination to channel result: " + addDestToChannel);
 
             //Assert
             Assert.Equal(addDestToChannel, "OK");
@@ -321,7 +349,11 @@ namespace DTRest.Tests
             string deleteDest = await RestApiMethods.DeleteDestinationFromChannel(0, Environment.destination.Name);
 
             await Utils.ClearAllEntities();
-            output.WriteLine("Deleting destination from channel result: " + deleteDest);
+
+            output.WriteLine("\nAdding preset result: " + addPreset);
+            output.WriteLine("\nAdding destination result: " + addDest);
+            output.WriteLine("\nAdding destination to channel result: " + addDestToChannel);
+            output.WriteLine("\nDeleting destination from channel result: " + deleteDest);
 
             //Assert
             Assert.Equal(deleteDest, "OK");
@@ -357,7 +389,10 @@ namespace DTRest.Tests
             string setInSync = await RestApiMethods.EnableInSync(1);
 
             await Utils.ClearAllEntities();
-            output.WriteLine("Setting channel in sync result: " + setInSync);
+
+            output.WriteLine("\nAdding source result: " + addSourceResult);
+            output.WriteLine("\nAdding source to channel result: " + addSourceToChannel);
+            output.WriteLine("\nSetting channel in sync result: " + setInSync);
 
             //Assert
             Assert.Equal(setInSync, "OK");
@@ -394,7 +429,11 @@ namespace DTRest.Tests
             string disableInSync = await RestApiMethods.DisableInSync(1);
 
             await Utils.ClearAllEntities();
-            output.WriteLine("Disabling channel in sync result: " + setInSync);
+
+            output.WriteLine("\nAdding source result: " + addSourceResult);
+            output.WriteLine("\nAdding source to channel result: " + addSourceToChannel);
+            output.WriteLine("\nSetting channel in sync result: " + setInSync);
+            output.WriteLine("\nDisabling channel in sync result: " + setInSync);
 
             //Assert
             Assert.Equal(disableInSync, "OK");
@@ -435,7 +474,14 @@ namespace DTRest.Tests
             string stopRec = await RestApiMethods.StopRecord(0);
 
             await Utils.ClearAllEntities();
-            output.WriteLine("Starting channel recording result: " + startRec);
+
+            output.WriteLine("\nAdding source result: " + addSourceResult);
+            output.WriteLine("\nAdding source to channel result: " + addSourceToChannel);
+            output.WriteLine("\nAdding preset result: " + addPreset);
+            output.WriteLine("\nAdding destination result: " + addDest);
+            output.WriteLine("\nAdding destination to channel result: " + addDestToChannel);
+            output.WriteLine("\nStarting channel recording result: " + startRec);
+            output.WriteLine("\nStoping channel recording result: " + stopRec);
 
             //Assert
             Assert.Equal(startRec, "OK");
@@ -478,7 +524,15 @@ namespace DTRest.Tests
             string stopRec = await RestApiMethods.StopRecord(0);
 
             await Utils.ClearAllEntities();
-            output.WriteLine("Channel recording pause result: " + pause);
+
+            output.WriteLine("\nAdding source result: " + addSourceResult);
+            output.WriteLine("\nAdding source to channel result: " + addSourceToChannel);
+            output.WriteLine("\nAdding preset result: " + addPreset);
+            output.WriteLine("\nAdding destination result: " + addDest);
+            output.WriteLine("\nAdding destination to channel result: " + addDestToChannel);
+            output.WriteLine("\nStarting channel recording result: " + startRec);
+            output.WriteLine("\nChannel recording pause result: " + pause);
+            output.WriteLine("\nStoping channel recording result: " + stopRec);
 
             //Assert
             Assert.Equal(pause, "OK");
@@ -520,7 +574,14 @@ namespace DTRest.Tests
             string stopRec = await RestApiMethods.StopRecord(0);
 
             await Utils.ClearAllEntities();
-            output.WriteLine("Result of stopping channel recording: " + stopRec);
+
+            output.WriteLine("\nAdding source result: " + addSourceResult);
+            output.WriteLine("\nAdding source to channel result: " + addSourceToChannel);
+            output.WriteLine("\nAdding preset result: " + addPreset);
+            output.WriteLine("\nAdding destination result: " + addDest);
+            output.WriteLine("\nAdding destination to channel result: " + addDestToChannel);
+            output.WriteLine("\nStarting channel recording result: " + startRec);
+            output.WriteLine("\nStoping channel recording result: " + stopRec);
 
             //Assert
             Assert.Equal(stopRec, "OK");
@@ -551,10 +612,10 @@ namespace DTRest.Tests
             myLive.ObjectStart(null);
 
             //Act
-            string addSource = await RestApiMethods.CreateNewSource(Environment.mplink_source);
-            string addSecondSource = await RestApiMethods.CreateNewSource(Environment.webcam_source);
+            string addSourceResult = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+            string addSecondSource = await RestApiMethods.CreateNewSource(Environment.webcamSource);
             string addSourceToChannel = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
-            string addSecondSourceToChannel = await RestApiMethods.SetSourceForChannel(1, Environment.webcam_source.Name);
+            string addSecondSourceToChannel = await RestApiMethods.SetSourceForChannel(1, Environment.webcamSource.Name);
             string addPreset = await RestApiMethods.CreatePreset(Environment.my_preset);
             string addDest = await RestApiMethods.CreateDestination(Environment.destination);
             string addDestToChannel = await RestApiMethods.SetDestToChannel(0, Environment.destination.Name);
@@ -568,7 +629,22 @@ namespace DTRest.Tests
             string disableInSyncSecondCh = await RestApiMethods.DisableInSync(1);
 
             await Utils.ClearAllEntities();
-            output.WriteLine("Starting synchronous recording result: " + startSyncRec);
+
+            output.WriteLine("\nAdding source result: " + addSourceResult);
+            output.WriteLine("\nAdding second source result: " + addSecondSource);
+            output.WriteLine("\nAdding source to channel result: " + addSourceToChannel);
+            output.WriteLine("\nAdding second source to channel result: " + addSecondSourceToChannel); 
+            output.WriteLine("\nAdding preset result: " + addPreset);
+            output.WriteLine("\nAdding destination result: " + addDest);
+            output.WriteLine("\nAdding destination to channel result: " + addDestToChannel);
+            output.WriteLine("\nAdding destination to second channel result: " + addDestToSecondChannel);
+            output.WriteLine("\nEnabling <in sync> flag to first channel result: " + enableInSyncFirstCh);
+            output.WriteLine("\nEnabling <in sync> flag to second channel result: " + enableInSyncSecondCh);
+            output.WriteLine("\nStarting synchronous recording result: " + startSyncRec);
+            output.WriteLine("\nStoping sync recording result: " + stopSyncRec);
+            output.WriteLine("\nDisabling <in sync> flag to first channel result: " + disableInSyncFirstCh);
+            output.WriteLine("\nDisabling <in sync> flag to second channel result: " + disableInSyncSecondCh);
+
 
             //Assert
             Assert.Equal(startSyncRec, "OK");
@@ -599,10 +675,10 @@ namespace DTRest.Tests
             myLive.ObjectStart(null);
 
             //Act
-            string addSource = await RestApiMethods.CreateNewSource(Environment.mplink_source);
-            string addSecondSource = await RestApiMethods.CreateNewSource(Environment.webcam_source);
+            string addSourceResult = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+            string addSecondSource = await RestApiMethods.CreateNewSource(Environment.webcamSource);
             string addSourceToChannel = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
-            string addSecondSourceToChannel = await RestApiMethods.SetSourceForChannel(1, Environment.webcam_source.Name);
+            string addSecondSourceToChannel = await RestApiMethods.SetSourceForChannel(1, Environment.webcamSource.Name);
             string addPreset = await RestApiMethods.CreatePreset(Environment.my_preset);
             string addDest = await RestApiMethods.CreateDestination(Environment.destination);
             string addDestToChannel = await RestApiMethods.SetDestToChannel(0, Environment.destination.Name);
@@ -618,7 +694,22 @@ namespace DTRest.Tests
             string disableInSyncSecondCh = await RestApiMethods.DisableInSync(1);
 
             await Utils.ClearAllEntities();
-            output.WriteLine("Сhannel sync pause result: " + pause);
+
+            output.WriteLine("\nAdding source result: " + addSourceResult);
+            output.WriteLine("\nAdding second source result: " + addSecondSource);
+            output.WriteLine("\nAdding source to channel result: " + addSourceToChannel);
+            output.WriteLine("\nAdding second source to channel result: " + addSecondSourceToChannel);
+            output.WriteLine("\nAdding preset result: " + addPreset);
+            output.WriteLine("\nAdding destination result: " + addDest);
+            output.WriteLine("\nAdding destination to channel result: " + addDestToChannel);
+            output.WriteLine("\nAdding destination to second channel result: " + addDestToSecondChannel);
+            output.WriteLine("\nEnabling <in sync> flag to first channel result: " + enableInSyncFirstCh);
+            output.WriteLine("\nEnabling <in sync> flag to second channel result: " + enableInSyncSecondCh);
+            output.WriteLine("\nStarting synchronous recording result: " + startSyncRec);
+            output.WriteLine("\nСhannel sync pause result: " + pause);
+            output.WriteLine("\nStoping sync recording result: " + stopSyncRec);
+            output.WriteLine("\nDisabling <in sync> flag to first channel result: " + disableInSyncFirstCh);
+            output.WriteLine("\nDisabling <in sync> flag to second channel result: " + disableInSyncSecondCh);
 
             //Assert
             Assert.Equal(pause, "OK");
@@ -649,10 +740,10 @@ namespace DTRest.Tests
             myLive.ObjectStart(null);
 
             //Act
-            string addSource = await RestApiMethods.CreateNewSource(Environment.mplink_source);
-            string addSecondSource = await RestApiMethods.CreateNewSource(Environment.webcam_source);
+            string addSourceResult = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+            string addSecondSource = await RestApiMethods.CreateNewSource(Environment.webcamSource);
             string addSourceToChannel = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
-            string addSecondSourceToChannel = await RestApiMethods.SetSourceForChannel(1, Environment.webcam_source.Name);
+            string addSecondSourceToChannel = await RestApiMethods.SetSourceForChannel(1, Environment.webcamSource.Name);
             string addPreset = await RestApiMethods.CreatePreset(Environment.my_preset);
             string addDest = await RestApiMethods.CreateDestination(Environment.destination);
             string addDestToChannel = await RestApiMethods.SetDestToChannel(0, Environment.destination.Name);
@@ -666,7 +757,21 @@ namespace DTRest.Tests
             string disableInSyncSecondCh = await RestApiMethods.DisableInSync(1);
 
             await Utils.ClearAllEntities();
-            output.WriteLine("Result of stopping synchronous recording: " + stopSyncRec);
+
+            output.WriteLine("\nAdding source result: " + addSourceResult);
+            output.WriteLine("\nAdding second source result: " + addSecondSource);
+            output.WriteLine("\nAdding source to channel result: " + addSourceToChannel);
+            output.WriteLine("\nAdding second source to channel result: " + addSecondSourceToChannel);
+            output.WriteLine("\nAdding preset result: " + addPreset);
+            output.WriteLine("\nAdding destination result: " + addDest);
+            output.WriteLine("\nAdding destination to channel result: " + addDestToChannel);
+            output.WriteLine("\nAdding destination to second channel result: " + addDestToSecondChannel);
+            output.WriteLine("\nEnabling <in sync> flag to first channel result: " + enableInSyncFirstCh);
+            output.WriteLine("\nEnabling <in sync> flag to second channel result: " + enableInSyncSecondCh);
+            output.WriteLine("\nStarting synchronous recording result: " + startSyncRec);
+            output.WriteLine("\nStoping sync recording result: " + stopSyncRec);
+            output.WriteLine("\nDisabling <in sync> flag to first channel result: " + disableInSyncFirstCh);
+            output.WriteLine("\nDisabling <in sync> flag to second channel result: " + disableInSyncSecondCh);
 
             //Assert
             Assert.Equal(stopSyncRec, "OK");

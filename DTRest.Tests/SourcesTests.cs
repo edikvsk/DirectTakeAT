@@ -32,8 +32,9 @@ namespace DTRest.Tests
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
             // Act
-            string result = await RestApiMethods.CreateNewSource(Environment.bmd8kProSource); 
-            output.WriteLine(result);
+            string result = await RestApiMethods.CreateNewSource(Environment.bmdSource); 
+            
+            output.WriteLine("\nSource adding result: " + result);
 
             await Utils.ClearAllEntities();
 
@@ -52,6 +53,7 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            
             // Act
             string resultAddingSource = await RestApiMethods.CreateNewSource(Environment.mplink_source); //bmd8kProSource
             string resultGettingSource = await RestApiMethods.GetSource(0);
@@ -62,13 +64,14 @@ namespace DTRest.Tests
             {
                 Source? source = JsonSerializer.Deserialize<Source>(resultGettingSource);
                 isTypeEqual = true;
-                output.WriteLine($"{resultGettingSource}");
             }
 
             catch (Exception ex)
             {
                 output.WriteLine("Something goes wrong: " + ex);
             }
+
+            output.WriteLine($"{resultGettingSource}");
 
             await Utils.ClearAllEntities();
 
@@ -88,8 +91,8 @@ namespace DTRest.Tests
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
             
             // Act
-            string resultAddingSource = await RestApiMethods.CreateNewSource(Environment.bmd8kProSource);
-            string resultAddingSource2 = await RestApiMethods.CreateNewSource(Environment.bmd8kProSource2);
+            string resultAddingSource = await RestApiMethods.CreateNewSource(Environment.bmdSource);
+            string resultAddingSource2 = await RestApiMethods.CreateNewSource(Environment.bmdSource2);
             string sources = await RestApiMethods.GetSources();
             
             bool isTypeEqual = false;
@@ -97,7 +100,6 @@ namespace DTRest.Tests
             {
                 List<Source>? sourcesList = JsonSerializer.Deserialize<List<Source>>(sources);
                 isTypeEqual = true;
-                output.WriteLine($"Getting all presets: " + sources);
             }
 
             catch (Exception e)
@@ -105,6 +107,11 @@ namespace DTRest.Tests
                 output.WriteLine($"{e.Message} + getting all presets: " + sources);
                 Console.WriteLine("Get preset error: " + e);
             }
+
+            output.WriteLine("\nAdding first source: " + resultAddingSource);
+            output.WriteLine("\nAdding second source: " + resultAddingSource2);
+            output.WriteLine("\nGetting all sources: " + sources);
+
             await Utils.ClearAllEntities();
 
             // Assert
@@ -121,9 +128,13 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            
             // Act
-            string resultAddingSource = await RestApiMethods.CreateNewSource(Environment.bmd8kProSource);
-            string result = await RestApiMethods.UpdateSource(0);
+            string resultAddingSource = await RestApiMethods.CreateNewSource(Environment.bmdSource);
+            string result = await RestApiMethods.UpdateSource(0, Environment.updBmdSource);
+
+            output.WriteLine("\nSource adding result: " + resultAddingSource);
+            output.WriteLine("\nSource updating result: " + result);
 
             await Utils.ClearAllEntities();
 
@@ -141,9 +152,13 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            
             // Act
-            string resultAddingSource = await RestApiMethods.CreateNewSource(Environment.bmd8kProSource);
+            string resultAddingSource = await RestApiMethods.CreateNewSource(Environment.bmdSource);
             string result = await RestApiMethods.RemoveSource(0);
+
+            output.WriteLine("\nSource adding result: " + resultAddingSource);
+            output.WriteLine("\nSource deleting result: " + result);
 
             await Utils.ClearAllEntities();
 

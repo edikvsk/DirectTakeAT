@@ -31,9 +31,10 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            
             // Act
             string result = await RestApiMethods.GetConversionSettings();
-            // Assert
+            
             bool isTypeEqual = false;
             try
             {
@@ -48,10 +49,11 @@ namespace DTRest.Tests
             {
                 output.WriteLine(e.ToString());
             }
-            Assert.True(isTypeEqual);
-
 
             await Utils.ClearAllEntities();
+
+            //Assert
+            Assert.True(isTypeEqual);
         }
 
         [Fact, TestPriority(45)]
@@ -64,6 +66,7 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            
             // Act
             string result = await RestApiMethods.SetConversionSettings(Environment.conversionDefault);
             string getConfig = await RestApiMethods.GetConversionConfig();
@@ -84,11 +87,11 @@ namespace DTRest.Tests
 
             }
             catch (Exception e) { output.WriteLine(e.ToString()); }
-            
-            // Assert
-            Assert.True(isConfigsEqual);
 
             await Utils.ClearAllEntities();
+
+            // Assert
+            Assert.True(isConfigsEqual);
         }
 
         [Fact, TestPriority(46)]
@@ -101,9 +104,10 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            
             // Act
             string result = await RestApiMethods.GetConversionConfig();
-            // Assert
+            
             bool isTypeEqual = false;
             try
             {
@@ -114,11 +118,13 @@ namespace DTRest.Tests
             {
                 Console.WriteLine(e);
             }
-            Assert.True(isTypeEqual);
 
             output.WriteLine("Get conversion config result: " + result);
 
             await Utils.ClearAllEntities();
+
+            //Assert
+            Assert.True(isTypeEqual);
         }
     }
 }

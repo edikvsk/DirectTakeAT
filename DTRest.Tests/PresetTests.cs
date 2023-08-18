@@ -31,14 +31,16 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            
             // Act
-            string result = await RestApiMethods.CreatePreset(Environment.second_preset); 
-            // Assert
-            Assert.Equal("OK", result);
-
-            output.WriteLine("Result: " + result);
+            string result = await RestApiMethods.CreatePreset(Environment.second_preset);
+            
+            output.WriteLine("\nAdding preset result: " + result);
 
             await Utils.ClearAllEntities();
+            
+            // Assert
+            Assert.Equal("OK", result);
         }
 
         [Fact, TestPriority(30)]
@@ -51,10 +53,12 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            
             // Act
             string resultAddingPreset = await RestApiMethods.CreatePreset(Environment.second_preset);
             string resultGettingPreset = await RestApiMethods.GetPreset(0);
             bool isTypeEqual = false;
+            
             try
             {
                 PresetRequest? preset = JsonSerializer.Deserialize<PresetRequest>(resultGettingPreset);
@@ -66,9 +70,11 @@ namespace DTRest.Tests
             {
                 output.WriteLine(ex.Message);
             }
+
+            await Utils.ClearAllEntities();
+
             // Assert
             Assert.True(isTypeEqual);
-            await Utils.ClearAllEntities();
         }
 
         [Fact, TestPriority(31)]
@@ -81,6 +87,7 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            
             // Act
             string resultAddingPreset = await RestApiMethods.CreatePreset(Environment.my_preset);
             var containers = new string[] {"MPEG Program Stream",
@@ -96,6 +103,7 @@ namespace DTRest.Tests
             "MKV (Matroska)" };
             string result = await RestApiMethods.GetEncodingContainers(0);
             bool isEqual = false;
+            
             try
             {
                 string[] encodingContainers = JsonSerializer.Deserialize<string[]>(result);
@@ -106,9 +114,11 @@ namespace DTRest.Tests
             {
                 output.WriteLine(e.Message);
             }
+
+            await Utils.ClearAllEntities();
+
             // Assert
             Assert.True(isEqual);
-            await Utils.ClearAllEntities();
         }
 
         [Fact, TestPriority(32)]
@@ -121,11 +131,13 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            
             // Act
             string resultAddingPreset = await RestApiMethods.CreatePreset(Environment.aviMjpegOggVorbis);
             string resultAddingPreset2 = await RestApiMethods.CreatePreset(Environment.aviMpeg1Atsc52a);
             string result = await RestApiMethods.GetPresets();
             bool isTypeEqual = false;
+            
             try
             {
                 List<Preset>? presetsList = JsonSerializer.Deserialize<List<Preset>>(result);
@@ -138,9 +150,11 @@ namespace DTRest.Tests
                 output.WriteLine($"{e.Message} + getting all presets: " + result);
                 Console.WriteLine("Get preset error: " + e);
             }
+
+            await RestApiMethods.ClearAllEntities();
+
             // Assert
             Assert.True(isTypeEqual);
-            await RestApiMethods.ClearAllEntities();
         }
 
         [Fact, TestPriority(33)]
@@ -153,13 +167,17 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            
             // Act
             string resultAddingPreset = await RestApiMethods.CreatePreset(Environment.my_preset);
             string result = await RestApiMethods.UpdatePreset(0, Environment.mp4NvidiaHevcTimecodeSystemTime);
+
+            output.WriteLine("\nUpdating preset result: " + result);
+            
+            await Utils.ClearAllEntities();
+
             // Assert
             Assert.Equal("OK", result);
-            output.WriteLine("Result: " + result);
-            await Utils.ClearAllEntities();
         }
 
         [Fact, TestPriority(34)]
@@ -172,13 +190,17 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            
             // Act
             string resultAddingPreset = await RestApiMethods.CreatePreset(Environment.my_preset);
             string result = await RestApiMethods.RemovePreset(0);
+
+            output.WriteLine("\nDeleting preset result: " + result);
+            
+            await Utils.ClearAllEntities();
+
             // Assert
             Assert.Equal("OK", result);
-            output.WriteLine("Result: " + result);
-            await Utils.ClearAllEntities();
         }
 
     }

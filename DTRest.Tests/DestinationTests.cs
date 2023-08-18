@@ -34,12 +34,14 @@ namespace DTRest.Tests
             // Act
             string resultAddingPreset = await RestApiMethods.CreatePreset(Environment.my_preset);
             string result = await RestApiMethods.CreateDestination(Environment.destination);
-            // Assert
-            Assert.Equal("OK", result);
-            
-            output.WriteLine("Result: " + result);
-            
+
+            output.WriteLine("\nAdding preset result: " + resultAddingPreset);
+            output.WriteLine("\nAdding destination result: " + result);
+
             await Utils.ClearAllEntities();
+
+            // Assert
+            Assert.Equal("OK", result);   
         }
 
         [Fact, TestPriority(36)]
@@ -52,26 +54,29 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            
             // Act
             string resultAddingPreset = await RestApiMethods.CreatePreset(Environment.my_preset);
             string resultAddingDestination = await RestApiMethods.CreateDestination(Environment.destination);
             string resultGettingDestination = await RestApiMethods.GetDestination(0);
             bool isTypeEqual = false;
+            
             try
             {
                 DestinationRequest? dest = JsonSerializer.Deserialize<DestinationRequest>(resultGettingDestination);
                 isTypeEqual = true;
-                output.WriteLine("You create and then get destination: " + resultGettingDestination);
+                output.WriteLine("\nYou add destination: " + resultGettingDestination);
             }
 
             catch (Exception ex)
             {
                 output.WriteLine(ex.Message);
             }
-            // Assert
-            Assert.True(isTypeEqual);
+
             await Utils.ClearAllEntities();
 
+            // Assert
+            Assert.True(isTypeEqual);
         }
 
         [Fact, TestPriority(37)]
@@ -84,29 +89,31 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            
             // Act
             string resultAddingPreset = await RestApiMethods.CreatePreset(Environment.my_preset);
             string resultAddingDestination1 = await RestApiMethods.CreateDestination(Environment.destination);
             string resultAddingDestination2 = await RestApiMethods.CreateDestination(Environment.destination2);
             string resultGettingDestination = await RestApiMethods.GetDestinations();
             bool isTypeEqual = false;
+            
             try
             {
                 List<Destination>? dest = JsonSerializer.Deserialize<List<Destination>>(resultGettingDestination);
                 isTypeEqual = true;
-                output.WriteLine("Destinations: " + resultGettingDestination);
+                output.WriteLine("\nDestinations: " + resultGettingDestination);
             }
 
             catch (Exception ex)
             {
                 output.WriteLine(ex.Message);
-                output.WriteLine("Destinations: " + resultGettingDestination);
+                output.WriteLine("\nDestinations: " + resultGettingDestination);
             }
-            // Assert
-            Assert.True(isTypeEqual);
-            
+
             await Utils.ClearAllEntities();
 
+            // Assert
+            Assert.True(isTypeEqual);
         }
 
         [Fact, TestPriority(38)]
@@ -119,17 +126,19 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            
             // Act
             string resultAddingPreset = await RestApiMethods.CreatePreset(Environment.my_preset);
             string resultAddingSecondPreset = await RestApiMethods.CreatePreset(Environment.my_updated_preset);
             string resultAddingDestination = await RestApiMethods.CreateDestination(Environment.destination);
             string updatingResult = await RestApiMethods.UpdateDest(0, Environment.updatedDest);
-            // Assert
-            Assert.Equal("OK", updatingResult);
 
-            output.WriteLine("Result: " + updatingResult);
+            output.WriteLine("\nUpdating destination result: " + updatingResult);
 
             await Utils.ClearAllEntities();
+
+            // Assert
+            Assert.Equal("OK", updatingResult);
         }
 
         [Fact, TestPriority(39)]
@@ -142,19 +151,19 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            
             // Act
             string resultAddingPreset = await RestApiMethods.CreatePreset(Environment.my_preset);
             string resultAddingDestination = await RestApiMethods.CreateDestination(Environment.destination);
             string resultGettingDestination = await RestApiMethods.GetDestination(0);
             string resultRemovingDestination = await RestApiMethods.RemoveDest(0);
 
-            // Assert
-            Assert.Equal("OK", resultRemovingDestination);
-
-            output.WriteLine("Result: " + resultRemovingDestination);
+            output.WriteLine("\nDeleting destination result: " + resultRemovingDestination);
 
             await Utils.ClearAllEntities();
-
+            
+            // Assert
+            Assert.Equal("OK", resultRemovingDestination);
         }
     }
 }

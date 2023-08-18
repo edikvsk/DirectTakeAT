@@ -55,7 +55,7 @@ namespace DTRest.Tests
                 renderersList.Add(strName);
             }
 
-            pRender.DeviceSet("renderer", "DeckLink 8K Pro", "");
+            pRender.DeviceSet("renderer", Environment.bmd_renderer, "");
             // Set output line
             int nCount = 0;
             try
@@ -75,7 +75,6 @@ namespace DTRest.Tests
                     pRender.DeviceGetByIndex(0, "renderer::line-out", i, out strName, out strDesc);
                     myLinesList.Add(strName);
                     Console.WriteLine(myLinesList);
-
                 }
             }
 
@@ -83,23 +82,23 @@ namespace DTRest.Tests
             pRender.DeviceSet("renderer::line-out", myLinesList[0], "");
             // Start output
             (pRender as IMObject).ObjectStart(mFile);
-            //pRender.ObjectStart(mFile);
+            
             Thread.Sleep(2000);
 
             // Act
-            string result_source_adding = await RestApiMethods.CreateNewSource(Environment.bmd8kProSource);
-            string result_preset_adding = await RestApiMethods.CreatePreset(Environment.mxfMpeg2PCM16);
-            string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destinationMxfMpeg2PCM16);
-            string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, "bmd8kProSource");
-            string result_dest_setting = await RestApiMethods.SetDestToChannel(0, "destinationMxfMpeg2PCM16");
-            string result_start_rec = await RestApiMethods.StartRecord(0);
+            string addSource = await RestApiMethods.CreateNewSource(Environment.bmdSource);
+            string addPreset = await RestApiMethods.CreatePreset(Environment.mxfMpeg2PCM16);
+            string addDest = await RestApiMethods.CreateDestination(Environment.destinationMxfMpeg2PCM16);
+            string setSourceToChannel = await RestApiMethods.SetSourceForChannel(0, Environment.bmdSource.Name);
+            string setDestToChannel = await RestApiMethods.SetDestToChannel(0, Environment.destinationMxfMpeg2PCM16.Name);
+            string startRec = await RestApiMethods.StartRecord(0);
             Thread.Sleep(10000);
-            string result_stop_rec = await RestApiMethods.StopRecord(0);
+            string stopRec = await RestApiMethods.StopRecord(0);
 
             Thread.Sleep(3000);
 
             MediaInfo mediainfo = new MediaInfo();
-            mediainfo.Open(Environment.destinationMxfMpeg2PCM16.Location + $"\\{Environment.bmd8kProSource.Name}-{Environment.destinationMxfMpeg2PCM16.Name}.mxf");
+            mediainfo.Open(Environment.destinationMxfMpeg2PCM16.Location + $"\\{Environment.bmdSource.Name}-{Environment.destinationMxfMpeg2PCM16.Name}.mxf");
 
             string format = "";
             string videoCodec = "";
@@ -114,9 +113,16 @@ namespace DTRest.Tests
                 isParametersCorrect = true;
             }
 
-            output.WriteLine("Expected format: MXF. Actual format: " + format);
-            output.WriteLine("Expected video codec: MPEG Video. Actual video codec: " + videoCodec);
-            output.WriteLine("Expected audio codec: PCM. Actual video codec: " + audioCodec);
+            output.WriteLine("\nAdding source result: " + addSource);
+            output.WriteLine("\nAdding preset result: " + addPreset);
+            output.WriteLine("\nAdding destination result: " + addDest);
+            output.WriteLine("\nSetting source to channel result: " + setSourceToChannel);
+            output.WriteLine("\nSetting destination to channel result: " + setDestToChannel);
+            output.WriteLine("\nStart of recording result: " + startRec);
+            output.WriteLine("\nStop of recording result: " + stopRec);
+            output.WriteLine("\nExpected format: MXF. Actual format: " + format);
+            output.WriteLine("\nExpected video codec: MPEG Video. Actual video codec: " + videoCodec);
+            output.WriteLine("\nExpected audio codec: PCM. Actual video codec: " + audioCodec);
 
             mediainfo.Close();
 

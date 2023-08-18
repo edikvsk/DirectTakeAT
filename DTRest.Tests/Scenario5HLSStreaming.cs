@@ -28,15 +28,17 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            
             // Act
-            string result_source_adding = await RestApiMethods.CreateNewSource(Environment.bmd8kProSource);
+            string result_source_adding = await RestApiMethods.CreateNewSource(Environment.bmdSource);
             string result_preset_adding = await RestApiMethods.CreatePreset(Environment.hlsHevcAtsc);
             string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destHlsHevcAtsc);
-            string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, "bmd8kProSource");
-            string result_dest_setting = await RestApiMethods.SetDestToChannel(0, "destHlsHevcAtsc");
+            string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, Environment.bmdSource.Name);
+            string result_dest_setting = await RestApiMethods.SetDestToChannel(0, Environment.destHlsHevcAtsc.Name);
             string result_start_rec = await RestApiMethods.StartRecord(0);
             Thread.Sleep(30000);
             string result_stop_rec = await RestApiMethods.StopRecord(0);
+            
             output.WriteLine("\nSource adding result:" + result_source_adding);
             output.WriteLine("\nPreset adding result:" + result_preset_adding);
             output.WriteLine("\nDestination adding result" + result_adding_dest);
