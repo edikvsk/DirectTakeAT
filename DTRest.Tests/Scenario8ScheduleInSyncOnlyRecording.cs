@@ -28,31 +28,38 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
-            // Act
-            try
-            {
-                string resultSource1Adding = await RestApiMethods.CreateNewSource(Environment.bmd8kProSource);
-                string resultSource2Adding = await RestApiMethods.CreateNewSource(Environment.bmd8kProSource2);
-                string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mp4_h265_aac);
-                string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destination_mp4_h265_aac);
-                string resultChannel1Setting = await RestApiMethods.SetSourceForChannel(0, "bmd8kProSource");
-                string resultChannel2Setting = await RestApiMethods.SetSourceForChannel(1, "bmd8kProSource2");
-                string resultDest1Setting = await RestApiMethods.SetDestToChannel(0, "destination_mp4_h265_aac");
-                string resultDest2Setting = await RestApiMethods.SetDestToChannel(1, "destination_mp4_h265_aac");
-                string resultInsync1Setting = await RestApiMethods.EnableInSync(0);
-                string resultInsync2Setting = await RestApiMethods.EnableInSync(1);
-                string result_set_schedule = await RestApiMethods.SetScheduleParameters(Environment.scheduleInSyncOnly);
 
-                //Assert
-                Assert.Equal("OK", result_set_schedule);
-            }
-            
-            catch (Exception ex)
-            {
-                output.WriteLine(ex.ToString());
-            }
+            // Act
+            string resultSource1Adding = await RestApiMethods.CreateNewSource(Environment.bmdSource);
+            string resultSource2Adding = await RestApiMethods.CreateNewSource(Environment.bmdSource2);
+            string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mp4H265Aac);
+            string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destinationMp4H265Aac);
+            string resultChannel1Setting = await RestApiMethods.SetSourceForChannel(0, Environment.bmdSource.Name);
+            string resultChannel2Setting = await RestApiMethods.SetSourceForChannel(1, Environment.bmdSource2.Name);
+            string resultDest1Setting = await RestApiMethods.SetDestToChannel(0, Environment.destinationMp4H265Aac.Name);
+            string resultDest2Setting = await RestApiMethods.SetDestToChannel(1, Environment.destinationMp4H265Aac.Name);
+            string resultInsync1Setting = await RestApiMethods.EnableInSync(0);
+            string resultInsync2Setting = await RestApiMethods.EnableInSync(1);
+            string resultSetSchedule = await RestApiMethods.SetScheduleParameters(Environment.scheduleInSyncOnly);
+
             Thread.Sleep(130000);
+
             await Utils.ClearAllEntities();
+
+            output.WriteLine("\nFirst source adding result: " + resultSource1Adding); 
+            output.WriteLine("\nSecond source adding result: " + resultChannel2Setting);
+            output.WriteLine("\nPreset adding result: " + resultPresetAdding);
+            output.WriteLine("\nDestination adding result: " + resultAddingDest);
+            output.WriteLine("\nFirst channel setting result: " + resultChannel1Setting);
+            output.WriteLine("\nSecond channel setting result: " + resultChannel2Setting);
+            output.WriteLine("\nDestination to first channel setting result: " + resultDest1Setting);
+            output.WriteLine("\nDestination to second channel setting result: " + resultDest2Setting);
+            output.WriteLine("\nEnabling <in sync> flag to first channel result: " + resultInsync1Setting);
+            output.WriteLine("\nEnabling <in sync> flag to second channel result: " + resultInsync2Setting);
+            output.WriteLine("\nSchedule setting result: " + resultSetSchedule);
+
+            //Assert
+            Assert.Equal("OK", resultSetSchedule);
         }
     }
 }

@@ -54,7 +54,7 @@ namespace DTRest.Tests
                 renderersList.Add(strName);
             }
 
-            pRender.DeviceSet("renderer", "DeckLink 8K Pro", "");
+            pRender.DeviceSet("renderer", Environment.bmd_renderer, "");
             // Set output line
             int nCount = 0;
             try
@@ -92,8 +92,8 @@ namespace DTRest.Tests
                 Thread.Sleep(10000);
                 string result_preset_adding = await RestApiMethods.CreatePreset(Environment.movRawvideoPcm32);
                 string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destMovRawvideoPcm32);
-                string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, "youtubeSource");
-                string result_dest_setting = await RestApiMethods.SetDestToChannel(0, "destMovRawvideoPcm32");
+                string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, Environment.youtubeSource.Name);
+                string result_dest_setting = await RestApiMethods.SetDestToChannel(0, Environment.destMovRawvideoPcm32.Name);
                 string result_start_rec = await RestApiMethods.StartRecord(0);
                 Thread.Sleep(10000);
                 string result_stop_rec = await RestApiMethods.StopRecord(0);
@@ -115,9 +115,7 @@ namespace DTRest.Tests
             await Utils.ClearAllEntities();
             
             //Assert
-            Assert.True(isStopOk);
-
-            
+            Assert.True(isStopOk); 
         }
     }
 }

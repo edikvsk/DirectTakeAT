@@ -14,6 +14,7 @@ namespace DTRest.Tests
         internal static HttpClient httpClient;
 
         //////////////////////////////////////////          URLS and directories      /////////////////////////////////////
+        
         //internal static string urlSaveImage = "C:\\Users\\qaServer\\Videos\\DirectTake\\SavedPictures\\image.png";
         internal static string urlSaveImage = @"C:\Users\makho\Videos\DirectTake\SavedPictures\image.png";
         //internal static string url = "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles";
@@ -31,8 +32,13 @@ namespace DTRest.Tests
         internal static string ComputerName = "DESKTOP-31I5KD5";
 
         internal static string dirFileToPlay = @"C:\Users\makho\Videos\DirectTake\TestVideos\PXL.mp4";
+
+        internal static string bmd_renderer = "DeckLink 8K Pro";
+
+        internal static string NDIName = "My_NDI_Stream";
+
         /////////////////////////////////////////////////// Sources ////////////////////////////////////////////////////////////////
-        internal static SourceRequest logitech_brio_source { get; set; } = new(
+        /*internal static SourceRequest webcamSource { get; set; } = new(
                 "0",
                 new Device(2, 1, "PC Sounds (Loopback)"),
                 null,
@@ -40,9 +46,20 @@ namespace DTRest.Tests
                 null,
                 0,
                 null,
-                "logitech_brio_source",
-                new Device(0, 8, "Logitech BRIO"));
+                "webcamSource",
+                new Device(0, 8, "Logitech BRIO")); */
 
+        internal static SourceRequest webcamSource { get; set; } = new(
+                "0",
+                new Device(2, 4, "Микрофон(2 - HD Pro Webcam C920)"),
+                null,
+                "HD1080-30p MJPG 1920x1080@30.00p 16:9",
+                null,
+                0,
+                null,
+                "webcamSource",
+                new Device(0, 4, "HD Pro Webcam C920"));
+        
         internal static SourceRequest mplink_source { get; set; } = new(
                 "0",
                 null,
@@ -64,13 +81,13 @@ namespace DTRest.Tests
                 "https://www.youtube.com/watch?v=Uv5uS92DUHQ",
                 "youtubeSource",
                 new Device(18, 0, "Network Stream"));
-        
+
 
         /////////////////////////////////////////////////// Presets ////////////////////////////////////////////////////////////////
 
-
-        internal static PresetRequest mp4_h265_aac { get; set; } = new(
-                "mp4_h265_aac",
+        // mp4_h265_aac для машины с AMD
+        /*internal static PresetRequest mp4H265Aac { get; set; } = new(
+                "mp4H265Aac",
                 "Local File Recording",
                 "MP4 (MPEG-4 Part 14)",
                 "AMD AMF H.265 (HEVC) Encoder",
@@ -80,10 +97,11 @@ namespace DTRest.Tests
                 timecode,
                 "00:00:00:00",
                 "format='mp4' start_timecode='auto' video::codec='hevc_amf' video::b='10M' audio::codec='aac' audio::profile='aac_main'"
-                );
+                ); */
 
-        internal static PresetRequest mp4_nvidiah265_aac { get; set; } = new(
-                "mp4_nvidiah265_aac",
+        // mp4_h265_aac для машины с nvidia
+        internal static PresetRequest mp4H265Aac { get; set; } = new(
+                "mp4H265Aac",
                 "Local File Recording",
                 "MP4 (MPEG-4 Part 14)",
                 "NVIDIA NVEnc H.265 (HEVC) Encoder",
@@ -411,9 +429,9 @@ namespace DTRest.Tests
 
 
         ////////////////////////////////////////////////////// Destinations ///////////////////////////////////////////////////////
-
-        internal static DestinationRequest destination_mp4_h265_aac { get; set; } = new(
-                "destination_mp4_h265_aac",
+        
+        internal static DestinationRequest destinationMp4H265Aac { get; set; } = new(
+                "destinationMp4H265Aac",
                 url,
                 "Local File Recording",
                 null,
@@ -421,20 +439,7 @@ namespace DTRest.Tests
                 "{source_name}-{destination_name}",
                 false,
                 "00:00:00",
-                "mp4_h265_aac",
-                "Do nothing",
-                null);
-
-        internal static DestinationRequest destination_mp4_nvidiah265_aac { get; set; } = new(
-                "destination_mp4_nvidiah265_aac",
-                url,
-                "Local File Recording",
-                null,
-                null,
-                "{source_name}-{destination_name}",
-                false,
-                "00:00:00",
-                "mp4_nvidiah265_aac",
+                "mp4H265Aac",
                 "Do nothing",
                 null);
         
@@ -854,17 +859,6 @@ namespace DTRest.Tests
                 "In Sync only"
                 );
 
-        internal static SourceRequest webcam_source { get; set; } = new(
-                "0",
-                new Device(2, 4, "Микрофон(2 - HD Pro Webcam C920)"),
-                null,
-                "HD1080-30p MJPG 1920x1080@30.00p 16:9",
-                null,
-                0,
-                null,
-                "webcam_source",
-                new Device(0, 4, "HD Pro Webcam C920"));
-
         //предусловие: завещать в playlist sample на ndi 
 
         internal static SourceRequest ndi_source { get; set; } = new(
@@ -886,7 +880,7 @@ namespace DTRest.Tests
         "DESKTOP-31I5KD5 (My_NDI_Stream)",
         "MACBOOK-PRO-VIKTORIA.LOCAL (NDI Virtual Input)" };
 
-        internal static NDISourceRequest ndi_source2 { get; set; } = new(
+        internal static NDISourceRequest ndiSource2 { get; set; } = new(
             new Device(0, 1, "NDI Receiver"),
             "ndi_source2",
             "1080i29 • ",
@@ -900,10 +894,10 @@ namespace DTRest.Tests
             null,
             0.0,
             0.0,
-            ndiVideoLines); 
+            ndiVideoLines);
 
-        // Decklink 8k pro
-        internal static SourceRequest bmd8kProSource { get; set; } = new(
+        // Decklink 
+        internal static SourceRequest bmdSource { get; set; } = new(
                 "0",
                 null,
                 null,
@@ -911,10 +905,10 @@ namespace DTRest.Tests
                 null,
                 0,
                 null,
-                "bmd8kProSource",
+                "bmdSource",
                 new Device(0, 2, "DeckLink 8K Pro (3)"));
 
-        internal static SourceRequest bmd8kProSource2 { get; set; } = new(
+        internal static SourceRequest updBmdSource { get; set; } = new(
                 "0",
                 null,
                 null,
@@ -922,7 +916,18 @@ namespace DTRest.Tests
                 null,
                 0,
                 null,
-                "bmd8kProSource2",
+                "updBmdSource",
+                new Device(0, 2, "DeckLink 8K Pro (3)"));
+
+        internal static SourceRequest bmdSource2 { get; set; } = new(
+                "0",
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "bmdSource2",
                 new Device(0, 3, "DeckLink 8K Pro (4)"));
 
 

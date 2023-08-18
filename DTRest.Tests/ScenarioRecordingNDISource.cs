@@ -44,17 +44,17 @@ namespace DTRest.Tests
 
             // Set NDI Renderer
             m_objRenderer.DeviceSet("renderer", "NDI Renderer", "");
-            m_objRenderer.DeviceSet("renderer::line-out", "My_NDI_Stream", "");
+            m_objRenderer.DeviceSet("renderer::line-out", Environment.NDIName, "");
             m_objRenderer.ObjectStart(m_objFile);
 
             Thread.Sleep(3000);
 
             // Act
-            string result_source_adding = await RestApiMethods.CreateNDISource(Environment.ndi_source2);
-            string result_preset_adding = await RestApiMethods.CreatePreset(Environment.mp4_nvidiah265_aac); // mp4_h265_aac
-            string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destination_mp4_nvidiah265_aac); // destination_mp4_h265_aac
-            string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, "ndi_source2");
-            string result_dest_setting = await RestApiMethods.SetDestToChannel(0, "destination_mp4_nvidiah265_aac");
+            string result_source_adding = await RestApiMethods.CreateNDISource(Environment.ndiSource2);
+            string result_preset_adding = await RestApiMethods.CreatePreset(Environment.mp4H265Aac); 
+            string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destinationMp4H265Aac); 
+            string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, Environment.ndiSource2.Name);
+            string result_dest_setting = await RestApiMethods.SetDestToChannel(0, Environment.destinationMp4H265Aac.Name);
             string result_start_rec = await RestApiMethods.StartRecord(0);
             Thread.Sleep(10000);
             string result_stop_rec = await RestApiMethods.StopRecord(0);
@@ -62,9 +62,11 @@ namespace DTRest.Tests
             Thread.Sleep(2000);
 
             string format = "";
+            
             MediaInfo mediaInfo = new MediaInfo();
-            mediaInfo.Open(Environment.destination_mp4_nvidiah265_aac.Location + 
-                $"\\{Environment.ndi_source2.Name}-{Environment.destination_mp4_nvidiah265_aac.Name}.mp4");
+            
+            mediaInfo.Open(Environment.destinationMp4H265Aac.Location + 
+                $"\\{Environment.ndiSource2.Name}-{Environment.destinationMp4H265Aac.Name}.mp4");
             format += mediaInfo.Get(StreamKind.General, 0, "Format");
 
             if (format == "MPEG-4")

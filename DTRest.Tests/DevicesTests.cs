@@ -33,10 +33,10 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            
             // Act
             string audioDev = await RestApiMethods.GetAudioDevices();
-            // Assert
-            //List<Device> audioDevicesList = new List<Device>();
+            
             bool isTypeEqual = false;
             try 
             {
@@ -47,8 +47,10 @@ namespace DTRest.Tests
 
             catch (Exception e)
             {
-                Console.WriteLine(e);
+                output.WriteLine(e.ToString());
             }
+
+            // Assert
             Assert.True(isTypeEqual);
         }
 
@@ -62,10 +64,10 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            
             // Act
             string videoDev = await RestApiMethods.GetVideoDevices();
-            // Assert
-            //List<Device> videoDevices = new List<Device>();
+            
             bool isTypeEqual = false;
             try
             {
@@ -76,8 +78,10 @@ namespace DTRest.Tests
 
             catch (Exception e)
             {
-                Console.WriteLine(e);
+                output.WriteLine(e.ToString());
             }
+            
+            // Assert
             Assert.True(isTypeEqual);
         }
     }

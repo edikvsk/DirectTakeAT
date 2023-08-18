@@ -51,14 +51,14 @@ namespace DTRest.Tests
             // Act
             try
             {
-                string result_source_adding = await RestApiMethods.CreateNewSource(Environment.mplink_source);
-                string result_preset_adding = await RestApiMethods.CreatePreset(Environment.my_preset);
-                string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destination);
-                string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, "mplink_source");
-                string result_dest_setting = await RestApiMethods.SetDestToChannel(0, "my_destination");
-                string result_start_rec = await RestApiMethods.StartRecord(0);
+                string addSource = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+                string addPreset = await RestApiMethods.CreatePreset(Environment.my_preset);
+                string addDest = await RestApiMethods.CreateDestination(Environment.destination);
+                string setSourceToChannel = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
+                string setDestToChannel = await RestApiMethods.SetDestToChannel(0, Environment.destination.Name);
+                string startRec = await RestApiMethods.StartRecord(0);
                 Thread.Sleep(10000);
-                string result_stop_rec = await RestApiMethods.StopRecord(0);
+                string stopRec = await RestApiMethods.StopRecord(0);
 
                 Thread.Sleep(3000);
 
@@ -79,12 +79,16 @@ namespace DTRest.Tests
                     isParametersCorrect = true;
                 }
 
-                output.WriteLine("\nSource adding result: " + result_source_adding);
-                output.WriteLine("\nPreset adding result: " + result_preset_adding);
-                output.WriteLine("\nDestination adding result: " + result_adding_dest);
+                output.WriteLine("\nSource adding result: " + addSource);
+                output.WriteLine("\nPreset adding result: " + addPreset);
+                output.WriteLine("\nDestination adding result: " + addDest);
+                output.WriteLine("\nSetting source to channel result: " + setSourceToChannel);
+                output.WriteLine("\nSetting destination to channel result: " + setDestToChannel);
+                output.WriteLine("\nStart of recording result: " + startRec);
+                output.WriteLine("\nStop of recording result: " + stopRec);
                 output.WriteLine("\nExpected Format: Windows Media. Actual Format: " + format);
-                output.WriteLine("Expected video codec: AVC. Actual video codec: " + videoCodec);
-                output.WriteLine("Expected audio codec: MPEG Audio. Actual video codec: " + audioCodec);
+                output.WriteLine("\nExpected video codec: AVC. Actual video codec: " + videoCodec);
+                output.WriteLine("\nExpected audio codec: MPEG Audio. Actual video codec: " + audioCodec);
 
                 mediainfo.Close();
             }

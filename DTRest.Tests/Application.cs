@@ -34,11 +34,11 @@ namespace DTRest.Tests
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
             // Act
             string result = await RestApiMethods.AppState();
-            
-            // Assert
-            Assert.Equal("OK", result);
 
             output.WriteLine("Getting app state result: " + result);
+
+            // Assert
+            Assert.Equal("OK", result);
         }
 
         [Fact, TestPriority(41)]
@@ -90,9 +90,6 @@ namespace DTRest.Tests
                 result = true;
             }
             await Utils.ClearAllEntities();
-            
-            //Assert
-            Assert.True(result);
 
             output.WriteLine("Source adding result: " + sourceAddingResult);
             output.WriteLine("Source setting to channel result: " + sourceSettingToChannel);
@@ -103,6 +100,8 @@ namespace DTRest.Tests
             output.WriteLine("Set schedule result: " + setScheduleResult);
             output.WriteLine("Starting new project result: " + startNewProjectResult);
 
+            //Assert
+            Assert.True(result);
         }
 
         [Fact, TestPriority(42)]
@@ -150,9 +149,6 @@ namespace DTRest.Tests
 
             await Utils.ClearAllEntities();
 
-            //Assert
-            Assert.True(result);
-
             output.WriteLine("Source adding result: " + sourceAddingResult);
             output.WriteLine("Source setting to channel result: " + sourceSettingToChannel);
             output.WriteLine("Preset adding result: " + presetAddingResult);
@@ -161,6 +157,9 @@ namespace DTRest.Tests
             output.WriteLine("Set conversion settings result: " + setConversionResult);
             output.WriteLine("Set schedule result: " + setScheduleResult);
             output.WriteLine("Saving project result: " + saveProject);
+
+            //Assert
+            Assert.True(result);
         }
 
         [Fact, TestPriority(43)]
@@ -219,9 +218,6 @@ namespace DTRest.Tests
 
             await Utils.ClearAllEntities();
 
-            //Assert
-            Assert.True(result);
-
             output.WriteLine("Source adding result: " + sourceAddingResult);
             output.WriteLine("Source setting to channel result: " + sourceSettingToChannel);
             output.WriteLine("Preset adding result: " + presetAddingResult);
@@ -232,6 +228,11 @@ namespace DTRest.Tests
             output.WriteLine("Saving project result: " + saveProject);
             output.WriteLine("Starting new project result: " + startNewProject);
             output.WriteLine("Loading project result: " + loadProject);
+
+            //Assert
+            Assert.True(result);
+
+            
         }
 
     }

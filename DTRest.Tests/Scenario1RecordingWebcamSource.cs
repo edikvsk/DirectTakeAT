@@ -30,22 +30,23 @@ namespace DTRest.Tests
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
             bool isParametersCorrect = false;
+            
             // Act
             try
             {
-                string result_source_adding = await RestApiMethods.CreateNewSource(Environment.webcam_source); // logitech_brio_source
-                string result_preset_adding = await RestApiMethods.CreatePreset(Environment.mp4_nvidiah265_aac); // mp4_h265_aac
-                string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destination_mp4_nvidiah265_aac); // destination_mp4_h265_aac
-                string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, Environment.webcam_source.Name); // logitech_brio_source
-                string result_dest_setting = await RestApiMethods.SetDestToChannel(0, Environment.destination_mp4_nvidiah265_aac.Name);
-                string result_start_rec = await RestApiMethods.StartRecord(0);
+                string addSource = await RestApiMethods.CreateNewSource(Environment.webcamSource); // logitech_brio_source
+                string addPreset = await RestApiMethods.CreatePreset(Environment.mp4H265Aac);
+                string addDest = await RestApiMethods.CreateDestination(Environment.destinationMp4H265Aac); 
+                string setSource = await RestApiMethods.SetSourceForChannel(0, Environment.webcamSource.Name); // logitech_brio_source
+                string setDest = await RestApiMethods.SetDestToChannel(0, Environment.destinationMp4H265Aac.Name);
+                string startRec = await RestApiMethods.StartRecord(0);
                 Thread.Sleep(10000);
-                string result_stop_rec = await RestApiMethods.StopRecord(0);
+                string stopRec = await RestApiMethods.StopRecord(0);
 
                 Thread.Sleep(3000);
 
                 MediaInfo mediainfo = new MediaInfo();
-                mediainfo.Open(Environment.destination_mp4_nvidiah265_aac.Location + $"\\{Environment.webcam_source.Name}-{Environment.destination_mp4_nvidiah265_aac.Name}.mp4");
+                mediainfo.Open(Environment.destinationMp4H265Aac.Location + $"\\{Environment.webcamSource.Name}-{Environment.destinationMp4H265Aac.Name}.mp4");
 
                 string format = "";
                 string codecId = "";
@@ -61,9 +62,14 @@ namespace DTRest.Tests
                 {
                     isParametersCorrect = true;
                 }
-                output.WriteLine("\nSource adding result: " + result_source_adding);
-                output.WriteLine("\nPreset adding result: " + result_preset_adding);
-                output.WriteLine("\nDestination adding result: " + result_adding_dest);
+
+                output.WriteLine("\nSource adding result: " + addSource);
+                output.WriteLine("\nPreset adding result: " + addPreset);
+                output.WriteLine("\nDestination adding result: " + addDest);
+                output.WriteLine("\nSetting source to channel result: " + setSource);
+                output.WriteLine("\nSetting destination to channel result: " + setDest);
+                output.WriteLine("\nStart of recording result: " + startRec);
+                output.WriteLine("\nStop of recording result: " + stopRec);
                 output.WriteLine("\nExpected format: MPEG-4. Actual format: " + format);
                 output.WriteLine("\nExpected CodecID: hev1. Actual CodecID: " + codecId);
                 output.WriteLine("\nExpected video codec: HEVC. Actual video codec: " + videoCodec);

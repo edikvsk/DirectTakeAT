@@ -33,11 +33,11 @@ namespace DTRest.Tests
             
             // Act
             string resultSource1Adding = await RestApiMethods.CreateNewSource(Environment.mplink_source); // bmd8kProSource
-            string resultSource2Adding = await RestApiMethods.CreateNewSource(Environment.webcam_source); // bmd8kProSource2
+            string resultSource2Adding = await RestApiMethods.CreateNewSource(Environment.webcamSource); // bmd8kProSource2
             string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.movMpeg4TimecodeSystemTime); //mp4_h265_aac
             string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destMovMpeg4TimecodeSystemTime); //destination_mp4_h265_aac
             string resultChannel1Setting = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name); // Environment.bmd8kProSource.Name
-            string resultChannel2Setting = await RestApiMethods.SetSourceForChannel(1, Environment.webcam_source.Name); // Environment.bmd8kProSource2.Name
+            string resultChannel2Setting = await RestApiMethods.SetSourceForChannel(1, Environment.webcamSource.Name); // Environment.bmd8kProSource2.Name
             string resultDest1Setting = await RestApiMethods.SetDestToChannel(0, Environment.destMovMpeg4TimecodeSystemTime.Name);
             string resultDest2Setting = await RestApiMethods.SetDestToChannel(1, Environment.destMovMpeg4TimecodeSystemTime.Name);
             string resultSetConversion = await RestApiMethods.SetConversionSettings(Environment.conversionProgressive);
@@ -84,7 +84,7 @@ namespace DTRest.Tests
             mediainfo1.Close();
 
             MediaInfo mediainfo2 = new MediaInfo();
-            mediainfo2.Open(Environment.destination_mp4_nvidiah265_aac.Location + $"\\{Environment.webcam_source.Name}-{Environment.destination_mp4_nvidiah265_aac.Name}.mp4");
+            mediainfo2.Open(Environment.destMovMpeg4TimecodeSystemTime.Location + $"\\{Environment.webcamSource.Name}-{Environment.destMovMpeg4TimecodeSystemTime.Name}.mp4");
 
             string timecodeFF2 = "";
             string timecodeLF2 = "";
@@ -106,16 +106,9 @@ namespace DTRest.Tests
             }
 
             ffTimecodesDiff = Convert.ToInt32(v1firstFrameTimeCode.Subtract(v2firstFrameTimeCode).TotalSeconds);
-            /*if (ffTimecodesDiff > 1 | ffTimecodesDiff < -1)
-            {
-                isTimecodesEqual = false;
-            } */
-
+     
             lfTimecodesDiff = Convert.ToInt32(v1lastFrameTimeCode.Subtract(v2lastFrameTimeCode).TotalSeconds);
-            /*if (lfTimecodesDiff > 1 | lfTimecodesDiff < -1)
-            {
-                isTimecodesEqual = false;
-            } */
+           
             if(ffTimecodesDiff <= 1 & ffTimecodesDiff >= -1 & lfTimecodesDiff <= 1 & lfTimecodesDiff >= -1)
             {
                 isTimecodesEqual = true;
@@ -136,10 +129,10 @@ namespace DTRest.Tests
             output.WriteLine("\nSetting InSync flag to Second Channel result: " + resultInsync2Setting);
             output.WriteLine("\nStarting Sync Rec result: " + resultStartSyncrec);
             output.WriteLine("\nStoping Sync Rec result: " + resultStopRec);
-            output.WriteLine("\nTimecode of first frame for " + $"{Environment.mplink_source.Name}-{Environment.destination_mp4_nvidiah265_aac.Name}.mp4: " + v1firstFrameTimeCode);
-            output.WriteLine("\nTimecode of first frame for " + $"{Environment.webcam_source.Name}-{Environment.destination_mp4_nvidiah265_aac.Name}.mp4: " + v2firstFrameTimeCode);
-            output.WriteLine("\nTimecode of last frame for " + $"{Environment.mplink_source.Name}-{Environment.destination_mp4_nvidiah265_aac.Name}.mp4: " + v1lastFrameTimeCode);
-            output.WriteLine("\nTimecode of last frame for " + $"{Environment.webcam_source.Name}-{Environment.destination_mp4_nvidiah265_aac.Name}.mp4: " + v2lastFrameTimeCode);
+            output.WriteLine("\nTimecode of first frame for " + $"{Environment.mplink_source.Name}-{Environment.destMovMpeg4TimecodeSystemTime.Name}.mp4: " + v1firstFrameTimeCode);
+            output.WriteLine("\nTimecode of first frame for " + $"{Environment.webcamSource.Name}-{Environment.destMovMpeg4TimecodeSystemTime.Name}.mp4: " + v2firstFrameTimeCode);
+            output.WriteLine("\nTimecode of last frame for " + $"{Environment.mplink_source.Name}-{Environment.destMovMpeg4TimecodeSystemTime.Name}.mp4: " + v1lastFrameTimeCode);
+            output.WriteLine("\nTimecode of last frame for " + $"{Environment.webcamSource.Name}-{Environment.destMovMpeg4TimecodeSystemTime.Name}.mp4: " + v2lastFrameTimeCode);
             output.WriteLine("\nDifference between timecodes of first frame: " + ffTimecodesDiff);
             output.WriteLine("\nDifference between timecodes of last frame: " + lfTimecodesDiff);
 

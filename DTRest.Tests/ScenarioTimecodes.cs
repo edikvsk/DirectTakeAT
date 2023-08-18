@@ -33,10 +33,10 @@ namespace DTRest.Tests
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
             
             // Act
-            string addSource = await RestApiMethods.CreateNewSource(Environment.webcam_source); // logitech_brio_source
+            string addSource = await RestApiMethods.CreateNewSource(Environment.webcamSource); // logitech_brio_source
             string addPreset = await RestApiMethods.CreatePreset(Environment.mxfmpeg2UseEmbeddedTimecode);
             string addDest = await RestApiMethods.CreateDestination(Environment.destMxfmpeg2UseEmbeddedTimecode);
-            string setSource = await RestApiMethods.SetSourceForChannel(0, Environment.webcam_source.Name); // logitech_brio_source
+            string setSource = await RestApiMethods.SetSourceForChannel(0, Environment.webcamSource.Name); // logitech_brio_source
             string setDest = await RestApiMethods.SetDestToChannel(0, Environment.destMxfmpeg2UseEmbeddedTimecode.Name);
             string startRec = await RestApiMethods.StartRecord(0);
             DateTime startTime = DateTime.Now;
@@ -46,7 +46,7 @@ namespace DTRest.Tests
 
             Thread.Sleep(5000);
 
-            string path = Environment.destMxfmpeg2UseEmbeddedTimecode.Location + $"\\{Environment.webcam_source.Name}-{Environment.destMxfmpeg2UseEmbeddedTimecode.Name}.mxf";
+            string path = Environment.destMxfmpeg2UseEmbeddedTimecode.Location + $"\\{Environment.webcamSource.Name}-{Environment.destMxfmpeg2UseEmbeddedTimecode.Name}.mxf";
             string timecodeFF = "";
             string timecodeLF = "";
 
@@ -102,7 +102,7 @@ namespace DTRest.Tests
             }
             await Utils.ClearAllEntities();
 
-            output.WriteLine("Adding source result: " + addSource);
+            output.WriteLine("\nAdding source result: " + addSource);
             output.WriteLine("\nAdding preset rsult: " + addPreset);
             output.WriteLine("\nAdding destination result: " + addDest);
             output.WriteLine("\nSetting source to channel result: " + setSource);
@@ -201,7 +201,7 @@ namespace DTRest.Tests
             }
             await Utils.ClearAllEntities();
 
-            output.WriteLine("Adding source result: " + addSource);
+            output.WriteLine("\nAdding source result: " + addSource);
             output.WriteLine("\nAdding preset rsult: " + addPreset);
             output.WriteLine("\nAdding destination result: " + addDest);
             output.WriteLine("\nSetting source to channel result: " + setSource);
@@ -294,7 +294,7 @@ namespace DTRest.Tests
             }
             await Utils.ClearAllEntities();
 
-            output.WriteLine("Adding source result: " + addSource);
+            output.WriteLine("\nAdding source result: " + addSource);
             output.WriteLine("\nAdding preset rsult: " + addPreset);
             output.WriteLine("\nAdding destination result: " + addDest);
             output.WriteLine("\nSetting source to channel result: " + setSource);
@@ -349,7 +349,7 @@ namespace DTRest.Tests
             {
                 MediaInfo mediainfo = new MediaInfo();
                 mediainfo.Open(path);
-                // bmd8kProSource
+                
                 timecodeFF += mediainfo.Get(StreamKind.Other, 0, "TimeCode_FirstFrame");
                 timecodeLF += mediainfo.Get(StreamKind.Other, 0, "TimeCode_LastFrame");
 
@@ -363,9 +363,10 @@ namespace DTRest.Tests
             {
                 output.WriteLine("File doesn`t exist!");
             }
+            
             await Utils.ClearAllEntities();
 
-            output.WriteLine("Adding source result: " + addSource);
+            output.WriteLine("\nAdding source result: " + addSource);
             output.WriteLine("\nAdding preset rsult: " + addPreset);
             output.WriteLine("\nAdding destination result: " + addDest);
             output.WriteLine("\nSetting source to channel result: " + setSource);

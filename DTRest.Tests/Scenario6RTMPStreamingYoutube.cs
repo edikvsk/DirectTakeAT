@@ -52,7 +52,7 @@ namespace DTRest.Tests
                 renderersList.Add(strName);
             }
 
-            pRender.DeviceSet("renderer", "DeckLink 8K Pro", "");
+            pRender.DeviceSet("renderer", Environment.bmd_renderer, "");
             // Set output line
             int nCount = 0;
             try
@@ -84,11 +84,11 @@ namespace DTRest.Tests
             Thread.Sleep(2000);
 
             // Act
-            string result_source_adding = await RestApiMethods.CreateNewSource(Environment.bmd8kProSource);
+            string result_source_adding = await RestApiMethods.CreateNewSource(Environment.bmdSource);
             string result_preset_adding = await RestApiMethods.CreatePreset(Environment.rtmpH264Mp3);
             string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destRtmpH264Mp3);
-            string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, "bmd8kProSource");
-            string result_dest_setting = await RestApiMethods.SetDestToChannel(0, "destRtmpH264Mp3");
+            string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, Environment.bmdSource.Name);
+            string result_dest_setting = await RestApiMethods.SetDestToChannel(0, Environment.destRtmpH264Mp3.Name);
             string result_start_rec = await RestApiMethods.StartRecord(0);
             Thread.Sleep(5000);
             string result_stop_rec = await RestApiMethods.StopRecord(0);
@@ -96,12 +96,11 @@ namespace DTRest.Tests
             output.WriteLine("\nSource adding result:" + result_source_adding);
             output.WriteLine("\nPreset adding result:" + result_preset_adding);
             output.WriteLine("\nDestination adding result" + result_adding_dest);
+            
             await Utils.ClearAllEntities();
 
             //Assert
             Assert.Equal("OK", result_stop_rec);
-            
-        
         }
     }
 }
