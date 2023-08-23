@@ -55,7 +55,7 @@ namespace DTRest.Tests
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
             
             // Act
-            string resultAddingSource = await RestApiMethods.CreateNewSource(Environment.mplink_source); //bmd8kProSource
+            string resultAddingSource = await RestApiMethods.CreateNewSource(Environment.bmd8kProSource); 
             string resultGettingSource = await RestApiMethods.GetSource(0);
             
             bool isTypeEqual = false;

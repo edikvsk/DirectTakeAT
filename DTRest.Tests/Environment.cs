@@ -941,6 +941,7 @@ namespace DTRest.Tests
                 null,
                 "ndi_source",
                 new Device(0, 1, "NDI Receiver"));
+        
         internal static KeyValuePair<string, string> timecode = new KeyValuePair<string, string>("auto", "Use embedded timecode");
         internal static KeyValuePair<string, string> timecodeLocalTime = new KeyValuePair<string, string>("local_time", "Use the system time");
         internal static KeyValuePair<string, string> timecodeManual = new KeyValuePair<string, string>("00:00:00:00", "Manual timecode");
