@@ -88,23 +88,23 @@ namespace DTRest.Tests
             // Act
             try
             {
-                string result_source_adding = await RestApiMethods.CreateNewSource(Environment.youtubeSource);
+                string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.youtubeSource);
                 Thread.Sleep(10000);
-                string result_preset_adding = await RestApiMethods.CreatePreset(Environment.movRawvideoPcm32);
-                string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destMovRawvideoPcm32);
-                string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, Environment.youtubeSource.Name);
-                string result_dest_setting = await RestApiMethods.SetDestToChannel(0, Environment.destMovRawvideoPcm32.Name);
-                string result_start_rec = await RestApiMethods.StartRecord(0);
+                string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.movRawvideoPcm32);
+                string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destMovRawvideoPcm32);
+                string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.youtubeSource.Name);
+                string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destMovRawvideoPcm32.Name);
+                string resultStartRec = await RestApiMethods.StartRecord(0);
                 Thread.Sleep(10000);
-                string result_stop_rec = await RestApiMethods.StopRecord(0);
+                string resultStopRec = await RestApiMethods.StopRecord(0);
 
-                if (result_source_adding == "OK" & result_preset_adding == "OK" & result_adding_dest == "OK" & result_channel_setting == "OK" & result_dest_setting == "OK" & result_start_rec == "OK" & result_stop_rec == "OK")
+                if (resultSourceAdding == "OK" & resultPresetAdding == "OK" & resultAddingDest == "OK" & resultChannelSetting == "OK" & resultDestSetting == "OK" & resultStartRec == "OK" & resultStopRec == "OK")
                 {
                     isStopOk = true;
                 }
-                output.WriteLine("\nSource adding result: " + result_source_adding);
-                output.WriteLine("\nPreset adding result: " + result_preset_adding);
-                output.WriteLine("\nDestination adding result: " + result_adding_dest);
+                output.WriteLine("\nSource adding result: " + resultSourceAdding);
+                output.WriteLine("\nPreset adding result: " + resultPresetAdding);
+                output.WriteLine("\nDestination adding result: " + resultAddingDest);
                 
             }
             catch (Exception ex)

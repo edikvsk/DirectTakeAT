@@ -84,12 +84,12 @@ namespace DTRest.Tests
             Thread.Sleep(2000);
 
             // Act
-            string result_source_adding = await RestApiMethods.CreateNewSource(Environment.bmdSource);
-            string result_preset_adding = await RestApiMethods.CreatePreset(Environment.mxfMpeg2PCM16);
-            string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destinationMxfMpeg2PCM16);
-            string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, Environment.bmdSource.Name);
-            string result_dest_setting = await RestApiMethods.SetDestToChannel(0, Environment.destinationMxfMpeg2PCM16.Name);
-            string result_set_schedule = await RestApiMethods.SetScheduleParameters(Environment.scheduleAllChannels);
+            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.bmdSource);
+            string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mxfMpeg2PCM16);
+            string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destinationMxfMpeg2PCM16);
+            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.bmdSource.Name);
+            string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destinationMxfMpeg2PCM16.Name);
+            string resultSetSchedule = await RestApiMethods.SetScheduleParameters(Environment.scheduleAllChannels);
 
             Thread.Sleep(190000);
 
@@ -116,9 +116,9 @@ namespace DTRest.Tests
             {
                 output.WriteLine("File doesn`t exist!");
             }
-            output.WriteLine("\nSource adding result: " + result_source_adding);
-            output.WriteLine("\nPreset adding result: " + result_preset_adding);
-            output.WriteLine("\nDestination adding result: " + result_adding_dest);
+            output.WriteLine("\nSource adding result: " + resultSourceAdding);
+            output.WriteLine("\nPreset adding result: " + resultPresetAdding);
+            output.WriteLine("\nDestination adding result: " + resultAddingDest);
             output.WriteLine("\nExpected format: hev1. Actual format" + format);
 
             await Utils.ClearAllEntities();

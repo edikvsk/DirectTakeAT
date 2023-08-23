@@ -776,5 +776,139 @@ namespace DTRest.Tests
             //Assert
             Assert.Equal(stopSyncRec, "OK");
         }
+
+        [Fact]
+        public async void GetChannels()
+        {
+            // Arrange
+            if (Environment.httpClient == null)
+            {
+                Environment.httpClient = new HttpClient();
+                Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
+            }
+            RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
+            // Act
+            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+            string resultSource2Adding = await RestApiMethods.CreateNewSource(Environment.bmdSource);
+            string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mp4H265Aac);
+            string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destinationMp4H265Aac);
+            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, "mplink_source");
+            string resultChannel2Setting = await RestApiMethods.SetSourceForChannel(1, "bmdQuad2Source");
+            string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destinationMp4H265Aac.Name);
+            string resultGettingChannels = await RestApiMethods.GetAllChannels();
+            string[] channelsStates =
+            {
+                "mplink_source",
+                "bmdQuad2Source",
+                "destination_mp4_nvidiah265_aac"
+            };
+
+            bool isEqual = true;
+            try
+            {
+                List<ChannelState>? channels = JsonSerializer.Deserialize<List<ChannelState>>(resultGettingChannels);
+                foreach (string state in channelsStates)
+                {
+                    if (!resultGettingChannels.Contains(state))
+                    {
+                        isEqual = false;
+                        break;
+                    }
+                }
+
+                output.WriteLine($"Source and Destination:\n{string.Join(",\n", channelsStates)}");
+                output.WriteLine($"\nResponse:\n{string.Join(", ", resultGettingChannels)}");
+            }
+
+            catch (Exception e)
+            {
+                output.WriteLine($"{e.Message} + getting all channels: " + resultGettingChannels);
+                Console.WriteLine("Get channels error: " + e);
+            }
+            //Assert
+            Assert.True(isEqual);
+            await Utils.ClearAllEntities();
+
+        }
+
+        [Fact]
+        public async void GetChannel()
+        {
+            // Arrange
+            if (Environment.httpClient == null)
+            {
+                Environment.httpClient = new HttpClient();
+                Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
+            }
+            RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
+            // Act
+            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+            string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mp4H265Aac);
+            string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destinationMp4H265Aac);
+            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, "mplink_source");
+            string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destinationMp4H265Aac.Name);
+            string resultGettingChannel = await RestApiMethods.GetChannelStat(0);
+            string[] channelStates =
+            {
+                "mplink_source",
+                "destination_mp4_nvidiah265_aac"
+            };
+
+            bool isEqual = true;
+            try
+            {
+                List<ChannelState>? channels = JsonSerializer.Deserialize<List<ChannelState>>(resultGettingChannel);
+                foreach (string state in channelStates)
+                {
+                    if (!resultGettingChannel.Contains(state))
+                    {
+                        isEqual = false;
+                        break;
+                    }
+                }
+
+                output.WriteLine($"Source and Destination:\n{string.Join(",\n", channelStates)}");
+                output.WriteLine($"\nResponse:\n{string.Join(", ", resultGettingChannel)}");
+            }
+
+            catch (Exception e)
+            {
+                output.WriteLine($"{e.Message} + getting all channels: " + resultGettingChannel);
+                Console.WriteLine("Get channels error: " + e);
+            }
+            //Assert
+            Assert.True(isEqual);
+            await Utils.ClearAllEntities();
+        }
+
+
     }
 }

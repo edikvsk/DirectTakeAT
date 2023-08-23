@@ -38,6 +38,18 @@ namespace DTRest
             return status;
         }
 
+        public static async Task<string> GetAppState()
+        {
+            Console.WriteLine("\n\n" + DateTime.Now + "\tGet App State has invoked");
+            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, Program.url + "/app/state");
+            using HttpResponseMessage response = await HttpClient.SendAsync(request);
+            string states = await response.Content.ReadAsStringAsync();
+            Console.WriteLine($"Status: {response.StatusCode}\n");
+            // содержимое ответа
+            Console.WriteLine("\nGet Video Devices request response:" + states);
+            return states;
+        }
+
         ///////////////////// Conversion ////////////////////////
         public static async Task<string> GetConversionSettings()
         {
@@ -82,34 +94,37 @@ namespace DTRest
         }
 
         ///////////////////// Preferences /////////////////////////////
-  
-        public static async Task GetPreferences()
+
+        public static async Task<string> GetPreferences()
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\t Getting Preferences Config has invoked\n");
-            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, Program.url+"/app/settings");
+            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, Program.url + "/app/settings");
             using HttpResponseMessage response = await HttpClient.SendAsync(request);
             Console.WriteLine($"\nStatus: {response.StatusCode}\n");
             var content = await response.Content.ReadAsStringAsync();
             Console.WriteLine("\nGetting Preferences request content:" + content);
             Console.WriteLine($"Getting Preferences request response: {response}");
+            return content;
         }
 
-        public static async Task UpdatePreferences()
+        public static async Task<string> UpdatePreferences(Preferences? preferences)
         {
-            Console.WriteLine("\n\n" + DateTime.Now + "\t Updating Preferences Config has invoked\n");
-            string strToSend = JsonSerializer.Serialize(Environment.updPref);
+            Console.WriteLine("\n\n" + DateTime.Now + "\tUpdating Preset has invoked");
+            string strToSend = JsonSerializer.Serialize(preferences ?? Environment.updatedPreferences);
             var content = new System.Net.Http.StringContent(strToSend, Encoding.UTF8, "application/json");
             var request = new HttpRequestMessage
             {
                 Method = HttpMethod.Put,
-                RequestUri = new Uri(Program.url+"/app/settings"),
+                RequestUri = new Uri(Program.url + "/app/settings"),
                 Content = content
             };
             using HttpResponseMessage response = await HttpClient.SendAsync(request);
+            string contentResponse = response.Content.ToString();
+            string status = response.StatusCode.ToString();
+            Console.WriteLine($"Status: {response.StatusCode}\n");
             // содержимое ответа
-            string responseContent = await response.Content.ReadAsStringAsync();
-            Console.WriteLine($"Updating preferences response: {responseContent}. Status Code: {response.StatusCode}");
-            Console.WriteLine($"Response: {response}");
+            Console.WriteLine($"\nUpdate Preferences request response: {response}");
+            return status;
         }
 
         ////// Project //////
@@ -168,15 +183,16 @@ namespace DTRest
 
         //////////////// Recources ///////////////
 
-        public static async Task GetCurrentRecources()
+        public static async Task<string> GetCurrentRecources()
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\t Getting Current Resources has invoked\n");
-            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, Program.url+"/app/resources");
+            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, Program.url + "/app/resources");
             using HttpResponseMessage response = await HttpClient.SendAsync(request);
             Console.WriteLine($"\nStatus: {response.StatusCode}\n");
             var resources = await response.Content.ReadAsStringAsync();
             Console.WriteLine("\nGetting Resources request content:" + resources);
             Console.WriteLine($"Response: {response}");
+            return resources;
         }
 
         public static async Task GetSyncRecInfo()
@@ -222,14 +238,15 @@ namespace DTRest
             return statusCode;
         }
 
-        public static async Task GetMessageState()
+        public static async Task<string> GetMessageState()
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\t Getting Message State has invoked\n");
-            using HttpRequestMessage getMessageStateRequest = new HttpRequestMessage(HttpMethod.Get, Program.url+"/app/dialog");
+            using HttpRequestMessage getMessageStateRequest = new HttpRequestMessage(HttpMethod.Get, Program.url + "/app/dialog");
             using HttpResponseMessage getMessageStateResponse = await HttpClient.SendAsync(getMessageStateRequest);
             Console.WriteLine($"\nStatus: {getMessageStateResponse.StatusCode}\n");
             var messageStateContent = await getMessageStateResponse.Content.ReadAsStringAsync();
             Console.WriteLine("\nGetting Message State response:" + messageStateContent);
+            return messageStateContent;
         }
 
         public static async Task TakeAction()
@@ -466,7 +483,7 @@ namespace DTRest
             return encodingContainers;
         }
 
-        public static async Task GetVideoCodecs(int presetIndex)
+        public static async Task<string> GetVideoCodecs(int presetIndex)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tGetting Video Codecs has invoked");
             using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, Program.url + $"/presets/{presetIndex}/videoCodecs");
@@ -475,20 +492,48 @@ namespace DTRest
             var videoCodecs = await response.Content.ReadAsStringAsync();
             Console.WriteLine("\nGetting Video Codecs response:" + videoCodecs);
             Console.WriteLine($"Response: {response}");
+            return videoCodecs;
         }
 
-        public static async Task GetAudioCodecs(int presetIndex)
+        public static async Task<string> GetVideoCodecsResponce(int presetIndex)
+        {
+            Console.WriteLine("\n\n" + DateTime.Now + "\tGetting Video Codecs has invoked");
+            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, Program.url + $"/presets/{presetIndex}/videoCodecs");
+            using HttpResponseMessage response = await HttpClient.SendAsync(request);
+            string status = response.StatusCode.ToString();
+            Console.WriteLine($"Status: {status}\n");
+            var videoCodecs = await response.Content.ReadAsStringAsync();
+            Console.WriteLine("\nGetting Video Codecs response:" + videoCodecs);
+            Console.WriteLine($"Response: {response}");
+            return status;
+        }
+
+        public static async Task<string> GetAudioCodecs(int presetIndex)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tGetting Audio Codecs has invoked");
             using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, Program.url + $"/presets/{presetIndex}/audioCodecs");
             using HttpResponseMessage response = await HttpClient.SendAsync(request);
             Console.WriteLine($"Status: {response.StatusCode}\n");
-            var videoCodecs = await response.Content.ReadAsStringAsync();
-            Console.WriteLine("\nGetting Audio Codecs response:" + videoCodecs);
+            var audioCodecs = await response.Content.ReadAsStringAsync();
+            Console.WriteLine("\nGetting Audio Codecs response:" + audioCodecs);
             Console.WriteLine($"Response: {response}");
+            return audioCodecs;
         }
 
-        public static async Task GetTimecodes(int presetIndex)
+        public static async Task<string> GetAudioCodecsResponce(int presetIndex)
+        {
+            Console.WriteLine("\n\n" + DateTime.Now + "\tGetting Audio Codecs has invoked");
+            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, Program.url + $"/presets/{presetIndex}/audioCodecs");
+            using HttpResponseMessage response = await HttpClient.SendAsync(request);
+            string status = response.StatusCode.ToString();
+            Console.WriteLine($"Status: {status}\n");
+            var audioCodecs = await response.Content.ReadAsStringAsync();
+            Console.WriteLine("\nGetting Audio Codecs response:" + audioCodecs);
+            Console.WriteLine($"Response: {response}");
+            return status;
+        }
+
+        public static async Task<string> GetTimecodes(int presetIndex)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tGetting Timecodes has invoked");
             using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, Program.url + $"/presets/{presetIndex}/timecodes");
@@ -497,6 +542,7 @@ namespace DTRest
             var content = await response.Content.ReadAsStringAsync();
             Console.WriteLine("\nGetting Timecodes response:" + content);
             Console.WriteLine($"Response: {response}");
+            return content;
         }
 
         public static async Task<string> RemovePreset(int presetIndex)
@@ -589,14 +635,15 @@ namespace DTRest
         ///////////////////////////////////////////////// Channels ////////////////////////////////////////////////////////////////
 
 
-        public static async Task GetAllChannels()
+        public static async Task<string> GetAllChannels()
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tGetting All Channels has invoked");
-            using HttpRequestMessage allChannelsRequest = new HttpRequestMessage(HttpMethod.Get, Program.url+"/channels/");
+            using HttpRequestMessage allChannelsRequest = new HttpRequestMessage(HttpMethod.Get, Program.url + "/channels/");
             using HttpResponseMessage allChannelsResponse = await HttpClient.SendAsync(allChannelsRequest);
             Console.WriteLine($"Status: {allChannelsResponse.StatusCode}\n");
             var allChannelsContent = await allChannelsResponse.Content.ReadAsStringAsync();
             Console.WriteLine("\nAll Channels request response: " + allChannelsContent);
+            return allChannelsContent;
         }
 
         public static async Task<string> SetSourceForChannel(int channelIndex, string sourceName)
@@ -623,16 +670,18 @@ namespace DTRest
             return statusCode;
         }
 
-        public static async Task GetChannelStat()
+        public static async Task<string> GetChannelStat(int channelIndex)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tGetting Channel Stat has invoked");
-            using HttpRequestMessage getChannelStatRequest = new HttpRequestMessage(HttpMethod.Get, Program.url+"/channels/0");
+            using HttpRequestMessage getChannelStatRequest = new HttpRequestMessage(HttpMethod.Get, Program.url + $"/channels/{channelIndex}");
             using HttpResponseMessage getChannelStatResponse = await HttpClient.SendAsync(getChannelStatRequest);
-            Console.WriteLine($"Status: {getChannelStatResponse.StatusCode}\\n");
+            string statusCode = getChannelStatResponse.StatusCode.ToString();
+            Console.WriteLine($"Status: {statusCode}\\n");
             var contentResponse = await getChannelStatResponse.Content.ReadAsStringAsync();
             Console.WriteLine("\nGetting channel stat request response: " + contentResponse);
-
+            return contentResponse;
         }
+
 
         public static async Task<string> SetGridSize(int index)
         {

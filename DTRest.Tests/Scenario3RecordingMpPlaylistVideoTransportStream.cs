@@ -51,8 +51,11 @@ namespace DTRest.Tests
             // Act
             try
             {
+                var time = DateTime.Now;
                 string addSource = await RestApiMethods.CreateNewSource(Environment.mplink_source);
                 string addPreset = await RestApiMethods.CreatePreset(Environment.my_preset);
+                var editingDestNameTemplate = Environment.destination;
+                editingDestNameTemplate.NamingTemplate = $"\\{Environment.mplink_source.Name}-{Environment.destination.Name} " + time.ToFileTime().ToString();
                 string addDest = await RestApiMethods.CreateDestination(Environment.destination);
                 string setSourceToChannel = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
                 string setDestToChannel = await RestApiMethods.SetDestToChannel(0, Environment.destination.Name);
@@ -63,7 +66,7 @@ namespace DTRest.Tests
                 Thread.Sleep(3000);
 
                 MediaInfo mediainfo = new MediaInfo();
-                mediainfo.Open(Environment.destination.Location + $"\\{Environment.mplink_source.Name}-{Environment.destination.Name}.asf");
+                mediainfo.Open(Environment.destination.Location + $"\\{Environment.mplink_source.Name}-{Environment.destination.Name} " + time.ToFileTime().ToString() + ".asf");
 
                 string format = "";
                 string videoCodec = "";

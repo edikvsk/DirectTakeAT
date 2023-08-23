@@ -30,23 +30,23 @@ namespace DTRest.Tests
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
             
             // Act
-            string result_source_adding = await RestApiMethods.CreateNewSource(Environment.bmdSource);
-            string result_preset_adding = await RestApiMethods.CreatePreset(Environment.hlsHevcAtsc);
-            string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destHlsHevcAtsc);
-            string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, Environment.bmdSource.Name);
-            string result_dest_setting = await RestApiMethods.SetDestToChannel(0, Environment.destHlsHevcAtsc.Name);
-            string result_start_rec = await RestApiMethods.StartRecord(0);
+            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.bmdSource);
+            string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.hlsHevcAtsc);
+            string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destHlsHevcAtsc);
+            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.bmdSource.Name);
+            string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destHlsHevcAtsc.Name);
+            string resultStartRec = await RestApiMethods.StartRecord(0);
             Thread.Sleep(30000);
-            string result_stop_rec = await RestApiMethods.StopRecord(0);
+            string resultStopRec = await RestApiMethods.StopRecord(0);
             
-            output.WriteLine("\nSource adding result:" + result_source_adding);
-            output.WriteLine("\nPreset adding result:" + result_preset_adding);
-            output.WriteLine("\nDestination adding result" + result_adding_dest);
+            output.WriteLine("\nSource adding result:" + resultSourceAdding);
+            output.WriteLine("\nPreset adding result:" + resultPresetAdding);
+            output.WriteLine("\nDestination adding result" + resultAddingDest);
 
             await Utils.ClearAllEntities();
             
             //Assert 
-            Assert.Equal("OK", result_stop_rec);
+            Assert.Equal("OK", resultStopRec);
         }
     }
 }

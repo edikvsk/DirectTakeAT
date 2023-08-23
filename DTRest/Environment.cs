@@ -16,7 +16,15 @@ namespace DTRest
         //internal static string url = "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles";
         internal static string url = "C:\\Users\\makho\\Videos\\DirectTake";
         internal static string urlSaveProject = "C:\\Users\\makho\\Desktop\\Direct Take\\Projects\\dtproject.dtproj";
-        
+
+        //for edik machine
+        //internal static string urlSaveImage = "D:\\DirectTake\\SavedPictures\\image.png";
+        //internal static string urlSaveFile = "D:\\DirectTake\\RecordedFiles";
+        //internal static string urlCopyFileTo = "D:\\DirectTake\\Copy";
+        //internal static string url = "D:\\DirectTake";
+        //internal static string urlSaveProject = "D:\\DirectTake\\Projects\\dtproject.dtproj";
+
+
         /////////////////////////////////// Conversion///////////////////////////////////
 
         internal static ConversionSettings conversionSettings { get; set; } = new(
@@ -70,6 +78,17 @@ namespace DTRest
                 false,
                 15,
                 "C:\\Users\\makho\\AppData\\Roaming\\DT_logs"
+                );
+
+        internal static Preferences updatedPreferences { get; set; } = new(
+                true,
+                false,
+                true,
+                true,
+                false,
+                false,
+                10,
+                "D:\\DirectTake"
                 );
 
         internal static ProjectRequest project { get; set; } = new(

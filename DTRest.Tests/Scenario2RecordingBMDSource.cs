@@ -86,8 +86,11 @@ namespace DTRest.Tests
             Thread.Sleep(2000);
 
             // Act
+            var time = DateTime.Now;
             string addSource = await RestApiMethods.CreateNewSource(Environment.bmdSource);
             string addPreset = await RestApiMethods.CreatePreset(Environment.mxfMpeg2PCM16);
+            var editingDestNameTemplate = Environment.destinationMxfMpeg2PCM16;
+            editingDestNameTemplate.NamingTemplate = $"\\{Environment.bmdSource.Name}-{Environment.destinationMxfMpeg2PCM16.Name} " + time.ToFileTime().ToString();
             string addDest = await RestApiMethods.CreateDestination(Environment.destinationMxfMpeg2PCM16);
             string setSourceToChannel = await RestApiMethods.SetSourceForChannel(0, Environment.bmdSource.Name);
             string setDestToChannel = await RestApiMethods.SetDestToChannel(0, Environment.destinationMxfMpeg2PCM16.Name);
@@ -98,7 +101,7 @@ namespace DTRest.Tests
             Thread.Sleep(3000);
 
             MediaInfo mediainfo = new MediaInfo();
-            mediainfo.Open(Environment.destinationMxfMpeg2PCM16.Location + $"\\{Environment.bmdSource.Name}-{Environment.destinationMxfMpeg2PCM16.Name}.mxf");
+            mediainfo.Open(Environment.url + "\\" + $"\\{Environment.bmdSource.Name}-{Environment.destinationMxfMpeg2PCM16.Name} " + time.ToFileTime().ToString() + ".mxf");
 
             string format = "";
             string videoCodec = "";

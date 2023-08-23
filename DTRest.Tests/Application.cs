@@ -22,7 +22,7 @@ namespace DTRest.Tests
             this.output = output;
         }
 
-        [Fact, TestPriority(40)]
+        [Fact]
         public async void AppState()
         {
             // Arrange
@@ -33,13 +33,40 @@ namespace DTRest.Tests
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
             // Act
-            string result = await RestApiMethods.AppState();
+            string dataAppStateResult = await RestApiMethods.GetAppState();
+            string responseAppStateResult = await RestApiMethods.AppState();
+            string[] appStates =
+            {
+                "Sources",
+                "Destinations",
+                "Channels"
+            };
 
-            output.WriteLine("Getting app state result: " + result);
+            bool isEqual = true;
+            try
+            {
+                foreach (string state in appStates)
+                {
+                    if (!dataAppStateResult.Contains(state))
+                    {
+                        isEqual = false;
+                        break;
+                    }
+                }
 
+                output.WriteLine($"Required states in response:\n{string.Join(",\n", appStates)}");
+                output.WriteLine($"\nResponse:\n{string.Join(", ", dataAppStateResult)}");
+            }
+            catch (Exception e)
+            {
+                output.WriteLine(e.Message);
+            }
             // Assert
-            Assert.Equal("OK", result);
+            Assert.Equal("OK", responseAppStateResult);
+
+            Assert.True(isEqual);
         }
+
 
         [Fact, TestPriority(41)]
         public async void StartNewProject()

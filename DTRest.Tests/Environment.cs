@@ -23,6 +23,7 @@ namespace DTRest.Tests
         internal static string url = @"C:\Users\makho\Videos\DirectTake";
         internal static string urlSaveProject = "C:\\Users\\makho\\Desktop\\Direct Take\\Projects\\dtproject.dtproj";
         internal static string urlUDP = "udp://239.1.2.3:12345";
+        internal static string urlRTP = "rtp://239.0.0.1:5004";
         internal static string urlHlsYoutube = "https://a.upload.youtube.com/http_upload_hls?cid=x4d1-pfr3-bvx2-pfx2-42wm&copy=0&file=";
         internal static string streamKeyHlsYoutube = "x4d1-pfr3-bvx2-pfx2-42wm";
         internal static string urlRtmpYoutube = "rtmp://a.rtmp.youtube.com/live2";
@@ -36,6 +37,25 @@ namespace DTRest.Tests
         internal static string bmd_renderer = "DeckLink 8K Pro";
 
         internal static string NDIName = "My_NDI_Stream";
+
+        //////////////////////////////////////////          URLS and directories for Edik Machine      /////////////////////////////////////
+
+        /////internal static string token = "Bearer perm:4cee1ead-a3f0-4952-957c-4f5daa729bea";
+        //internal static string urlSaveImage = "D:\\DirectTake\\SavedPictures\\image.png";
+        //internal static string urlCopyFileTo = "D:\\DirectTake\\Copy";
+        //internal static string url = "D:\\DirectTake";
+        //internal static string urlSaveProject = "D:\\DirectTake\\Projects\\dtproject.dtproj";
+        //internal static string urlUDP = "udp://192.168.10.107:5000";
+        //internal static string urlRTP = "rtp://239.0.0.1:5004";
+        //internal static string urlHlsYoutube = "https://a.upload.youtube.com/http_upload_hls?cid=x4d1-pfr3-bvx2-pfx2-42wm&copy=0&file=";
+        //internal static string streamKeyHlsYoutube = "x4d1-pfr3-bvx2-pfx2-42wm";
+        //internal static string urlRtmpYoutube = "rtmp://a.rtmp.youtube.com/live2";
+        //internal static string streamKeyRtmpYoutube = "6cac-8trg-4qfh-0g9r-0mmc";
+        //internal static string dirLogs = "D:\\DirectTake\\DT_logs";
+        //internal static string ComputerName = "NIK";
+        //internal static string dirFileToPlay = @"D:\Test_video\!LG Jazz 1080-30p.mp4";
+        //internal static string bmd_renderer = "DeckLink Quad 2";
+
 
         /////////////////////////////////////////////////// Sources ////////////////////////////////////////////////////////////////
         /*internal static SourceRequest webcamSource { get; set; } = new(
@@ -427,9 +447,144 @@ namespace DTRest.Tests
                 "format='flv' protocol='rtmp://' merge_tracks='true' start_timecode='auto' video::codec='h264_amf' audio::codec='libmp3lame' audio::ar='44100'"
                 );
 
+        internal static PresetRequest rtpMp4Mp2 { get; set; } = new(
+                "rtpMp4Mp2",
+                "Network Streaming",
+                "RTP (Pro-MPEG)",
+                "MPEG-4 part 2 Video",
+                "MP2 (MPEG audio layer 2)",
+                "5M",
+                null,
+                timecode,
+                "00:00:00:00",
+                "format='rtp_mpegts' start_timecode='auto' video::codec='mpeg4' video::b='5M' audio::codec='mp2'"
+                );
+
+        internal static PresetRequest movNvidiaH264TimecodeManual { get; set; } = new(
+           "movNvidiaH264TimecodeManual",
+           "Local File Recording",
+           "MOV (QuickTime File Format)",
+           "NVIDIA NVEnc H.264 Encoder",
+           "MP3 Lame (MPEG audio layer 3)",
+           null,
+           null,
+           timecodeManual,
+           "00:00:00:00",
+           "format='mov' start_timecode='00:00:00:00' video::codec='n264' audio::codec='libmp3lame'"
+           );
+
+        internal static PresetRequest mp4H265TimecodeDisable { get; set; } = new(
+           "mp4H265TimecodeDisable",
+           "Local File Recording",
+           "MP4 (MPEG-4 Part 14)",
+           "AMD AMF H.265 (HEVC) Encoder",
+           "AAC (Advanced Audio Coding)",
+           null,
+           null,
+           timecodeDisabled,
+           "00:00:00:00",
+           "format='mp4' start_timecode='disabled' video::codec='hevc_amf' audio::codec='aac' audio::profile='aac_main'"
+           );
+
+        internal static PresetRequest srtMp2 { get; set; } = new(
+                "srtMp2",
+                "Network Streaming",
+                "SRT - Secure Reliable Transport",
+                "MPEG-2 Video",
+                null,
+                null,
+                null,
+                timecode,
+                "00:00:00:00",
+                "format='mpegts' protocol='srt://' start_timecode='auto' video::codec='mpeg2video' video::b='5M'"
+                );
+
+        internal static PresetRequest rtpProMpegMp2 { get; set; } = new(
+                "rtpProMpegMp2",
+                "Network Streaming",
+                "RTP (Pro-MPEG)",
+                "MPEG-2 Video",
+                "MP2(MPEG audio layer 2)",
+                null,
+                null,
+                timecode,
+                "00:00:00:00",
+                "format='rtp_mpegts' start_timecode='auto' video::codec='mpeg2video' video::b='5M' audio::codec='mp2'"
+                );
+
+        internal static PresetRequest rtspMp2Aac { get; set; } = new(
+                "rtspMp2Aac",
+                "Network Streaming",
+                "RTSP Streaming (beta)",
+                "MPEG-2 Video",
+                "AAC (Advanced Audio Coding)",
+                null,
+                null,
+                timecode,
+                "00:00:00:00",
+                "format='rtsp' protocol='rtsp://' start_timecode='auto' video::codec='mpeg2video' video::b='5M' audio::codec='aac' audio::profile='aac_main'"
+                );
+
+        internal static PresetRequest movHd1080Aac { get; set; } = new(
+                "movHd1080Aac",
+                "Local File Recording",
+                "MOV DNxHD",
+                "DNxHD 1080 60p",
+                "AAC (Advanced Audio Coding)",
+                null,
+                null,
+                timecode,
+                "00:00:00:00",
+                "format='mov_dnxhd' start_timecode='auto' video::codec='dnxhd' video::size='1920x1080' video::b='440M' video::video_format='HD1080-60p'" +
+                " audio::codec='aac' audio::profile='aac_main'"
+                );
+
+        internal static PresetRequest xdcamMp2Pcm { get; set; } = new(
+                "xdcamMp2Pcm",
+                "Local File Recording",
+                "XDCAM - MPEG IMX (MPEG-4 container)",
+                "MPEG-2 Video 30Mbps",
+                "(Uncompressed) PCM signed 16-bit little-endian",
+                null,
+                null,
+                timecode,
+                "00:00:00:00",
+                "format='mov' start_timecode='auto' video::codec='mpeg2video' video::size='720x576' video::r='25' video::pix_fmt='yuv422p'" +
+                " video::minrate='30M' video::maxrate='30M' video::b='30M' video::g='1' video::flags='+ildct+low_delay' video::dc='10'" +
+                " video::top='1' video::qmin='1' video::qmax='8' video::bufsize='1200000' video::rc_init_occupancy='1200000' video::rc_buf_aggressivity='0.25' audio::codec='pcm_s16le'"
+                );
+
+        internal static PresetRequest mxfMp2Pcm { get; set; } = new(
+                "mxfMp2Pcm",
+                "Local File Recording",
+                "MXF D-10 (Material eXchange Format D-10 Mapping)",
+                "MPEG-2 Video 30Mbps",
+                "(Uncompressed) PCM signed 16-bit little-endian",
+                null,
+                null,
+                timecode,
+                "00:00:00:00",
+                "format='mxf_d10' start_timecode='auto' video::codec='mpeg2video' video::size='720x576' video::r='25' video::pix_fmt='yuv422p' " +
+                "video::minrate='30M' video::maxrate='30M' video::b='30M' video::g='1' video::flags='+ildct+low_delay' video::dc='10' video::top='1'" +
+                " video::qmin='1' video::qmax='8' video::bufsize='1200000' video::rc_init_occupancy='1200000' video::rc_buf_aggressivity='0.25'" +
+                " video::threads='4' audio::codec='pcm_s16le' audio::ar='48000'"
+                );
+
+        internal static PresetRequest mpegtsMp1Mp2 { get; set; } = new(
+                "mpegtsMp1Mp2",
+                "Local File Recording",
+                "MPEG Program Stream",
+                "MPEG-1 Video",
+                "MP2 (MPEG audio layer 2)",
+                null,
+                null,
+                timecode,
+                "00:00:00:00",
+                "format='mpeg' start_timecode='auto' video::codec='mpeg1video' video::b='5M' audio::codec='mp2'"
+                );
 
         ////////////////////////////////////////////////////// Destinations ///////////////////////////////////////////////////////
-        
+
         internal static DestinationRequest destinationMp4H265Aac { get; set; } = new(
                 "destinationMp4H265Aac",
                 url,
@@ -833,6 +988,17 @@ namespace DTRest.Tests
                 dirLogs
                 );
 
+        internal static Preferences updatedPreferences { get; set; } = new(
+                true,
+                false,
+                true,
+                true,
+                false,
+                false,
+                10,
+                "D:\\DirectTake"
+                );
+
         internal static ProjectRequest project { get; set; } = new(
                 "C:\\Users\\makho\\Desktop\\Direct Take\\Projects\\dtproject.dtproj"
                 );
@@ -888,6 +1054,22 @@ namespace DTRest.Tests
             null,
             5,
             "DESKTOP-31I5KD5 (My_NDI_Stream)",
+            autoVideoFormats,
+            null,
+            null,
+            null,
+            0.0,
+            0.0,
+            ndiVideoLines);
+
+        internal static NDISourceRequest ndiSourcePTZ { get; set; } = new(
+            new Device(0, 5, "NDI Receiver"),
+            "ndiSourcePTZ",
+            "720p30 • ",
+            audioMeters,
+            null,
+            5,
+            "HUDDLECAMHD (EPTZ, 192.168.10.120)",
             autoVideoFormats,
             null,
             null,
@@ -1027,5 +1209,45 @@ namespace DTRest.Tests
                 "my_updated_preset",
                 "Copy after recording to",
                 "C:\\Users\\qaServer\\Videos\\DirectTake\\Copy");
+
+        internal static DestinationRequest destRtpMp4Mp2 { get; set; } = new(
+                "destRtpMp4Mp2",
+                null,
+                "Network Streaming",
+                urlRTP,
+                null,
+                "{source_name}_{hour}-{minute}-{second}",
+                false,
+                "00:00:00",
+                "rtpMp4Mp2",
+                null,
+                null);
+
+        ////////////////////////////////////////////////////// Codecs ///////////////////////////////////////////////////////
+
+        internal static string[] localContainers = {
+                "MPEG Program Stream",
+                "MPEG Transport Stream",
+                "MP4 (MPEG-4 Part 14)",
+                "MOV (QuickTime File Format)",
+                "MOV DNxHD",
+                "XDCAM - MPEG IMX (MPEG-4 container)",
+                "MXF (Material eXchange Format)",
+                "MXF D-10 (Material eXchange Format D-10 Mapping)",
+                "ASF (Advanced / Active Streaming Format)",
+                "AVI (Audio Video Interleaved)",
+                "MKV (Matroska)" };
+
+        internal static string[] networkContainers = {
+                "RTMP Streaming",
+                "UDP Streaming",
+                "SRT - Secure Reliable Transport",
+                "RTP",
+                "RTP (Pro-MPEG)",
+                "RTSP Streaming (beta)",
+                "IIS Live Smooth Streaming",
+                "Apple HTTP Live Streaming",
+                "MPEG-DASH Streaming" };
+
     }
 }

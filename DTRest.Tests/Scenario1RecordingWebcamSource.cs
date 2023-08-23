@@ -34,8 +34,11 @@ namespace DTRest.Tests
             // Act
             try
             {
+                var time = DateTime.Now;
                 string addSource = await RestApiMethods.CreateNewSource(Environment.webcamSource); // logitech_brio_source
                 string addPreset = await RestApiMethods.CreatePreset(Environment.mp4H265Aac);
+                var editingDestNameTemplate = Environment.destinationMp4H265Aac;
+                editingDestNameTemplate.NamingTemplate = $"\\{Environment.webcamSource.Name}-{Environment.destinationMp4H265Aac.Name} " + time.ToFileTime().ToString();
                 string addDest = await RestApiMethods.CreateDestination(Environment.destinationMp4H265Aac); 
                 string setSource = await RestApiMethods.SetSourceForChannel(0, Environment.webcamSource.Name); // logitech_brio_source
                 string setDest = await RestApiMethods.SetDestToChannel(0, Environment.destinationMp4H265Aac.Name);
@@ -46,7 +49,7 @@ namespace DTRest.Tests
                 Thread.Sleep(3000);
 
                 MediaInfo mediainfo = new MediaInfo();
-                mediainfo.Open(Environment.destinationMp4H265Aac.Location + $"\\{Environment.webcamSource.Name}-{Environment.destinationMp4H265Aac.Name}.mp4");
+                mediainfo.Open(Environment.destinationMp4H265Aac.Location + $"\\{Environment.webcamSource.Name}-{Environment.destinationMp4H265Aac.Name} " + time.ToFileTime().ToString() + ".mp4");
 
                 string format = "";
                 string codecId = "";

@@ -203,5 +203,37 @@ namespace DTRest.Tests
             Assert.Equal("OK", result);
         }
 
+        [Fact]
+        public async void GetTimecodes()
+        {
+            // Arrange
+            if (Environment.httpClient == null)
+            {
+                Environment.httpClient = new HttpClient();
+                Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
+            }
+            RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
+            // Act
+            string resultAddingPreset = await RestApiMethods.CreatePreset(Environment.aviMjpegOggVorbis);
+            string resultGettingTimecodes = await RestApiMethods.GetTimecodes(0);
+            bool isTypeEqual = false;
+            try
+            {
+                List<TimecodesRequest>? timecodesList = JsonSerializer.Deserialize<List<TimecodesRequest>>(resultGettingTimecodes);
+                isTypeEqual = true;
+                output.WriteLine($"Getting all timecodes: " + resultGettingTimecodes);
+            }
+
+            catch (Exception e)
+            {
+                output.WriteLine($"{e.Message} + getting all timecodes: " + resultGettingTimecodes);
+                Console.WriteLine("Get timecodes error: " + e);
+            }
+            // Assert
+            Assert.True(isTypeEqual);
+            await RestApiMethods.ClearAllEntities();
+        }
+
     }
 }
