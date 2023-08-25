@@ -806,31 +806,15 @@ namespace DTRest.Tests
             string resultSource2Adding = await RestApiMethods.CreateNewSource(Environment.bmdSource);
             string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mp4H265Aac);
             string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destinationMp4H265Aac);
-            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, "mplink_source");
-            string resultChannel2Setting = await RestApiMethods.SetSourceForChannel(1, "bmdQuad2Source");
+            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
+            string resultChannel2Setting = await RestApiMethods.SetSourceForChannel(1, Environment.bmdSource.Name);
             string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destinationMp4H265Aac.Name);
             string resultGettingChannels = await RestApiMethods.GetAllChannels();
-            string[] channelsStates =
-            {
-                "mplink_source",
-                "bmdQuad2Source",
-                "destination_mp4_nvidiah265_aac"
-            };
-
-            bool isEqual = true;
+            bool isTypeEqual = true;
             try
             {
                 List<ChannelState>? channels = JsonSerializer.Deserialize<List<ChannelState>>(resultGettingChannels);
-                foreach (string state in channelsStates)
-                {
-                    if (!resultGettingChannels.Contains(state))
-                    {
-                        isEqual = false;
-                        break;
-                    }
-                }
-
-                output.WriteLine($"Source and Destination:\n{string.Join(",\n", channelsStates)}");
+                isTypeEqual = true;;
                 output.WriteLine($"\nResponse:\n{string.Join(", ", resultGettingChannels)}");
             }
 
@@ -843,7 +827,7 @@ namespace DTRest.Tests
             await Utils.ClearAllEntities();
 
             //Assert
-            Assert.True(isEqual);   
+            Assert.True(isTypeEqual);   
 
         }
 

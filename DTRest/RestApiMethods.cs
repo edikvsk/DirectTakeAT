@@ -21,22 +21,6 @@ namespace DTRest
         {
             HttpClient = _httpClient;
         }
-        public static async Task<string> AppState()
-        {
-            Console.WriteLine(DateTime.Now + "\tGet App State has invoked");
-            // определяем данные запроса
-            using HttpRequestMessage stateRequest = new HttpRequestMessage(HttpMethod.Get, Program.url+"/app/state");
-            // получаем ответ
-            using HttpResponseMessage stateResponse = await HttpClient.SendAsync(stateRequest);
-            // просматриваем данные ответа
-            string status = stateResponse.StatusCode.ToString();
-            Console.WriteLine($"Status: {status}\n");
-            string response = stateResponse.ToString();
-            // содержимое ответа
-            Console.WriteLine($"App State request response: {response}");
-            //return response;
-            return status;
-        }
 
         public static async Task<string> GetAppState()
         {

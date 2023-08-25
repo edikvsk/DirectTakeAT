@@ -34,7 +34,6 @@ namespace DTRest.Tests
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
             // Act
             string dataAppStateResult = await RestApiMethods.GetAppState();
-            string responseAppStateResult = await RestApiMethods.AppState();
             string[] appStates =
             {
                 "Sources",
@@ -62,7 +61,6 @@ namespace DTRest.Tests
                 output.WriteLine(e.Message);
             }
             // Assert
-            Assert.Equal("OK", responseAppStateResult);
 
             Assert.True(isEqual);
         }
