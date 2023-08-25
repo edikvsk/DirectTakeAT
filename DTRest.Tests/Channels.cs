@@ -839,9 +839,11 @@ namespace DTRest.Tests
                 output.WriteLine($"{e.Message} + getting all channels: " + resultGettingChannels);
                 Console.WriteLine("Get channels error: " + e);
             }
-            //Assert
-            Assert.True(isEqual);
+
             await Utils.ClearAllEntities();
+
+            //Assert
+            Assert.True(isEqual);   
 
         }
 
