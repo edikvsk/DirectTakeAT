@@ -6,6 +6,8 @@ using System.Threading.Tasks;
 using XUnit.Project.Attributes;
 using Xunit;
 using Xunit.Abstractions;
+using MediaInfoLib;
+using MPLATFORMLib;
 
 namespace DTRest.Tests
 {
@@ -32,12 +34,12 @@ namespace DTRest.Tests
             // Act
             string resultSource1Adding = await RestApiMethods.CreateNewSource(Environment.bmdSource);
             string resultSource2Adding = await RestApiMethods.CreateNewSource(Environment.bmdSource2);
-            string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mp4H265Aac);
-            string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destinationMp4H265Aac);
+            string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mp4mpeg2mp2);
+            string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destMp4mpeg2mp2);
             string resultChannel1Setting = await RestApiMethods.SetSourceForChannel(0, Environment.bmdSource.Name);
             string resultChannel2Setting = await RestApiMethods.SetSourceForChannel(1, Environment.bmdSource2.Name);
-            string resultDest1Setting = await RestApiMethods.SetDestToChannel(0, Environment.destinationMp4H265Aac.Name);
-            string resultDest2Setting = await RestApiMethods.SetDestToChannel(1, Environment.destinationMp4H265Aac.Name);
+            string resultDest1Setting = await RestApiMethods.SetDestToChannel(0, Environment.destMp4mpeg2mp2.Name);
+            string resultDest2Setting = await RestApiMethods.SetDestToChannel(1, Environment.destMp4mpeg2mp2.Name);
             string resultInsync1Setting = await RestApiMethods.EnableInSync(0);
             string resultInsync2Setting = await RestApiMethods.EnableInSync(1);
             string resultSetSchedule = await RestApiMethods.SetScheduleParameters(Environment.scheduleInSyncOnly);

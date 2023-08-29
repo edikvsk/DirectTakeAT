@@ -16,8 +16,8 @@ namespace DTRest
 
     class Program
     {
-        //internal static string url = "http://localhost:9531/api";
-        internal static string url = "http://localhost:5000/api";
+        internal static string url = "http://localhost:9531/api";
+        //internal static string url = "http://localhost:5000/api";
         static HttpClient httpClient = new HttpClient();
 
         static async Task Main()

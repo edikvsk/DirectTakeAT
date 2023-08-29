@@ -133,6 +133,19 @@ namespace DTRest.Tests
                 "format='mp4' start_timecode='auto' video::codec='n265' video::b='10M' audio::codec='aac' audio::profile='aac_main'"
                 );
 
+        internal static PresetRequest mp4mpeg2mp2 { get; set; } = new(
+                "mp4mpeg2mp2",
+                "Local File Recording",
+                "MP4 (MPEG-4 Part 14)",
+                "MPEG-2 Video",
+                "MP2 (MPEG audio layer 2)",
+                "5M",
+                null,
+                timecode,
+                "00:00:00:00",
+                "format='mp4' start_timecode='auto' video::codec='mpeg2video' video::b='5M' audio::codec='mp2'"
+            );
+
         internal static PresetRequest mxfMpeg2PCM16 { get; set; } = new(
                 "mxfMpeg2PCM16",
                 "Local File Recording",
@@ -597,7 +610,21 @@ namespace DTRest.Tests
                 "mp4H265Aac",
                 "Do nothing",
                 null);
-        
+
+
+        internal static DestinationRequest destMp4mpeg2mp2 { get; set; } = new(
+               "destMp4mpeg2mp2",
+               url,
+               "Local File Recording",
+               null,
+               null,
+               "{source_name}-{destination_name}",
+               false,
+               "00:00:00",
+               "mp4mpeg2mp2",
+               "Do nothing",
+                null);
+
         internal static DestinationRequest destinationMxfMpeg2PCM16 { get; set; } = new(
                 "destinationMxfMpeg2PCM16",
                 url,
