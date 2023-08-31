@@ -39,6 +39,10 @@ namespace DTRest.Tests
 
             // Play file
             m_objFile.FileNameSet(Environment.dirFileToPlay, "");
+
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            m_objFile.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
             m_objFile.FilePlayStart();
 
             // Set NDI Renderer
@@ -46,37 +50,59 @@ namespace DTRest.Tests
             m_objRenderer.DeviceSet("renderer::line-out", Environment.NDIName, "");
             m_objRenderer.ObjectStart(m_objFile);
 
-            Thread.Sleep(3000);
+            Thread.Sleep(10000);
 
             // Act
-            var time = DateTime.Now;
             string resultSourceAdding = await RestApiMethods.CreateNDISource(Environment.ndiSource2);
-            string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mp4H265Aac);
-            var editingDestNameTemplate = Environment.destinationMp4H265Aac;
-            editingDestNameTemplate.NamingTemplate = $"\\{Environment.ndiSource2.Name}-{Environment.destinationMp4H265Aac.Name} " + time.ToFileTime().ToString();
-            string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destinationMp4H265Aac); 
+            string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mp4MjpegMp3lame);
+            string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destinationMp4MjpegMp3lame); 
             string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.ndiSource2.Name);
-            string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destinationMp4H265Aac.Name);
+            string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destinationMp4MjpegMp3lame.Name);
             string resultStartRec = await RestApiMethods.StartRecord(0);
+
+            DateTime dateTime = DateTime.Now;
+            string date = dateTime.ToString("dd.MM.yyyy_HH.mm.ss");
+
             Thread.Sleep(10000);
             string resultStopRec = await RestApiMethods.StopRecord(0);
 
             Thread.Sleep(2000);
 
+            string pathToFile = Environment.destinationMp4MjpegMp3lame.Location + $"\\{Environment.ndiSource2.Name}-{Environment.destinationMp4MjpegMp3lame.Name}.mp4";
+            string editedPathToFile = Environment.destinationMp4MjpegMp3lame.Location + $"\\ScenarioRecordingNDISource_{date}_{Environment.ndiSource2.Name}_{Environment.destinationMp4MjpegMp3lame.Name}.mp4";
+
             string format = "";
-            
-            MediaInfo mediaInfo = new MediaInfo();
+            //string codecId = "";
+            //string videoCodec = "";
+            //string audioCodec = "";
 
-            mediaInfo.Open(Environment.destinationMp4H265Aac.Location +
-                $"\\{Environment.ndiSource2.Name}-{Environment.destinationMp4H265Aac.Name} " + time.ToFileTime().ToString() + ".mp4");
-
-
-            if (format == "MPEG-4")
+            FileInfo file = new FileInfo(pathToFile);
+            if (file.Exists)
             {
-                isFormatCorrect = true;
-            }
+                MediaInfo mediainfo = new MediaInfo();
+                mediainfo.Open(pathToFile);
 
-            output.WriteLine("Expected and actual formats are equal: " + format);
+                format += mediainfo.Get(StreamKind.General, 0, "Format");
+                //codecId += mediainfo.Get(StreamKind.Video, 0, "CodecID");
+                //videoCodec += mediainfo.Get(StreamKind.Video, 0, "Format");
+                //audioCodec += mediainfo.Get(StreamKind.Audio, 0, "Format");
+
+                if (format == "MPEG-4")
+                {
+                    isFormatCorrect = true;
+                    output.WriteLine("Expected and actual formats are equal: " + format);
+                    //output.WriteLine("codecId: " + codecId);
+                    //output.WriteLine("videoCodec: " + videoCodec);
+                    //output.WriteLine("audioCodec: " + audioCodec);
+                }
+                mediainfo.Close();
+
+                Thread.Sleep(2000);
+
+                file.MoveTo(editedPathToFile);
+            }
+            
+            else { output.WriteLine("File doesn`t exist"); }
 
             await Utils.ClearAllEntities();
 

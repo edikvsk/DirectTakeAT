@@ -133,6 +133,19 @@ namespace DTRest.Tests
                 "format='mp4' start_timecode='auto' video::codec='n265' video::b='10M' audio::codec='aac' audio::profile='aac_main'"
                 );
 
+        internal static PresetRequest mp4MjpegMp3lame { get; set; } = new(
+                "mp4MjpegMp3lame",
+                "Local File Recording",
+                "MP4 (MPEG-4 Part 14)",
+                "MJPEG (Motion JPEG",
+                "MP3 Lame (MPEG audio layer 3)",
+                "10M",
+                null,
+                timecode,
+                "00:00:00:00",
+                "format='mp4' start_timecode='auto' video::codec='mjpeg' video::b='10M' audio::codec='libmp3lame'"
+            );
+
         internal static PresetRequest mp4mpeg2mp2 { get; set; } = new(
                 "mp4mpeg2mp2",
                 "Local File Recording",
@@ -611,6 +624,18 @@ namespace DTRest.Tests
                 "Do nothing",
                 null);
 
+        internal static DestinationRequest destinationMp4MjpegMp3lame { get; set; } = new(
+                "destinationMp4MjpegMp3lame",
+                url,
+                "Local File Recording",
+                null,
+                null,
+                "{source_name}-{destination_name}",
+                false,
+                "00:00:00",
+                "mp4MjpegMp3lame",
+                "Do nothing",
+                null);
 
         internal static DestinationRequest destMp4mpeg2mp2 { get; set; } = new(
                "destMp4mpeg2mp2",
@@ -1076,7 +1101,7 @@ namespace DTRest.Tests
         internal static NDISourceRequest ndiSource2 { get; set; } = new(
             new Device(0, 1, "NDI Receiver"),
             "ndi_source2",
-            "1080i29 • ",
+            "",
             audioMeters,
             null,
             5,
@@ -1169,6 +1194,19 @@ namespace DTRest.Tests
            "format='asf' start_timecode='auto' video::codec='libopenh264' video::b='5M' video::g='30' audio::codec='mp2'"
            );
 
+        internal static PresetRequest asfWmv2Atsc { get; set; } = new(
+           "asfWmv2Atsc",
+           "Local File Recording",
+           "ASF (Advanced / Active Streaming Format)",
+           "Windows Media Video 8",
+           "ATSC A/52A (AC-3)",
+           null,
+           null,
+           timecode,
+           "00:00:00:00",
+           "format='asf' start_timecode='auto' video::codec='wmv2' audio::codec='ac3'"
+           );
+
         internal static PresetRequest second_preset = new(
                 "my_second_preset",
                 "Local File Recording",
@@ -1221,6 +1259,19 @@ namespace DTRest.Tests
                 false,
                 "00:00:00",
                 "my_preset",
+                "Do nothing",
+                null);
+
+        internal static DestinationRequest destinationAsfWmv2Atsc { get; set; } = new(
+                "destinationAsfWmv2Atsc",
+                url,
+                "Local File Recording",
+                null,
+                null,
+                "{source_name}-{destination_name}",
+                false,
+                "00:00:00",
+                "asfWmv2Atsc",
                 "Do nothing",
                 null);
 

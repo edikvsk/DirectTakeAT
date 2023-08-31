@@ -7,6 +7,7 @@ using XUnit.Project.Attributes;
 using Xunit;
 using Xunit.Abstractions;
 using MediaInfoLib;
+using MPLATFORMLib;
 
 namespace DTRest.Tests
 {
@@ -31,41 +32,109 @@ namespace DTRest.Tests
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
             bool isParametersCorrect = true;
 
+            // Play file
+            MFileClass mFile = new MFileClass();
+            mFile.FileNameSet(Environment.dirFileToPlay, "");
+            Thread.Sleep(2000);
+            mFile.FilePlayStart();
+            mFile.PropsSet("loop", "true");
+            // Create an instance of MRenderer object
+            MRendererClass pRender = new MRendererClass();
+            //Enumerate devices
+            int devices = 0;
+
+            pRender.DeviceGetCount(0, "renderer", out devices);
+
+            List<string> renderersList = new List<string>();
+            for (int i = 0; i < devices; i++)
+            {
+                string strName;
+                string strXML;
+                pRender.DeviceGetByIndex(0, "renderer", i, out strName, out strXML);
+                renderersList.Add(strName);
+            }
+
+            pRender.DeviceSet("renderer", Environment.bmd_renderer, "");
+            // Set output line
+            int nCount = 0;
+            try
+            {
+                pRender.DeviceGetCount(0, "renderer::line-out", out nCount);
+
+            }
+            catch { }
+
+            List<string> myLinesList = new List<string>();
+            if (nCount > 0)
+            {
+                for (int i = 0; i < nCount; i++)
+                {
+                    string strName;
+                    string strDesc;
+                    pRender.DeviceGetByIndex(0, "renderer::line-out", i, out strName, out strDesc);
+                    myLinesList.Add(strName);
+                    Console.WriteLine(myLinesList);
+                }
+            }
+
+            // Set the desired line
+            pRender.DeviceSet("renderer::line-out", myLinesList[0], "");
+            // Start output
+            (pRender as IMObject).ObjectStart(mFile);
+
+            Thread.Sleep(2000);
+
             // Act
-            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.mplink_source); // bmdSource
+            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.bmdSource);
             string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mkvMpeg4Aac);
             string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destMkvMpeg4Aac);
-            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name); //bmdSource
+            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.bmdSource.Name);
             string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destMkvMpeg4Aac.Name);
             string resultSetConversion = await RestApiMethods.SetConversionSettings(Environment.conversionDefault);
             string resultStartRec = await RestApiMethods.StartRecord(0);
+
+            DateTime dateTime = DateTime.Now;
+            string date = dateTime.ToString("dd.MM.yyyy_HH.mm.ss");
+
             Thread.Sleep(10000);
             string resultStopRec = await RestApiMethods.StopRecord(0);
 
             Thread.Sleep(3000);
 
-            MediaInfo mediaInfo = new MediaInfo();
-            mediaInfo.Open(Environment.destMkvMpeg4Aac.Location + $"\\{Environment.mplink_source.Name}-{Environment.destMkvMpeg4Aac.Name}.mkv");
+            string pathToFile = Environment.destMkvMpeg4Aac.Location + $"\\{Environment.bmdSource.Name}-{Environment.destMkvMpeg4Aac.Name}.mkv";
+            string editedPathToFile = Environment.destMkvMpeg4Aac.Location + $"\\ScenarioRecordingwithConversion_bmdRecConvDefault_{date}_{Environment.bmdSource.Name}-{Environment.destMkvMpeg4Aac.Name}.mkv";
+
             string height = "";
             string width = "";
             string frameRate = "";
 
-            height += mediaInfo.Get(StreamKind.Video, 0, "Height");
-            width += mediaInfo.Get(StreamKind.Video, 0, "Width");
-            frameRate += mediaInfo.Get(StreamKind.Video, 0, "FrameRate");
-
-            if (height != "1080" | width != "1920" | frameRate != "60.000")
+            FileInfo file = new FileInfo(pathToFile);
+            if (file.Exists)
             {
-                isParametersCorrect = false;
+                MediaInfo mediaInfo = new MediaInfo();
+                mediaInfo.Open(pathToFile);
 
+                height += mediaInfo.Get(StreamKind.Video, 0, "Height");
+                width += mediaInfo.Get(StreamKind.Video, 0, "Width");
+                frameRate += mediaInfo.Get(StreamKind.Video, 0, "FrameRate");
+
+                if (height != "1080" | width != "1920" | frameRate != "60.000")
+                {
+                    isParametersCorrect = false;
+
+                }
+
+                mediaInfo.Close();
+
+                Thread.Sleep(2000);
+
+                file.MoveTo(editedPathToFile);
             }
-
-            mediaInfo.Close();
-
+            
             output.WriteLine("\nExpected height: 1080. Actual height: " + height);
             output.WriteLine("\nExpected width: 1920. Actual width: " + width);
             output.WriteLine("\nExpected frame rate: 60.000. Actual frame rate: " + frameRate);
-            
+
             await Utils.ClearAllEntities();
 
             //Assert
