@@ -39,10 +39,6 @@ namespace DTRest.Tests
 
             // Play file
             m_objFile.FileNameSet(Environment.dirFileToPlay, "");
-
-            M_VID_PROPS vidProps = new M_VID_PROPS();
-            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
-            m_objFile.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
             m_objFile.FilePlayStart();
 
             // Set NDI Renderer
@@ -50,7 +46,7 @@ namespace DTRest.Tests
             m_objRenderer.DeviceSet("renderer::line-out", Environment.NDIName, "");
             m_objRenderer.ObjectStart(m_objFile);
 
-            Thread.Sleep(10000);
+            Thread.Sleep(3000);
 
             // Act
             string resultSourceAdding = await RestApiMethods.CreateNDISource(Environment.ndiSource2);
