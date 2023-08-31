@@ -13,6 +13,8 @@ using MPLATFORMLib;
 
 namespace DTRest.Tests
 {
+    [Collection("Sequential")]
+
     public class Application
     {
         private readonly ITestOutputHelper output;

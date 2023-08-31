@@ -12,6 +12,8 @@ using Xunit.Abstractions;
 
 namespace DTRest.Tests
 {
+    [Collection("Sequential")]
+
     public class ConversionSettingsTests
     {
         private readonly ITestOutputHelper output;

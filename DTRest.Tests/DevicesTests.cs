@@ -14,6 +14,8 @@ using XUnit.Project.Attributes;
 
 namespace DTRest.Tests
 {
+    [Collection("Sequential")]
+
     public class DevicesTests
     {
         private readonly ITestOutputHelper output;

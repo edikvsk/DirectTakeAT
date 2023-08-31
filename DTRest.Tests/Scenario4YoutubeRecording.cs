@@ -11,6 +11,8 @@ using MPLATFORMLib;
 
 namespace DTRest.Tests
 {
+    [Collection("Sequential")]
+
     public class Scenario4YoutubeRecording
     {
         private readonly ITestOutputHelper output;

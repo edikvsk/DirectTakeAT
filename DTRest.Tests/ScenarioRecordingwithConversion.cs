@@ -10,6 +10,8 @@ using MediaInfoLib;
 
 namespace DTRest.Tests
 {
+    [Collection("Sequential")]
+
     public class ScenarioRecordingwithConversion
     {
         private readonly ITestOutputHelper output;

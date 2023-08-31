@@ -12,6 +12,8 @@ using DTRest.Models;
 
 namespace DTRest.Tests
 {
+    [Collection("Sequential")]
+
     public class ScenarioTimecodes
     {
         private readonly ITestOutputHelper output;

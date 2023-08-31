@@ -14,6 +14,8 @@ using System.Xml.Linq;
 
 namespace DTRest.Tests
 {
+    [Collection("Sequential")]
+
     public class Scenario3RecordingMpPlaylistVideoTransportStream
     {
         private readonly ITestOutputHelper output;

@@ -13,6 +13,8 @@ using MediaInfoLib;
 
 namespace DTRest.Tests
 {
+    [Collection("Sequential")]
+
     public class ScenarioRecordingNDISource
     {
         private readonly ITestOutputHelper output;

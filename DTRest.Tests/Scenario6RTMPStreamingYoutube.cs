@@ -10,6 +10,8 @@ using MPLATFORMLib;
 
 namespace DTRest.Tests
 {
+    [Collection("Sequential")]
+
     public class Scenario6RTMPStreamingYoutube
     {
         private readonly ITestOutputHelper output;

@@ -11,6 +11,8 @@ using System.Runtime.CompilerServices;
 
 namespace DTRest.Tests
 {
+    [Collection("Sequential")]
+
     public class ScenarioUDPStreaming
     {
         private readonly ITestOutputHelper output;

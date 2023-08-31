@@ -9,6 +9,8 @@ using Xunit.Abstractions;
 
 namespace DTRest.Tests
 {
+    [Collection("Sequential")]
+
     public class Scenario5HLSStreaming
     {
         private readonly ITestOutputHelper output;
