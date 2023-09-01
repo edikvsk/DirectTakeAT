@@ -161,30 +161,45 @@ namespace DTRest.Tests
             string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destMp4Mpeg4Aac.Name);
             string resultSetConversion = await RestApiMethods.SetConversionSettings(Environment.conversionField1First);
             string resultStartRec = await RestApiMethods.StartRecord(0);
+
+            DateTime dateTime = DateTime.Now;
+            string date = dateTime.ToString("dd.MM.yyyy_HH.mm.ss");
+
             Thread.Sleep(10000);
             string resultStopRec = await RestApiMethods.StopRecord(0);
 
-            Thread.Sleep(2000);
+            Thread.Sleep(3000);
 
-            bool isParametersCorrect = false;
-            MediaInfo mediaInfo = new MediaInfo();
-            mediaInfo.Open(Environment.destMp4Mpeg4Aac.Location + $"\\{Environment.mplink_source.Name}-{Environment.destMp4Mpeg4Aac.Name}.mp4");
+            string pathToFile = Environment.destMp4Mpeg4Aac.Location + $"\\{Environment.mplink_source.Name}-{Environment.destMp4Mpeg4Aac.Name}.mp4";
+            string editedPathToFile = Environment.destMp4Mpeg4Aac.Location + $"\\ScenarioRecordingwithConversion_bmdRecConvField1First_{date}_{Environment.mplink_source.Name}-{Environment.destMp4Mpeg4Aac.Name}.mp4";
+
             string scanType = "";
             string scanOrder = "";
             string height = "";
             string width = "";
 
-            scanType += mediaInfo.Get(StreamKind.Video, 0, "ScanType");
-            scanOrder += mediaInfo.Get(StreamKind.Video, 0, "ScanOrder");
-            height += mediaInfo.Get(StreamKind.Video, 0, "Height");
-            width += mediaInfo.Get(StreamKind.Video, 0, "Width");
+            bool isParametersCorrect = false;
 
-            if (scanType == "Interlaced" & scanOrder == "TFF" & height == "1080" & width == "1920")
+            FileInfo file = new FileInfo(pathToFile);
+            if (file.Exists)
             {
-                isParametersCorrect = true;
-            }
-            mediaInfo.Close();
+                MediaInfo mediaInfo = new MediaInfo();
+                mediaInfo.Open(pathToFile);
 
+                scanType += mediaInfo.Get(StreamKind.Video, 0, "ScanType");
+                scanOrder += mediaInfo.Get(StreamKind.Video, 0, "ScanOrder");
+                height += mediaInfo.Get(StreamKind.Video, 0, "Height");
+                width += mediaInfo.Get(StreamKind.Video, 0, "Width");
+
+                if (scanType == "Interlaced" & scanOrder == "TFF" & height == "1080" & width == "1920")
+                {
+                    isParametersCorrect = true;
+                }
+                mediaInfo.Close();
+
+                file.MoveTo(editedPathToFile);
+            }
+            
             output.WriteLine("\nExpected Scan Type is Interlaced. Actual Scan Type: " + scanType);
             output.WriteLine("\nExpected Scan Order is Top Field First (TFF). Actual Scan Order: " + scanOrder);
             output.WriteLine("\nExpected height is 1080. Actual height: " + height);
@@ -205,7 +220,9 @@ namespace DTRest.Tests
                 Environment.httpClient = new HttpClient();
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
+
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            
             // Act
             string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.mplink_source); //bmdSource
             string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mpegtsMpeg2Mp2); // aviMjpegOggVorbis
@@ -214,35 +231,48 @@ namespace DTRest.Tests
             string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destMpegtsMpeg2Mp2.Name); //destAviMjpegOggVorbis
             string resultSetConversion = await RestApiMethods.SetConversionSettings(Environment.conversionField2First);
             string resultStartRec = await RestApiMethods.StartRecord(0);
+
+
+            DateTime dateTime = DateTime.Now;
+            string date = dateTime.ToString("dd.MM.yyyy_HH.mm.ss");
+
             Thread.Sleep(10000);
             string resultStopRec = await RestApiMethods.StopRecord(0);
 
-            Thread.Sleep(2000);
+            Thread.Sleep(3000);
 
-            bool isParametersCorrect = false;
-            
-            MediaInfo mediaInfo = new MediaInfo();
-            
-            mediaInfo.Open(Environment.destMpegtsMpeg2Mp2.Location + $"\\{Environment.mplink_source.Name}-{Environment.destMpegtsMpeg2Mp2.Name}.ts");
-            
+            string pathToFile = Environment.destMpegtsMpeg2Mp2.Location + $"\\{Environment.mplink_source.Name}-{Environment.destMpegtsMpeg2Mp2.Name}.ts";
+            string editedPathToFile = Environment.destMpegtsMpeg2Mp2.Location + $"\\ScenarioRecordingwithConversion_bmdRecConvField2First_{date}_{Environment.mplink_source.Name}-{Environment.destMpegtsMpeg2Mp2.Name}.ts";
+
             string scanType = "";
             string scanOrder = "";
             string height = "";
             string width = "";
 
-            scanType += mediaInfo.Get(StreamKind.Video, 0, "ScanType");
-            scanOrder += mediaInfo.Get(StreamKind.Video, 0, "ScanOrder");
-            height += mediaInfo.Get(StreamKind.Video, 0, "Height");
-            width += mediaInfo.Get(StreamKind.Video, 0, "Width");
+            bool isParametersCorrect = false;
 
-            if (scanType == "Interlaced" & scanOrder == "BFF" & height == "1080" & width == "1920")
+            FileInfo file = new FileInfo(pathToFile);
+            if (file.Exists)
             {
-                isParametersCorrect = true;
-            }
-            
-            mediaInfo.Close();
+                MediaInfo mediaInfo = new MediaInfo();
+                mediaInfo.Open(pathToFile);
 
-            output.WriteLine("\nExpected Scan Type is Interlaced. Actual interlace: " + scanType);
+                scanType += mediaInfo.Get(StreamKind.Video, 0, "ScanType");
+                scanOrder += mediaInfo.Get(StreamKind.Video, 0, "ScanOrder");
+                height += mediaInfo.Get(StreamKind.Video, 0, "Height");
+                width += mediaInfo.Get(StreamKind.Video, 0, "Width");
+                
+                if (scanType == "Interlaced" & scanOrder == "BFF" & height == "1080" & width == "1920")
+                {
+                    isParametersCorrect = true;
+                }
+
+                mediaInfo.Close();
+
+                file.MoveTo(editedPathToFile);
+            }
+                
+            output.WriteLine("\nExpected Scan Type is Interlaced. Actual Scan Type: " + scanType);
             output.WriteLine("\nExpected Scan Order is Bottom Field First (BFF). Actual Scan Order: " + scanOrder);
             output.WriteLine("\nExpected height is 1080. Actual height: " + height);
             output.WriteLine("\nExpected width is 1920. Actual width: " + width);
@@ -262,7 +292,9 @@ namespace DTRest.Tests
                 Environment.httpClient = new HttpClient();
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
+
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            
             // Act
             string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.mplink_source); // bmdSource
             string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mxfMpeg2PCM16);
@@ -271,28 +303,44 @@ namespace DTRest.Tests
             string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destinationMxfMpeg2PCM16.Name);
             string resultSetConversion = await RestApiMethods.SetConversionSettings(Environment.conversionProgressive);
             string resultStartRec = await RestApiMethods.StartRecord(0);
+
+            DateTime dateTime = DateTime.Now;
+            string date = dateTime.ToString("dd.MM.yyyy_HH.mm.ss");
+
             Thread.Sleep(10000);
             string resultStopRec = await RestApiMethods.StopRecord(0);
 
-            Thread.Sleep(2000);
-            bool isParametersCorrect = false;
-            MediaInfo mediaInfo = new MediaInfo();
-            mediaInfo.Open(Environment.destinationMxfMpeg2PCM16.Location + $"\\{Environment.mplink_source.Name}-{Environment.destinationMxfMpeg2PCM16.Name}.mxf");
+            Thread.Sleep(3000);
+
+            string pathToFile = Environment.destinationMxfMpeg2PCM16.Location + $"\\{Environment.mplink_source.Name}-{Environment.destinationMxfMpeg2PCM16.Name}.mxf";
+            string editedPathToFile = Environment.destinationMxfMpeg2PCM16.Location + $"\\ScenarioRecordingwithConversion_bmdRecConvProgressive_{date}_{Environment.mplink_source.Name}-{Environment.destinationMxfMpeg2PCM16.Name}.mxf";
+
             string scanType = "";
             string height = "";
             string width = "";
 
-            scanType += mediaInfo.Get(StreamKind.Video, 0, "ScanType");
-            height += mediaInfo.Get(StreamKind.Video, 0, "Height");
-            width += mediaInfo.Get(StreamKind.Video, 0, "Width");
+            bool isParametersCorrect = false;
 
-            if (scanType == "Progressive" & height == "720" & width == "1280")
+            FileInfo file = new FileInfo(pathToFile);
+            if (file.Exists)
             {
-                isParametersCorrect = true;
-            }
-            mediaInfo.Close();
+                MediaInfo mediaInfo = new MediaInfo();
+                mediaInfo.Open(pathToFile);
 
-            output.WriteLine("\nExpected Scan Type is Progressive. Actual interlace: " + scanType);
+                scanType += mediaInfo.Get(StreamKind.Video, 0, "ScanType");
+                height += mediaInfo.Get(StreamKind.Video, 0, "Height");
+                width += mediaInfo.Get(StreamKind.Video, 0, "Width");
+
+                if (scanType == "Progressive" & height == "720" & width == "1280")
+                {
+                    isParametersCorrect = true;
+                }
+                mediaInfo.Close();
+
+                file.MoveTo(editedPathToFile);
+            }
+               
+            output.WriteLine("\nExpected Scan Type is Progressive. Actual Scan Type: " + scanType);
             output.WriteLine("\nExpected height is 720. Actual height: " + height);
             output.WriteLine("\nExpected width is 1280. Actual width: " + width);
 
@@ -320,27 +368,42 @@ namespace DTRest.Tests
             string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destAviWmvMp2.Name);
             string resultSetConversion = await RestApiMethods.SetConversionSettings(Environment.conversionInverse);
             string resultStartRec = await RestApiMethods.StartRecord(0);
+
+            DateTime dateTime = DateTime.Now;
+            string date = dateTime.ToString("dd.MM.yyyy_HH.mm.ss");
+
             Thread.Sleep(10000);
             string resultStopRec = await RestApiMethods.StopRecord(0);
 
-            Thread.Sleep(2000);
+            Thread.Sleep(3000);
 
-            bool isParametersCorrect = false;
-            MediaInfo mediaInfo = new MediaInfo();
-            mediaInfo.Open(Environment.destAviWmvMp2.Location + $"\\{Environment.mplink_source.Name}-{Environment.destAviWmvMp2.Name}.avi");
+            string pathToFile = Environment.destAviWmvMp2.Location + $"\\{Environment.mplink_source.Name}-{Environment.destAviWmvMp2.Name}.avi";
+            string editedPathToFile = Environment.destAviWmvMp2.Location + $"\\ScenarioRecordingwithConversion_bmdRecConvInverse_{date}_{Environment.mplink_source.Name}-{Environment.destAviWmvMp2.Name}.avi";
+
             string scanType = "";
             string height = "";
             string width = "";
 
-            scanType += mediaInfo.Get(StreamKind.Video, 0, "ScanType");
-            height += mediaInfo.Get(StreamKind.Video, 0, "Height");
-            width += mediaInfo.Get(StreamKind.Video, 0, "Width");
+            bool isParametersCorrect = false;
 
-            if (scanType == "Progressive" & height == "1080" & width == "1920")
+            FileInfo file = new FileInfo(pathToFile);
+            if (file.Exists)
             {
-                isParametersCorrect = true;
+                MediaInfo mediaInfo = new MediaInfo();
+                mediaInfo.Open(pathToFile);
+
+                scanType += mediaInfo.Get(StreamKind.Video, 0, "ScanType");
+                height += mediaInfo.Get(StreamKind.Video, 0, "Height");
+                width += mediaInfo.Get(StreamKind.Video, 0, "Width");
+
+                if (scanType == "Progressive" & height == "1080" & width == "1920")
+                {
+                    isParametersCorrect = true;
+                }
+                mediaInfo.Close();
+
+                file.MoveTo(editedPathToFile);
             }
-            mediaInfo.Close();
 
             output.WriteLine("\nExpected Scan Type is Progressive. Actual Scan Type: " + scanType);
             output.WriteLine("\nExpected height is 1080. Actual height: " + height);
@@ -361,36 +424,54 @@ namespace DTRest.Tests
                 Environment.httpClient = new HttpClient();
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
+
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            
             // Act
             string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.mplink_source); // bmdSource
-            string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mpegtsMpeg2Mp2); // mkvCiscoh264Pcms32
-            string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destMpegtsMpeg2Mp2);
+            string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mpegpsMpeg2Ac3fixed); // mkvCiscoh264Pcms32
+            string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destMpegpsMpeg2Ac3fixed);
             string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name); // bmdSource
-            string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destMpegtsMpeg2Mp2.Name);
+            string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destMpegpsMpeg2Ac3fixed.Name);
             string resultSetConversion = await RestApiMethods.SetConversionSettings(Environment.conversionOneField);
             string resultStartRec = await RestApiMethods.StartRecord(0);
+
+            DateTime dateTime = DateTime.Now;
+            string date = dateTime.ToString("dd.MM.yyyy_HH.mm.ss");
+
             Thread.Sleep(10000);
             string resultStopRec = await RestApiMethods.StopRecord(0);
 
-            Thread.Sleep(2000);
+            Thread.Sleep(3000);
 
-            bool isParametersCorrect = false;
-            MediaInfo mediaInfo = new MediaInfo();
-            mediaInfo.Open(Environment.destMpegtsMpeg2Mp2.Location + $"\\{Environment.mplink_source.Name}-{Environment.destMpegtsMpeg2Mp2.Name}.ts");
+            string pathToFile = Environment.destMpegpsMpeg2Ac3fixed.Location + $"\\{Environment.mplink_source.Name}-{Environment.destMpegpsMpeg2Ac3fixed.Name}.mpg";
+            string editedPathToFile = Environment.destMpegpsMpeg2Ac3fixed.Location + $"\\ScenarioRecordingwithConversion_bmdRecConvOneField_{date}_{Environment.mplink_source.Name}-{Environment.destMpegpsMpeg2Ac3fixed.Name}.mpg";
+
             string scanType = "";
             string height = "";
             string width = "";
 
-            scanType += mediaInfo.Get(StreamKind.Video, 0, "ScanType");
-            height += mediaInfo.Get(StreamKind.Video, 0, "Height");
-            width += mediaInfo.Get(StreamKind.Video, 0, "Width");
+            bool isParametersCorrect = false;
 
-            if (scanType == "Progressive" & height == "480" & width == "720")
+            FileInfo file = new FileInfo(pathToFile);
+            if (file.Exists)
             {
-                isParametersCorrect = true;
+                MediaInfo mediaInfo = new MediaInfo();
+                mediaInfo.Open(pathToFile);
+
+                scanType += mediaInfo.Get(StreamKind.Video, 0, "ScanType");
+                height += mediaInfo.Get(StreamKind.Video, 0, "Height");
+                width += mediaInfo.Get(StreamKind.Video, 0, "Width");
+
+                if (scanType == "Progressive" & height == "480" & width == "720")
+                {
+                    isParametersCorrect = true;
+                }
+
+                mediaInfo.Close();
+
+                file.MoveTo(editedPathToFile);
             }
-            mediaInfo.Close();
 
             output.WriteLine("\nExpected Scan Type is Progressive. Actual Scan Type: " + scanType);
             output.WriteLine("\nExpected height is 480. Actual height: " + height);

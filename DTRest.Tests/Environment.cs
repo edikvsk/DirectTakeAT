@@ -14,7 +14,7 @@ namespace DTRest.Tests
         internal static HttpClient httpClient;
 
         //////////////////////////////////////////          URLS and directories      /////////////////////////////////////
-        
+
         //internal static string urlSaveImage = "C:\\Users\\qaServer\\Videos\\DirectTake\\SavedPictures\\image.png";
         internal static string urlSaveImage = @"C:\Users\makho\Videos\DirectTake\SavedPictures\image.png";
         //internal static string url = "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles";
@@ -79,7 +79,7 @@ namespace DTRest.Tests
                 null,
                 "webcamSource",
                 new Device(0, 4, "HD Pro Webcam C920"));
-        
+
         internal static SourceRequest mplink_source { get; set; } = new(
                 "0",
                 null,
@@ -185,18 +185,31 @@ namespace DTRest.Tests
                 "format='mpegts' start_timecode='auto' video::codec='mpeg2video' video::b='10M' audio::codec='mp2'"
                 );
 
-           internal static PresetRequest movRawvideoPcm32 { get; set; } = new(
-           "my_preset",
-           "Local File Recording",
-           "MOV (QuickTime File Format)",
-           "Uncompressed 4:2:2 8bit",
-           "(Uncompressed) PCM signed 32-bit little-endian",
-           null,
-           null,
-           timecode,
-           "00:00:00:00",
-           "format = 'mov' start_timecode = 'auto' video::codec = 'rawvideo' video::tag = '2yuv' audio::codec = 'pcm_s32le'"
-           );
+        internal static PresetRequest mpegpsMpeg2Ac3fixed { get; set; } = new(
+                "mpegpsMpeg2Ac3fixed",
+                "Local File Recording",
+                "MPEG Program Stream",
+                "MPEG-2 Video",
+                "ATSC A/52A (AC-3) Fixed",
+                "10M",
+                null,
+                timecode,
+                "00:00:00:00",
+                "format='mpeg' start_timecode='auto' video::codec='mpeg2video' video::b='10M' audio::codec='ac3_fixed' audio::profile='dts'"
+                );
+
+        internal static PresetRequest movRawvideoPcm32 { get; set; } = new(
+                "my_preset",
+                "Local File Recording",
+                "MOV (QuickTime File Format)",
+                "Uncompressed 4:2:2 8bit",
+                "(Uncompressed) PCM signed 32-bit little-endian",
+                null,
+                null,
+                timecode,
+                "00:00:00:00",
+                "format = 'mov' start_timecode = 'auto' video::codec = 'rawvideo' video::tag = '2yuv' audio::codec = 'pcm_s32le'"
+                );
 
         internal static PresetRequest mkvMpeg4Aac { get; set; } = new(
            "mkvMpeg4Aac",
@@ -223,6 +236,19 @@ namespace DTRest.Tests
            timecode,
            "00:00:00:00",
            "format='avi' start_timecode='auto' video::codec='mpeg1video' video::b='5M' audio::codec='ac3'"
+           );
+
+        internal static PresetRequest aviNvidiaHevcAac { get; set; } = new(
+           "aviNvidiaHevcAac",
+           "Local File Recording",
+           "AVI (Audio Video Interleaved)",
+           "NVIDIA NVEnc H.265 (HEVC) Encoder",
+           "AAC (Advanced Audio Coding)",
+           "10M",
+           null,
+           timecode,
+           "00:00:00:00",
+           "format='avi' start_timecode='auto' video::codec='n265' video::b='10M' audio::codec='aac' audio::profile='aac_main'"
            );
 
         internal static PresetRequest aviMjpegOggVorbis { get; set; } = new(
@@ -446,7 +472,7 @@ namespace DTRest.Tests
                 "00:00:00:00",
                 "format='mpegts' protocol='udp://' start_timecode='auto' video::codec='q265hw' video::qs_impl='MFX_IMPL_HARDWARE(0302)' video::qs_version=' 1.   35' audio::codec='aac' audio::profile='aac_main'"
                 );
-        
+
         internal static PresetRequest hlsHevcAtsc { get; set; } = new(
                 "hlsHevcAtsc",
                 "Network Streaming",
@@ -459,7 +485,7 @@ namespace DTRest.Tests
                 "00:00:00:00",
                 "format='hls' start_timecode='auto' video::codec='hevc_amf' video::b='15M' audio::codec='ac3'"
                 );
-        
+
         internal static PresetRequest rtmpH264Mp3 { get; set; } = new(
                 "rtmpH264Mp3",
                 "Network Streaming",
@@ -676,6 +702,19 @@ namespace DTRest.Tests
                 "Do nothing",
                 null);
 
+        internal static DestinationRequest destMpegpsMpeg2Ac3fixed { get; set; } = new(
+                "destMpegpsMpeg2Ac3fixed",
+                url,
+                "Local File Recording",
+                null,
+                null,
+                "{source_name}-{destination_name}",
+                false,
+                "00:00:00",
+                "mpegpsMpeg2Ac3fixed",
+                "Do nothing",
+                null);
+
         internal static DestinationRequest destMovRawvideoPcm32 { get; set; } = new(
                 "destMovRawvideoPcm32",
                 url,
@@ -714,7 +753,7 @@ namespace DTRest.Tests
                 "udpIntelQuickSyncHevcAac",
                 null,
                 null);
-        
+
         internal static DestinationRequest destMkvMpeg4Aac { get; set; } = new(
                 "destMkvMpeg4Aac",
                 url,
@@ -831,7 +870,20 @@ namespace DTRest.Tests
                 "aviMpeg1Atsc52a",
                 "Do nothing",
                 null);
-       
+
+        internal static DestinationRequest destAviNvidiaHevcAac { get; set; } = new(
+                "destAviNvidiaHevcAac",
+                url,
+                "Local File Recording",
+                null,
+                null,
+                "{source_name}-{destination_name}",
+                false,
+                "00:00:00",
+                "aviNvidiaHevcAac",
+                "Do nothing",
+                null);
+        
         internal static DestinationRequest destMp4Mpeg4Aac { get; set; } = new(
                 "destMp4Mpeg4Aac",
                 url,
@@ -895,7 +947,7 @@ namespace DTRest.Tests
                 "mkvCiscoh264Pcms32",
                 "Do nothing",
                 null);
-        
+
         internal static DestinationRequest destAviWmvMp2 { get; set; } = new(
                 "destAviWmvMp2",
                 url,
@@ -921,7 +973,7 @@ namespace DTRest.Tests
                 "hlsHevcAtsc",
                 null,
                 null);
-         
+
         internal static DestinationRequest destRtmpH264Mp3 { get; set; } = new(
                 "destRtmpH264Mp3",
                 null,
@@ -936,7 +988,7 @@ namespace DTRest.Tests
                 null);
 
 
-        
+
 
         internal static ConversionSettings conversionProgressive { get; set; } = new(
                 true,
@@ -980,7 +1032,7 @@ namespace DTRest.Tests
 
         internal static ConversionSettings conversionDeinterlaceF1 { get; set; } = new(
                 true,
-                "UHD",
+                "Original",
                 "DeinterlaceF1",
                 "60",
                 "48000",
@@ -988,7 +1040,7 @@ namespace DTRest.Tests
                 "32"
             );
 
-        
+
         internal static ConversionSettings conversionDeinterlaceF2 { get; set; } = new(
                 true,
                 "HD720",
@@ -999,7 +1051,7 @@ namespace DTRest.Tests
                 "32"
             );
 
-        internal static ConversionSettings conversionOneField{ get; set; } = new(
+        internal static ConversionSettings conversionOneField { get; set; } = new(
                 true,
                 "NTSC",
                 "OneField",
@@ -1091,7 +1143,7 @@ namespace DTRest.Tests
                 new Device(0, 5, "NDI Receiver"));
 
         internal static double[] audioMeters = { 0.0, 0.0 };
-        internal static string[] autoVideoFormats = new string[] {"<Auto/Not Specified>", "<None>"};
+        internal static string[] autoVideoFormats = new string[] { "<Auto/Not Specified>", "<None>" };
         internal static string[] ndiVideoLines = new string[] {
         "DESKTOP-31I5KD5 (My Connection)",
         "DESKTOP-31I5KD5 (Remote Connection)",
@@ -1175,7 +1227,7 @@ namespace DTRest.Tests
                 null,
                 "ndi_source",
                 new Device(0, 1, "NDI Receiver"));
-        
+
         internal static KeyValuePair<string, string> timecode = new KeyValuePair<string, string>("auto", "Use embedded timecode");
         internal static KeyValuePair<string, string> timecodeLocalTime = new KeyValuePair<string, string>("local_time", "Use the system time");
         internal static KeyValuePair<string, string> timecodeManual = new KeyValuePair<string, string>("00:00:00:00", "Manual timecode");
@@ -1220,7 +1272,7 @@ namespace DTRest.Tests
                 "format='mpeg' start_timecode='auto' video::codec='mpeg1video'" +
                 " video::b='15M' video::g='30' audio::codec='ac3'"
                 );
-       
+
 
         internal static PresetRequest my_updated_preset { get; set; } = new(
                 "my_updated_preset",

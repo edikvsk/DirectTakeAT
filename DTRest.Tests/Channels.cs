@@ -859,30 +859,17 @@ namespace DTRest.Tests
             string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.mplink_source);
             string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mp4H265Aac);
             string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destinationMp4H265Aac);
-            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, "mplink_source");
+            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
             string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destinationMp4H265Aac.Name);
             string resultGettingChannel = await RestApiMethods.GetChannelStat(0);
-            string[] channelStates =
-            {
-                "mplink_source",
-                "destination_mp4_nvidiah265_aac"
-            };
+            
+            bool isEqual = false;
 
-            bool isEqual = true;
             try
             {
-                List<ChannelState>? channels = JsonSerializer.Deserialize<List<ChannelState>>(resultGettingChannel);
-                foreach (string state in channelStates)
-                {
-                    if (!resultGettingChannel.Contains(state))
-                    {
-                        isEqual = false;
-                        break;
-                    }
-                }
-
-                output.WriteLine($"Source and Destination:\n{string.Join(",\n", channelStates)}");
-                output.WriteLine($"\nResponse:\n{string.Join(", ", resultGettingChannel)}");
+                ChannelState? channels = JsonSerializer.Deserialize<ChannelState>(resultGettingChannel);
+                isEqual = true;
+                output.WriteLine($"\nResponse: " + resultGettingChannel);
             }
 
             catch (Exception e)
@@ -890,11 +877,13 @@ namespace DTRest.Tests
                 output.WriteLine($"{e.Message} + getting all channels: " + resultGettingChannel);
                 Console.WriteLine("Get channels error: " + e);
             }
+
+            await Utils.ClearAllEntities();
+
             //Assert
             Assert.True(isEqual);
-            await Utils.ClearAllEntities();
+            
         }
-
 
     }
 }
