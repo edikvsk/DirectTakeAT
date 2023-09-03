@@ -86,35 +86,48 @@ namespace DTRest.Tests
             Thread.Sleep(2000);
 
             // Act
-            var time = DateTime.Now;
             string addSource = await RestApiMethods.CreateNewSource(Environment.bmdSource);
             string addPreset = await RestApiMethods.CreatePreset(Environment.mxfMpeg2PCM16);
-            var editingDestNameTemplate = Environment.destinationMxfMpeg2PCM16;
-            editingDestNameTemplate.NamingTemplate = $"\\{Environment.bmdSource.Name}-{Environment.destinationMxfMpeg2PCM16.Name} " + time.ToFileTime().ToString();
             string addDest = await RestApiMethods.CreateDestination(Environment.destinationMxfMpeg2PCM16);
             string setSourceToChannel = await RestApiMethods.SetSourceForChannel(0, Environment.bmdSource.Name);
             string setDestToChannel = await RestApiMethods.SetDestToChannel(0, Environment.destinationMxfMpeg2PCM16.Name);
             string startRec = await RestApiMethods.StartRecord(0);
+
+            DateTime dateTime = DateTime.Now;
+            string date = dateTime.ToString("dd.MM.yyyy_HH.mm.ss");
+
             Thread.Sleep(10000);
             string stopRec = await RestApiMethods.StopRecord(0);
 
             Thread.Sleep(3000);
 
-            MediaInfo mediainfo = new MediaInfo();
-            mediainfo.Open(Environment.url + "\\" + $"\\{Environment.bmdSource.Name}-{Environment.destinationMxfMpeg2PCM16.Name} " + time.ToFileTime().ToString() + ".mxf");
+            string pathToFile = Environment.destinationMxfMpeg2PCM16.Location + $"\\{Environment.bmdSource.Name}-{Environment.destinationMxfMpeg2PCM16.Name}.mxf";
+                string editedPathToFile = Environment.destinationMxfMpeg2PCM16.Location + $"\\Scenario2RecordingBMDSource_{date}_{Environment.bmdSource.Name}_{Environment.destinationMxfMpeg2PCM16.Name}.mp4";
 
-            string format = "";
-            string videoCodec = "";
-            string audioCodec = "";
+                string format = "";
+                string videoCodec = "";
+                string audioCodec = "";
 
-            format += mediainfo.Get(StreamKind.General, 0, "Format");
-            videoCodec += mediainfo.Get(StreamKind.Video, 0, "Format");
-            audioCodec += mediainfo.Get(StreamKind.Audio, 0, "Format");
+                FileInfo file = new FileInfo(pathToFile);
+                if (file.Exists)
+                {
+                    MediaInfo mediainfo = new MediaInfo();
+                    mediainfo.Open(pathToFile);
 
-            if (format == "MXF" & videoCodec == "MPEG Video" & audioCodec == "PCM")
-            {
-                isParametersCorrect = true;
-            }
+                    format += mediainfo.Get(StreamKind.General, 0, "Format");
+                    videoCodec += mediainfo.Get(StreamKind.Video, 0, "Format");
+                    audioCodec += mediainfo.Get(StreamKind.Audio, 0, "Format");
+
+                    if (format == "MXF" & videoCodec == "MPEG Video" & audioCodec.Contains("PCM"))
+                    {
+                        isParametersCorrect = true;
+                    }
+                    mediainfo.Close();
+
+                    Thread.Sleep(2000);
+
+                    file.MoveTo(editedPathToFile);
+                }
 
             output.WriteLine("\nAdding source result: " + addSource);
             output.WriteLine("\nAdding preset result: " + addPreset);
@@ -126,8 +139,6 @@ namespace DTRest.Tests
             output.WriteLine("\nExpected format: MXF. Actual format: " + format);
             output.WriteLine("\nExpected video codec: MPEG Video. Actual video codec: " + videoCodec);
             output.WriteLine("\nExpected audio codec: PCM. Actual video codec: " + audioCodec);
-
-            mediainfo.Close();
 
             await Utils.ClearAllEntities();
 

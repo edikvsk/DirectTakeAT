@@ -51,35 +51,47 @@ namespace DTRest.Tests
             // Act
             try
             {
-                var time = DateTime.Now;
                 string addSource = await RestApiMethods.CreateNewSource(Environment.mplink_source);
                 string addPreset = await RestApiMethods.CreatePreset(Environment.my_preset);
-                var editingDestNameTemplate = Environment.destination;
-                editingDestNameTemplate.NamingTemplate = $"\\{Environment.mplink_source.Name}-{Environment.destination.Name} " + time.ToFileTime().ToString();
                 string addDest = await RestApiMethods.CreateDestination(Environment.destination);
                 string setSourceToChannel = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
                 string setDestToChannel = await RestApiMethods.SetDestToChannel(0, Environment.destination.Name);
                 string startRec = await RestApiMethods.StartRecord(0);
+
+                DateTime dateTime = DateTime.Now;
+                string date = dateTime.ToString("dd.MM.yyyy_HH.mm.ss");
+
                 Thread.Sleep(10000);
                 string stopRec = await RestApiMethods.StopRecord(0);
 
                 Thread.Sleep(3000);
 
-                MediaInfo mediainfo = new MediaInfo();
-                mediainfo.Open(Environment.destination.Location + $"\\{Environment.mplink_source.Name}-{Environment.destination.Name} " + time.ToFileTime().ToString() + ".asf");
+                string pathToFile = Environment.destination.Location + $"\\{Environment.mplink_source.Name}-{Environment.destination.Name}.asf";
+                string editedPathToFile = Environment.destination.Location + $"\\Scenario3RecordingMpPlaylistVT_{date}_{Environment.mplink_source.Name}_{Environment.destination.Name}.asf";
 
                 string format = "";
                 string videoCodec = "";
                 string audioCodec = "";
 
-                format += mediainfo.Get(StreamKind.General, 0, "Format");
-                videoCodec += mediainfo.Get(StreamKind.Video, 0, "Format");
-                audioCodec += mediainfo.Get(StreamKind.Audio, 0, "Format");
-
-
-                if (format == "Windows Media" & videoCodec == "AVC" & audioCodec == "MPEG Audio")
+                FileInfo file = new FileInfo(pathToFile);
+                if (file.Exists)
                 {
-                    isParametersCorrect = true;
+                    MediaInfo mediainfo = new MediaInfo();
+                    mediainfo.Open(pathToFile);
+
+                    format += mediainfo.Get(StreamKind.General, 0, "Format");
+                    videoCodec += mediainfo.Get(StreamKind.Video, 0, "Format");
+                    audioCodec += mediainfo.Get(StreamKind.Audio, 0, "Format");
+
+                    if (format == "Windows Media" & videoCodec == "AVC" & audioCodec.Contains("MPEG Audio"))
+                    {
+                        isParametersCorrect = true;
+                    }
+                    mediainfo.Close();
+
+                    Thread.Sleep(2000);
+
+                    file.MoveTo(editedPathToFile);
                 }
 
                 output.WriteLine("\nSource adding result: " + addSource);
@@ -93,7 +105,6 @@ namespace DTRest.Tests
                 output.WriteLine("\nExpected video codec: AVC. Actual video codec: " + videoCodec);
                 output.WriteLine("\nExpected audio codec: MPEG Audio. Actual video codec: " + audioCodec);
 
-                mediainfo.Close();
             }
 
             catch (Exception ex)

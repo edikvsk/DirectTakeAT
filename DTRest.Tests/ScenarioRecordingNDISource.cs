@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using XUnit.Project.Attributes;
+using XUnit.Project.Attributes;
 using Xunit;
 using Xunit.Abstractions;
 using MPLATFORMLib;
@@ -49,34 +50,56 @@ namespace DTRest.Tests
             Thread.Sleep(3000);
 
             // Act
-            var time = DateTime.Now;
             string resultSourceAdding = await RestApiMethods.CreateNDISource(Environment.ndiSource2);
             string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mp4H265Aac);
-            var editingDestNameTemplate = Environment.destinationMp4H265Aac;
-            editingDestNameTemplate.NamingTemplate = $"\\{Environment.ndiSource2.Name}-{Environment.destinationMp4H265Aac.Name} " + time.ToFileTime().ToString();
-            string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destinationMp4H265Aac); 
+            string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destinationMp4H265Aac);
             string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.ndiSource2.Name);
             string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destinationMp4H265Aac.Name);
             string resultStartRec = await RestApiMethods.StartRecord(0);
+
+            DateTime dateTime = DateTime.Now;
+            string date = dateTime.ToString("dd.MM.yyyy_HH.mm.ss");
+
             Thread.Sleep(10000);
             string resultStopRec = await RestApiMethods.StopRecord(0);
 
             Thread.Sleep(2000);
 
-            string format = "";
-            
             MediaInfo mediaInfo = new MediaInfo();
 
-            mediaInfo.Open(Environment.destinationMp4H265Aac.Location +
-                $"\\{Environment.ndiSource2.Name}-{Environment.destinationMp4H265Aac.Name} " + time.ToFileTime().ToString() + ".mp4");
+            string pathToFile = Environment.destinationMp4H265Aac.Location + $"\\{Environment.ndiSource2.Name}-{Environment.destinationMp4H265Aac.Name}.mp4";
+            string editedPathToFile = Environment.destinationMp4H265Aac.Location + $"\\ScenarioRecordingNDISource_{date}_{Environment.ndiSource2.Name}_{Environment.destinationMp4H265Aac.Name}.mp4";
 
+            string format = "";
 
-            if (format == "MPEG-4")
+            FileInfo file = new FileInfo(pathToFile);
+            if (file.Exists)
             {
-                isFormatCorrect = true;
+                MediaInfo mediainfo = new MediaInfo();
+                mediainfo.Open(pathToFile);
+
+                format += mediainfo.Get(StreamKind.General, 0, "Format");
+
+                if (format == "MPEG-4")
+                {
+                    isFormatCorrect = true;
+                }
+                mediainfo.Close();
+
+                Thread.Sleep(2000);
+
+                file.MoveTo(editedPathToFile);
             }
 
             output.WriteLine("Expected and actual formats are equal: " + format);
+            output.WriteLine("\nSource adding result: " + resultSourceAdding);
+            output.WriteLine("\nPreset adding result: " + resultPresetAdding);
+            output.WriteLine("\nDestination adding result: " + resultAddingDest);
+            output.WriteLine("\nSetting source to channel result: " + resultChannelSetting);
+            output.WriteLine("\nSetting destination to channel result: " + resultDestSetting);
+            output.WriteLine("\nStart of recording result: " + resultStartRec);
+            output.WriteLine("\nStop of recording result: " + resultStopRec);
+            output.WriteLine("\nExpected format: MPEG-4. Actual format: " + format);
 
             await Utils.ClearAllEntities();
 
@@ -85,3 +108,5 @@ namespace DTRest.Tests
         }
     }
 }
+
+
