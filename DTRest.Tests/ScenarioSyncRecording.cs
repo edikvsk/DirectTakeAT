@@ -19,7 +19,7 @@ namespace DTRest.Tests
             this.output = output;
         }
 
-        [Fact, TestPriority(18)]
+        [Fact]
         public async Task SyncRecording()
         {
             // Arrange
@@ -34,8 +34,8 @@ namespace DTRest.Tests
             // Act
             string resultSource1Adding = await RestApiMethods.CreateNewSource(Environment.mplink_source); // bmd8kProSource
             string resultSource2Adding = await RestApiMethods.CreateNewSource(Environment.webcamSource); // bmd8kProSource2
-            string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.movMpeg4TimecodeSystemTime); //mp4_h265_aac
-            string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destMovMpeg4TimecodeSystemTime); //destination_mp4_h265_aac
+            string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.movMpeg4TimecodeSystemTime);
+            string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destMovMpeg4TimecodeSystemTime);
             string resultChannel1Setting = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name); // Environment.bmd8kProSource.Name
             string resultChannel2Setting = await RestApiMethods.SetSourceForChannel(1, Environment.webcamSource.Name); // Environment.bmd8kProSource2.Name
             string resultDest1Setting = await RestApiMethods.SetDestToChannel(0, Environment.destMovMpeg4TimecodeSystemTime.Name);
@@ -44,10 +44,19 @@ namespace DTRest.Tests
             string resultInsync1Setting = await RestApiMethods.EnableInSync(0);
             string resultInsync2Setting = await RestApiMethods.EnableInSync(1);
             string resultStartSyncrec = await RestApiMethods.SyncRecStart();
+
+            DateTime dateTime = DateTime.Now;
+            string date = dateTime.ToString("dd.MM.yyyy_HH.mm.ss");
+
             Thread.Sleep(30000);
             string resultStopRec = await RestApiMethods.SyncRecStop();
 
             Thread.Sleep(3000);
+
+            string pathToFirstFile = Environment.destMovMpeg4TimecodeSystemTime.Location + $"\\{Environment.mplink_source.Name}-{Environment.destMovMpeg4TimecodeSystemTime.Name}.mov";
+            string editedPathToFirstFile = Environment.destMovMpeg4TimecodeSystemTime.Location + $"\\ScenarioSyncRecording_{date}_{Environment.mplink_source.Name}-{Environment.destMovMpeg4TimecodeSystemTime.Name}.mov";
+            string pathToSecondFile = Environment.destMovMpeg4TimecodeSystemTime.Location + $"\\{Environment.webcamSource.Name}-{Environment.destMovMpeg4TimecodeSystemTime.Name}.mov";
+            string editedPathToSecondFile = Environment.destMovMpeg4TimecodeSystemTime.Location + $"\\ScenarioSyncRecording_{date}_{Environment.webcamSource.Name}-{Environment.destMovMpeg4TimecodeSystemTime.Name}.mov";
 
             TimeSpan startTimeSpan;
             TimeSpan stopTimeSpan;
@@ -60,61 +69,79 @@ namespace DTRest.Tests
             int ffTimecodesDiff;
             int lfTimecodesDiff;
 
-            MediaInfo mediainfo1 = new MediaInfo();
-            mediainfo1.Open(Environment.destMovMpeg4TimecodeSystemTime.Location + $"\\{Environment.mplink_source.Name}-{Environment.destMovMpeg4TimecodeSystemTime.Name}.mp4");
-            
-            string timecodeFF1 = "";
-            string timecodeLF1 = "";
-            timecodeFF1 += mediainfo1.Get(StreamKind.Other, 0, "TimeCode_FirstFrame");
-            timecodeLF1 += mediainfo1.Get(StreamKind.Other, 0, "TimeCode_LastFrame");
+            FileInfo firstFile = new FileInfo(pathToFirstFile);
+            FileInfo secondFile = new FileInfo(pathToSecondFile);
 
-            if (timecodeFF1 != "" && timecodeFF1.Length >= 8)
+            if (firstFile.Exists)
             {
-                timecodeFF1 = timecodeFF1.Substring(0, 8);
-                startTimeSpan = TimeSpan.Parse(timecodeFF1);
-                v1firstFrameTimeCode = startTimeCode.Add(startTimeSpan);
+                MediaInfo mediainfo1 = new MediaInfo();
+                mediainfo1.Open(pathToFirstFile);
+
+                string timecodeFF1 = "";
+                string timecodeLF1 = "";
+                timecodeFF1 += mediainfo1.Get(StreamKind.Other, 0, "TimeCode_FirstFrame");
+                timecodeLF1 += mediainfo1.Get(StreamKind.Other, 0, "TimeCode_LastFrame");
+
+                if (timecodeFF1 != "" && timecodeFF1.Length >= 8)
+                {
+                    timecodeFF1 = timecodeFF1.Substring(0, 8);
+                    startTimeSpan = TimeSpan.Parse(timecodeFF1);
+                    v1firstFrameTimeCode = startTimeCode.Add(startTimeSpan);
+                }
+
+                if (timecodeLF1 != "" && timecodeLF1.Length >= 8)
+                {
+                    timecodeLF1 = timecodeLF1.Substring(0, 8);
+                    stopTimeSpan = TimeSpan.Parse(timecodeLF1);
+                    v1lastFrameTimeCode = stopTimeCode.Add(stopTimeSpan);
+                }
+
+                mediainfo1.Close();
+
+                Thread.Sleep(2000);
+
+                firstFile.MoveTo(editedPathToFirstFile);
             }
 
-            if (timecodeLF1 != "" && timecodeLF1.Length >= 8)
+            if (secondFile.Exists) 
             {
-                timecodeLF1 = timecodeLF1.Substring(0, 8);
-                stopTimeSpan = TimeSpan.Parse(timecodeLF1);
-                v1lastFrameTimeCode = stopTimeCode.Add(stopTimeSpan);
-            }
-            mediainfo1.Close();
+                MediaInfo mediainfo2 = new MediaInfo();
+                mediainfo2.Open(pathToSecondFile);
 
-            MediaInfo mediainfo2 = new MediaInfo();
-            mediainfo2.Open(Environment.destMovMpeg4TimecodeSystemTime.Location + $"\\{Environment.webcamSource.Name}-{Environment.destMovMpeg4TimecodeSystemTime.Name}.mp4");
+                string timecodeFF2 = "";
+                string timecodeLF2 = "";
+                timecodeFF2 += mediainfo2.Get(StreamKind.Other, 0, "TimeCode_FirstFrame");
+                timecodeLF2 += mediainfo2.Get(StreamKind.Other, 0, "TimeCode_LastFrame");
 
-            string timecodeFF2 = "";
-            string timecodeLF2 = "";
-            timecodeFF2 += mediainfo2.Get(StreamKind.Other, 0, "TimeCode_FirstFrame");
-            timecodeLF2 += mediainfo2.Get(StreamKind.Other, 0, "TimeCode_LastFrame");
+                if (timecodeFF2 != "" && timecodeFF2.Length >= 8)
+                {
+                    timecodeFF2 = timecodeFF2.Substring(0, 8);
+                    startTimeSpan = TimeSpan.Parse(timecodeFF2);
+                    v2firstFrameTimeCode = startTimeCode.Add(startTimeSpan);
+                }
 
-            if (timecodeFF2 != "" && timecodeFF2.Length >= 8)
-            {
-                timecodeFF2 = timecodeFF2.Substring(0, 8);
-                startTimeSpan = TimeSpan.Parse(timecodeFF2);
-                v2firstFrameTimeCode = startTimeCode.Add(startTimeSpan);
-            }
+                if (timecodeLF2 != "" && timecodeLF2.Length >= 8)
+                {
+                    timecodeLF2 = timecodeLF2.Substring(0, 8);
+                    stopTimeSpan = TimeSpan.Parse(timecodeLF2);
+                    v2lastFrameTimeCode = stopTimeCode.Add(stopTimeSpan);
+                }
 
-            if (timecodeLF2 != "" && timecodeLF2.Length >= 8)
-            {
-                timecodeLF2 = timecodeLF2.Substring(0, 8);
-                stopTimeSpan = TimeSpan.Parse(timecodeLF2);
-                v2lastFrameTimeCode = stopTimeCode.Add(stopTimeSpan);
+                mediainfo2.Close();
+
+                Thread.Sleep(2000);
+
+                secondFile.MoveTo(editedPathToSecondFile);
             }
 
             ffTimecodesDiff = Convert.ToInt32(v1firstFrameTimeCode.Subtract(v2firstFrameTimeCode).TotalSeconds);
-     
             lfTimecodesDiff = Convert.ToInt32(v1lastFrameTimeCode.Subtract(v2lastFrameTimeCode).TotalSeconds);
            
             if(ffTimecodesDiff <= 1 & ffTimecodesDiff >= -1 & lfTimecodesDiff <= 1 & lfTimecodesDiff >= -1)
             {
                 isTimecodesEqual = true;
             }
-            mediainfo2.Close();
-
+            
             await Utils.ClearAllEntities();
 
             output.WriteLine("\nFirst Source adding result: " + resultSource1Adding);
@@ -129,10 +156,10 @@ namespace DTRest.Tests
             output.WriteLine("\nSetting InSync flag to Second Channel result: " + resultInsync2Setting);
             output.WriteLine("\nStarting Sync Rec result: " + resultStartSyncrec);
             output.WriteLine("\nStoping Sync Rec result: " + resultStopRec);
-            output.WriteLine("\nTimecode of first frame for " + $"{Environment.mplink_source.Name}-{Environment.destMovMpeg4TimecodeSystemTime.Name}.mp4: " + v1firstFrameTimeCode);
-            output.WriteLine("\nTimecode of first frame for " + $"{Environment.webcamSource.Name}-{Environment.destMovMpeg4TimecodeSystemTime.Name}.mp4: " + v2firstFrameTimeCode);
-            output.WriteLine("\nTimecode of last frame for " + $"{Environment.mplink_source.Name}-{Environment.destMovMpeg4TimecodeSystemTime.Name}.mp4: " + v1lastFrameTimeCode);
-            output.WriteLine("\nTimecode of last frame for " + $"{Environment.webcamSource.Name}-{Environment.destMovMpeg4TimecodeSystemTime.Name}.mp4: " + v2lastFrameTimeCode);
+            output.WriteLine("\nTimecode of first frame for first file: " + v1firstFrameTimeCode);
+            output.WriteLine("\nTimecode of first frame for second file: " + v2firstFrameTimeCode);
+            output.WriteLine("\nTimecode of last frame for first file: " + v1lastFrameTimeCode);
+            output.WriteLine("\nTimecode of last frame for second file: " + v2lastFrameTimeCode);
             output.WriteLine("\nDifference between timecodes of first frame: " + ffTimecodesDiff);
             output.WriteLine("\nDifference between timecodes of last frame: " + lfTimecodesDiff);
 

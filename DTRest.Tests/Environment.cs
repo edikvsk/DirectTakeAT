@@ -33,6 +33,7 @@ namespace DTRest.Tests
         internal static string ComputerName = "DESKTOP-31I5KD5";
 
         internal static string dirFileToPlay = @"C:\Users\makho\Videos\DirectTake\TestVideos\PXL.mp4";
+        internal static string dirInterlacedFileToPlay = @"C:\Users\makho\Videos\DirectTake\TestVideos\MJPEG_Interlace_59.94.avi";
 
         internal static string bmd_renderer = "DeckLink 8K Pro";
 
@@ -290,8 +291,8 @@ namespace DTRest.Tests
            "format='matroska' start_timecode='auto' video::codec='dvvideo' video::dv_format='dvsd' audio::codec='mp2'"
            );
 
-        internal static PresetRequest mkvQuicksynch264Atsc { get; set; } = new(
-           "mkvQuicksynch264Atsc",
+        internal static PresetRequest mkvQ264swAtsc { get; set; } = new(
+           "mkvQ264swAtsc",
            "Local File Recording",
            "MKV (Matroska)",
            "Intel QuickSync SW H.264 Encoder",
@@ -301,6 +302,46 @@ namespace DTRest.Tests
            timecode,
            "00:00:00:00",
            "format='matroska' start_timecode='auto' video::codec='q264sw' video::qs_impl='MFX_IMPL_SOFTWARE' video::qs_version=' 0.    0' audio::codec='ac3_fixed' audio::profile='dts'"
+           );
+
+        internal static PresetRequest mkvQ265hwAac { get; set; } = new(
+           "mkvQ265hwAac",
+           "Local File Recording",
+           "MKV (Matroska)",
+           "Intel QuickSync HEVC Encoder",
+           "AAC (Advanced Audio Coding)",
+           null,
+           null,
+           timecode,
+           "00:00:00:00",
+           "format='matroska' start_timecode='auto' video::codec='q265hw' video::qs_impl='MFX_IMPL_HARDWARE(0302)' video::qs_version=' 1.   35' audio::codec='aac'"
+           );
+
+
+        internal static PresetRequest mkvH265Aac { get; set; } = new(
+           "mkvH265Aac",
+           "Local File Recording",
+           "MKV (Matroska)",
+           "NVIDIA NVEnc H.265 (HEVC) Encoder",
+           "AAC (Advanced Audio Coding)",
+           null,
+           null,
+           timecode,
+           "00:00:00:00",
+           "format='matroska' start_timecode='auto' video::codec='n265' audio::codec='aac'"
+           );
+
+        internal static PresetRequest mkvNvencH264Aac { get; set; } = new(
+           "mkvNvencH264Aac",
+           "Local File Recording",
+           "MKV (Matroska)",
+           "NVIDIA NVEnc H.264 Encoder",
+           "AAC (Advanced Audio Coding)",
+           null,
+           null,
+           timecode,
+           "00:00:00:00",
+           "format='matroska' start_timecode='auto' video::codec='n264' audio::codec='aac'"
            );
 
         internal static PresetRequest mkvCiscoh264Pcms32 { get; set; } = new(
@@ -921,9 +962,9 @@ namespace DTRest.Tests
                 "mkvDvcproAac",
                 "Do nothing",
                 null);
-
-        internal static DestinationRequest destMkvQuicksynch264Atsc { get; set; } = new(
-                "destMkvQuicksynch264Atsc",
+        
+        internal static DestinationRequest destMkvQ264swAtsc { get; set; } = new(
+                "destMkvQ264swAtsc",
                 url,
                 "Local File Recording",
                 null,
@@ -931,10 +972,49 @@ namespace DTRest.Tests
                 "{source_name}-{destination_name}",
                 false,
                 "00:00:00",
-                "mkvQuicksynch264Atsc",
+                "mkvQ264swAtsc",
+                "Do nothing",
+                null);
+        
+        internal static DestinationRequest destMkvH265Aac { get; set; } = new(
+                "destMkvH265Aac",
+                url,
+                "Local File Recording",
+                null,
+                null,
+                "{source_name}-{destination_name}",
+                false,
+                "00:00:00",
+                "mkvH265Aac",
                 "Do nothing",
                 null);
 
+        internal static DestinationRequest destMkvQ265hwAac { get; set; } = new(
+                "destMkvQ265hwAac",
+                url,
+                "Local File Recording",
+                null,
+                null,
+                "{source_name}-{destination_name}",
+                false,
+                "00:00:00",
+                "mkvQ265hwAac",
+                "Do nothing",
+                null);
+
+        internal static DestinationRequest destMkvNvencH264Aac { get; set; } = new(
+                "destMkvNvencH264Aac",
+                url,
+                "Local File Recording",
+                null,
+                null,
+                "{source_name}-{destination_name}",
+                false,
+                "00:00:00",
+                "mkvNvencH264Aac",
+                "Do nothing",
+                null);
+        
         internal static DestinationRequest destMkvCiscoh264Pcms32 { get; set; } = new(
                 "destMkvCiscoh264Pcms32",
                 url,
@@ -1032,14 +1112,13 @@ namespace DTRest.Tests
 
         internal static ConversionSettings conversionDeinterlaceF1 { get; set; } = new(
                 true,
-                "Original",
+                "HD720",
                 "DeinterlaceF1",
-                "60",
+                "50",
                 "48000",
                 "8",
                 "32"
             );
-
 
         internal static ConversionSettings conversionDeinterlaceF2 { get; set; } = new(
                 true,

@@ -494,22 +494,75 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirInterlacedFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
             // Act
-            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.bmdSource);
-            string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mkvDvcproAac);
-            string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destMkvDvcproAac);
-            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.bmdSource.Name);
-            string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destMkvDvcproAac.Name);
+            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+            string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mkvNvencH264Aac);
+            string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destMkvNvencH264Aac);
+            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
+            string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destMkvNvencH264Aac.Name);
             string resultSetConversion = await RestApiMethods.SetConversionSettings(Environment.conversionDeinterlaceF1);
             string resultStartRec = await RestApiMethods.StartRecord(0);
+
+            DateTime dateTime = DateTime.Now;
+            string date = dateTime.ToString("dd.MM.yyyy_HH.mm.ss");
+
             Thread.Sleep(10000);
             string resultStopRec = await RestApiMethods.StopRecord(0);
+
+            Thread.Sleep(3000);
+
+            string pathToFile = Environment.destMkvNvencH264Aac.Location + $"\\{Environment.mplink_source.Name}-{Environment.destMkvNvencH264Aac.Name}.mkv";
+            string editedPathToFile = Environment.destMkvNvencH264Aac.Location + $"\\ScenarioRecordingwithConversion_bmdRecConvDeinterlaceF1_{date}_{Environment.mplink_source.Name}-{Environment.destMkvNvencH264Aac.Name}.mkv";
+
+            string scanType = "";
+            string height = "";
+            string width = "";
+
+            bool isParametersCorrect = false;
+
+            FileInfo file = new FileInfo(pathToFile);
+            if (file.Exists)
+            {
+                MediaInfo mediaInfo = new MediaInfo();
+                mediaInfo.Open(pathToFile);
+
+                scanType += mediaInfo.Get(StreamKind.Video, 0, "ScanType");
+                height += mediaInfo.Get(StreamKind.Video, 0, "Height");
+                width += mediaInfo.Get(StreamKind.Video, 0, "Width");
+
+                if (scanType == "Progressive" & height == "720" & width == "1280")
+                {
+                    isParametersCorrect = true;
+                }
+
+                mediaInfo.Close();
+
+                file.MoveTo(editedPathToFile);
+            }
+
+            output.WriteLine("\nExpected Scan Type is Progressive. Actual Scan Type: " + scanType);
+            output.WriteLine("\nExpected height is 720. Actual height: " + height);
+            output.WriteLine("\nExpected width is 1280. Actual width: " + width);
 
             await Utils.ClearAllEntities();
 
             //Assert
-            Assert.Equal("OK", resultStopRec);
-        }
+            Assert.True(isParametersCorrect); 
+        
+    }
 
         [Fact, TestPriority(17)]
         public async void bmdRecConvDeinterlaceF2()
@@ -521,22 +574,73 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirInterlacedFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
             // Act
-            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.bmdSource);
-            string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mkvQuicksynch264Atsc);
-            string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destMkvQuicksynch264Atsc);
-            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.bmdSource.Name);
-            string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destMkvQuicksynch264Atsc.Name);
+            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.mplink_source); // bmdSource
+            string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mkvQ264swAtsc);
+            string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destMkvQ264swAtsc);
+            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name); // bmdSource
+            string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destMkvQ264swAtsc.Name);
             string resultSetConversion = await RestApiMethods.SetConversionSettings(Environment.conversionDeinterlaceF2);
             string resultStartRec = await RestApiMethods.StartRecord(0);
+
+            DateTime dateTime = DateTime.Now;
+            string date = dateTime.ToString("dd.MM.yyyy_HH.mm.ss");
+
             Thread.Sleep(10000);
             string resultStopRec = await RestApiMethods.StopRecord(0);
+
+            Thread.Sleep(3000);
+
+            string pathToFile = Environment.destMkvQ264swAtsc.Location + $"\\{Environment.mplink_source.Name}-{Environment.destMkvQ264swAtsc.Name}.mkv";
+            string editedPathToFile = Environment.destMkvQ264swAtsc.Location + $"\\ScenarioRecordingwithConversion_bmdRecConvDeinterlaceF2_{date}_{Environment.mplink_source.Name}-{Environment.destMkvQ264swAtsc.Name}.mkv";
+
+            string scanType = "";
+            string height = "";
+            string width = "";
+
+            bool isParametersCorrect = false;
+
+            FileInfo file = new FileInfo(pathToFile);
+            if (file.Exists)
+            {
+                MediaInfo mediaInfo = new MediaInfo();
+                mediaInfo.Open(pathToFile);
+
+                scanType += mediaInfo.Get(StreamKind.Video, 0, "ScanType");
+                height += mediaInfo.Get(StreamKind.Video, 0, "Height");
+                width += mediaInfo.Get(StreamKind.Video, 0, "Width");
+
+                if (scanType == "Progressive" & height == "720" & width == "1280")
+                {
+                    isParametersCorrect = true;
+                }
+
+                mediaInfo.Close();
+
+                file.MoveTo(editedPathToFile);
+            }
+
+            output.WriteLine("\nExpected Scan Type is Progressive. Actual Scan Type: " + scanType);
+            output.WriteLine("\nExpected height is 720. Actual height: " + height);
+            output.WriteLine("\nExpected width is 1280. Actual width: " + width);
 
             await Utils.ClearAllEntities();
 
             //Assert
-            Assert.Equal("OK", resultStopRec);
+            Assert.True(isParametersCorrect);
         }
-
     }
 }
