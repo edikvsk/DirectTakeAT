@@ -40,13 +40,18 @@ namespace DTRest.Tests
             string setDest = await RestApiMethods.SetDestToChannel(0, Environment.destMxfmpeg2UseEmbeddedTimecode.Name);
             string startRec = await RestApiMethods.StartRecord(0);
             DateTime startTime = DateTime.Now;
+
+            DateTime dateTime = DateTime.Now;
+            string date = dateTime.ToString("dd.MM.yyyy_HH.mm.ss");
+
             Thread.Sleep(10000);
             string stopRec = await RestApiMethods.StopRecord(0);
             DateTime stopTime = DateTime.Now;
 
             Thread.Sleep(5000);
 
-            string path = Environment.destMxfmpeg2UseEmbeddedTimecode.Location + $"\\{Environment.webcamSource.Name}-{Environment.destMxfmpeg2UseEmbeddedTimecode.Name}.mxf";
+            string pathToFile = Environment.destMxfmpeg2UseEmbeddedTimecode.Location + $"\\{Environment.webcamSource.Name}-{Environment.destMxfmpeg2UseEmbeddedTimecode.Name}.mxf";
+            string editedPathToFile = Environment.destMxfmpeg2UseEmbeddedTimecode.Location + $"\\recUseEmbeddedTimecode_{date}_{Environment.webcamSource.Name}_{Environment.destMxfmpeg2UseEmbeddedTimecode.Name}.mxf";
             string timecodeFF = "";
             string timecodeLF = "";
 
@@ -61,12 +66,12 @@ namespace DTRest.Tests
 
             bool isTimecodesEqual = false;
 
-            FileInfo fileInfo = new FileInfo(path);
+            FileInfo fileInfo = new FileInfo(pathToFile);
 
             if (fileInfo.Exists)
             {
                 MediaInfo mediainfo = new MediaInfo();
-                mediainfo.Open(path);
+                mediainfo.Open(pathToFile);
 
                 timecodeFF += mediainfo.Get(StreamKind.Other, 0, "TimeCode_FirstFrame");
                 timecodeLF += mediainfo.Get(StreamKind.Other, 0, "TimeCode_LastFrame");
@@ -95,6 +100,8 @@ namespace DTRest.Tests
                 }
 
                 mediainfo.Close();
+
+                fileInfo.MoveTo(editedPathToFile);
             }
             else
             {
@@ -138,6 +145,10 @@ namespace DTRest.Tests
             string setSource = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name); //Environment.bmd8kProSource.Name
             string setDest = await RestApiMethods.SetDestToChannel(0, Environment.destMovMpeg4TimecodeSystemTime.Name);//Environment.destMp4HevcTimecodeSystemTime.Name
             string startRec = await RestApiMethods.StartRecord(0);
+
+            DateTime dateTime = DateTime.Now;
+            string date = dateTime.ToString("dd.MM.yyyy_HH.mm.ss");
+
             DateTime startTime = DateTime.Now;
             Thread.Sleep(10000);
             string stopRec = await RestApiMethods.StopRecord(0);
@@ -145,7 +156,8 @@ namespace DTRest.Tests
 
             Thread.Sleep(2000);
 
-            string path = Environment.destMovMpeg4TimecodeSystemTime.Location + $"\\{Environment.mplink_source.Name}-{Environment.destMovMpeg4TimecodeSystemTime.Name}.mov";
+            string pathToFile = Environment.destMovMpeg4TimecodeSystemTime.Location + $"\\{Environment.mplink_source.Name}-{Environment.destMovMpeg4TimecodeSystemTime.Name}.mov";
+            string editedPathToFile = Environment.destMovMpeg4TimecodeSystemTime.Location + $"\\recTimecodeUseSystemTime_{date}_{Environment.mplink_source.Name}_{Environment.destMovMpeg4TimecodeSystemTime.Name}.mov";
             string timecodeFF = "";
             string timecodeLF = "";
 
@@ -160,12 +172,12 @@ namespace DTRest.Tests
 
             bool isTimecodesEqual = false;
 
-            FileInfo fileInfo = new FileInfo(path);
+            FileInfo fileInfo = new FileInfo(pathToFile);
             
             if (fileInfo.Exists)
             {
                 MediaInfo mediainfo = new MediaInfo();
-                mediainfo.Open(path);
+                mediainfo.Open(pathToFile);
 
                 timecodeFF += mediainfo.Get(StreamKind.Other, 0, "TimeCode_FirstFrame");
                 timecodeLF += mediainfo.Get(StreamKind.Other, 0, "TimeCode_LastFrame");
@@ -194,6 +206,8 @@ namespace DTRest.Tests
                 }
 
                 mediainfo.Close();
+
+                fileInfo.MoveTo(editedPathToFile);
             }
             else
             {
@@ -237,6 +251,9 @@ namespace DTRest.Tests
             string setDest = await RestApiMethods.SetDestToChannel(0, Environment.destMovCiscoTimecodeManual.Name);
             string startRec = await RestApiMethods.StartRecord(0);
 
+            DateTime dateTime = DateTime.Now;
+            string date = dateTime.ToString("dd.MM.yyyy_HH.mm.ss");
+
             int rec_duration = 15000;
             int duration = rec_duration / 1000;
             Thread.Sleep(rec_duration);
@@ -245,7 +262,8 @@ namespace DTRest.Tests
 
             Thread.Sleep(3000);
 
-            string path = Environment.destMovCiscoTimecodeManual.Location + $"\\{Environment.mplink_source.Name}-{Environment.destMovCiscoTimecodeManual.Name}.mov";
+            string pathToFile = Environment.destMovCiscoTimecodeManual.Location + $"\\{Environment.mplink_source.Name}-{Environment.destMovCiscoTimecodeManual.Name}.mov";
+            string editedPathToFile = Environment.destMovCiscoTimecodeManual.Location + $"\\recManualTimeCode_{date}_{Environment.mplink_source.Name}_{Environment.destMovCiscoTimecodeManual.Name}.mov";
 
             string timecodeFF = "";
             string timecodeLF = "";
@@ -258,12 +276,12 @@ namespace DTRest.Tests
 
             bool isTimecodeEqualManual = false;
 
-            FileInfo fileInfo = new FileInfo(path);
+            FileInfo fileInfo = new FileInfo(pathToFile);
 
             if (fileInfo.Exists)
             {
                 MediaInfo mediainfo = new MediaInfo();
-                mediainfo.Open(path);
+                mediainfo.Open(pathToFile);
 
                 timecodeFF += mediainfo.Get(StreamKind.Other, 0, "TimeCode_FirstFrame");
                 timecodeLF += mediainfo.Get(StreamKind.Other, 0, "TimeCode_LastFrame");
@@ -287,6 +305,8 @@ namespace DTRest.Tests
                     isTimecodeEqualManual = true;
                 }
                 mediainfo.Close();
+
+                fileInfo.MoveTo(editedPathToFile);
             }
             else
             {
@@ -330,6 +350,9 @@ namespace DTRest.Tests
             string setDest = await RestApiMethods.SetDestToChannel(0, Environment.destMp4CiscoTimecodeDisable.Name);
             string startRec = await RestApiMethods.StartRecord(0);
 
+            DateTime dateTime = DateTime.Now;
+            string date = dateTime.ToString("dd.MM.yyyy_HH.mm.ss");
+
             int rec_duration = 15000;
             Thread.Sleep(rec_duration);
 
@@ -337,18 +360,19 @@ namespace DTRest.Tests
 
             Thread.Sleep(5000);
 
-            string path = Environment.destMp4CiscoTimecodeDisable.Location + $"\\{Environment.mplink_source.Name}-{Environment.destMp4CiscoTimecodeDisable.Name}.mp4";
-            
+            string pathToFile = Environment.destMp4CiscoTimecodeDisable.Location + $"\\{Environment.mplink_source.Name}-{Environment.destMp4CiscoTimecodeDisable.Name}.mp4";
+            string editedPathToFile = Environment.destMp4CiscoTimecodeDisable.Location + $"\\recDisableTimeCode_{date}_{Environment.mplink_source.Name}_{Environment.destMp4CiscoTimecodeDisable.Name}.mp4";
+
             string timecodeFF = "";
             string timecodeLF = "";
             bool isTimecodesDisabled = false;
 
-            FileInfo fileInfo = new FileInfo(path);
+            FileInfo fileInfo = new FileInfo(pathToFile);
 
             if (fileInfo.Exists)
             {
                 MediaInfo mediainfo = new MediaInfo();
-                mediainfo.Open(path);
+                mediainfo.Open(pathToFile);
                 
                 timecodeFF += mediainfo.Get(StreamKind.Other, 0, "TimeCode_FirstFrame");
                 timecodeLF += mediainfo.Get(StreamKind.Other, 0, "TimeCode_LastFrame");
@@ -358,6 +382,8 @@ namespace DTRest.Tests
                     isTimecodesDisabled = true;
                 }
                 mediainfo.Close();
+
+                fileInfo.MoveTo(editedPathToFile);
             }
             else
             {

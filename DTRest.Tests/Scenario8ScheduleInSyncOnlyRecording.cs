@@ -51,16 +51,20 @@ namespace DTRest.Tests
 
             string pathToFile = Environment.destinationMp4H265Aac.Location + $"\\{Environment.bmdSource.Name}-{Environment.destinationMp4H265Aac.Name}.mp4";
             string editedPathToFile = Environment.destinationMp4H265Aac.Location + $"\\Scenario8ScheduleSyncOnlyRecording_{date}_{Environment.bmdSource.Name}_{Environment.destinationMp4H265Aac.Name}.mp4";
+            string pathToFile2 = Environment.destinationMp4H265Aac.Location + $"\\{Environment.mplink_source.Name}-{Environment.destinationMp4H265Aac.Name}.mp4";
+            string editedPathToFile2 = Environment.destinationMp4H265Aac.Location + $"\\Scenario8ScheduleSyncOnlyRecording_{date}_{Environment.mplink_source.Name}_{Environment.destinationMp4H265Aac.Name}.mp4";
 
             string format = "";
             string videoCodec = "";
             string audioCodec = "";
 
             FileInfo file = new FileInfo(pathToFile);
+            FileInfo file2 = new FileInfo(pathToFile2);
             if (file.Exists)
             {
                 MediaInfo mediainfo = new MediaInfo();
                 mediainfo.Open(pathToFile);
+                mediainfo.Open(pathToFile2);
 
                 format += mediainfo.Get(StreamKind.General, 0, "Format");
                 videoCodec += mediainfo.Get(StreamKind.Video, 0, "Format");
@@ -75,6 +79,7 @@ namespace DTRest.Tests
                 Thread.Sleep(2000);
 
                 file.MoveTo(editedPathToFile);
+                file2.MoveTo(editedPathToFile2);
             }
 
             await Utils.ClearAllEntities();
