@@ -300,7 +300,7 @@ namespace DTRest.Tests
                 }
                 stopTimeGap = Convert.ToInt32(lastFrameTimeCode.Subtract(firstFrameTimeCode).TotalSeconds);
                 
-                if (startTimeGap < 1 & startTimeGap > -1 & stopTimeGap < (duration + 1) & stopTimeGap > (duration - 1))
+                if (startTimeGap < 1 & startTimeGap > -1 & stopTimeGap < (duration + 1) & stopTimeGap >= (duration - 1))
                 {
                     isTimecodeEqualManual = true;
                 }

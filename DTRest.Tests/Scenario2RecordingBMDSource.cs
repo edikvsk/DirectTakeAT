@@ -104,9 +104,9 @@ namespace DTRest.Tests
             string pathToFile = Environment.destinationMxfMpeg2PCM16.Location + $"\\{Environment.bmdSource.Name}-{Environment.destinationMxfMpeg2PCM16.Name}.mxf";
             string editedPathToFile = Environment.destinationMxfMpeg2PCM16.Location + $"\\Scenario2RecordingBMDSource_{date}_{Environment.bmdSource.Name}-{Environment.destinationMxfMpeg2PCM16.Name}.mxf";
 
-                string format = "";
-                string videoCodec = "";
-                string audioCodec = "";
+            string format = "";
+            string videoCodec = "";
+            string audioCodec = "";
 
             FileInfo file = new FileInfo(pathToFile);
             if (file.Exists)

@@ -179,8 +179,6 @@ namespace DTRest.Tests
             string height = "";
             string width = "";
 
-            bool isParametersCorrect = false;
-
             FileInfo file = new FileInfo(pathToFile);
             if (file.Exists)
             {

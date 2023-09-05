@@ -10,21 +10,21 @@ namespace DTRest
     public class Environment
     {
         //internal static string urlSaveImage = "C:\\Users\\qaServer\\Videos\\DirectTake\\SavedPictures\\image.png";
-        //internal static string urlSaveImage = @"C:\Users\makho\Videos\DirectTake\SavedPictures\image.png";
-        //internal static string urlSaveFile = "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles";
-        //internal static string urlCopyFileTo = "C:\\Users\\qaServer\\Videos\\DirectTake\\Copy";
+        internal static string urlSaveImage = @"C:\Users\makho\Videos\DirectTake\SavedPictures\image.png";
+        internal static string urlSaveFile = "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles";
+        internal static string urlCopyFileTo = "C:\\Users\\qaServer\\Videos\\DirectTake\\Copy";
         //internal static string url = "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles";
-        //internal static string url = "C:\\Users\\makho\\Videos\\DirectTake";
-        //internal static string urlSaveProject = "C:\\Users\\makho\\Desktop\\Direct Take\\Projects\\dtproject.dtproj";
-        //internal static string dirLogs = "C:\\Users\\makho\\AppData\\Roaming\\DT_logs";
+        internal static string url = "C:\\Users\\makho\\Videos\\DirectTake";
+        internal static string urlSaveProject = "C:\\Users\\makho\\Desktop\\Direct Take\\Projects\\dtproject.dtproj";
+        internal static string dirLogs = "C:\\Users\\makho\\AppData\\Roaming\\DT_logs";
 
         //for edik machine
-        internal static string urlSaveImage = "D:\\DirectTake\\SavedPictures\\image.png";
+        /*internal static string urlSaveImage = "D:\\DirectTake\\SavedPictures\\image.png";
         internal static string urlSaveFile = "D:\\DirectTake\\RecordedFiles";
         internal static string urlCopyFileTo = "D:\\DirectTake\\Copy";
         internal static string url = "D:\\DirectTake";
         internal static string urlSaveProject = "D:\\DirectTake\\Projects\\dtproject.dtproj";
-        internal static string dirLogs = "D:\\DirectTake\\DT_logs";
+        internal static string dirLogs = "D:\\DirectTake\\DT_logs";*/
 
 
 
