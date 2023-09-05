@@ -753,39 +753,52 @@ namespace DTRest.Tests
 
             Thread.Sleep(3000);
 
-            string pathToFile = Environment.destination.Location + $"\\{Environment.mplink_source.Name}-{Environment.destination.Name}.asf";
-            string editedPathToFile = Environment.destination.Location + $"\\StartSynchronousRecording_{date}_{Environment.mplink_source.Name}_{Environment.destination.Name}.asf";
-            string pathToFile2 = Environment.destination.Location + $"\\{Environment.webcamSource.Name}-{Environment.destination.Name}.asf";
-            string editedPathToFile2 = Environment.destination.Location + $"\\StartSynchronousRecording_{date}_{Environment.webcamSource.Name}_{Environment.destination.Name}.asf";
+            string pathToFirstFile = Environment.destination.Location + $"\\{Environment.mplink_source.Name}-{Environment.destination.Name}.asf";
+            string editedPathToFirstFile = Environment.destination.Location + $"\\StartSynchronousRecording_{date}_{Environment.mplink_source.Name}_{Environment.destination.Name}.asf";
+            string pathToSecondFile = Environment.destination.Location + $"\\{Environment.webcamSource.Name}-{Environment.destination.Name}.asf";
+            string editedPathToSecondFile = Environment.destination.Location + $"\\StartSynchronousRecording_{date}_{Environment.webcamSource.Name}_{Environment.destination.Name}.asf";
 
-            string format = "";
-            string videoCodec = "";
-            string audioCodec = "";
+            string formatFirstFile = "";
+            string videoCodecFirstFile = "";
+            string audioCodecFirstFile = "";
+            string formatSecondFile = "";
+            string videoCodecSecondFile = "";
+            string audioCodecSecondFile = "";
 
-            FileInfo file = new FileInfo(pathToFile);
-            FileInfo file2 = new FileInfo(pathToFile2);
-            if (file.Exists && file2.Exists)
+            FileInfo firstFile = new FileInfo(pathToFirstFile);
+            FileInfo secondFile = new FileInfo(pathToSecondFile);
+
+            if (firstFile.Exists && secondFile.Exists)
             {
-                MediaInfo mediainfo = new MediaInfo();
-                mediainfo.Open(pathToFile);
-                mediainfo.Open(pathToFile2);
+                MediaInfo mediainfo1 = new MediaInfo();
+                MediaInfo mediainfo2 = new MediaInfo();
 
-                format += mediainfo.Get(StreamKind.General, 0, "Format");
-                videoCodec += mediainfo.Get(StreamKind.Video, 0, "Format");
-                audioCodec += mediainfo.Get(StreamKind.Audio, 0, "Format");
+                mediainfo1.Open(pathToFirstFile);
 
-                if (format == "Windows Media" & videoCodec == "AVC" & audioCodec.Contains("MPEG Audio"))
+                formatFirstFile += mediainfo1.Get(StreamKind.General, 0, "Format");
+                videoCodecFirstFile += mediainfo1.Get(StreamKind.Video, 0, "Format");
+                audioCodecFirstFile += mediainfo1.Get(StreamKind.Audio, 0, "Format");
+
+                mediainfo2.Open(pathToSecondFile);
+
+                formatSecondFile += mediainfo2.Get(StreamKind.General, 0, "Format");
+                videoCodecSecondFile += mediainfo2.Get(StreamKind.Video, 0, "Format");
+                audioCodecSecondFile += mediainfo2.Get(StreamKind.Audio, 0, "Format");
+
+                if (formatFirstFile == "Windows Media" & videoCodecFirstFile == "AVC" & audioCodecFirstFile.Contains("MPEG Audio") &
+                    formatSecondFile == "Windows Media" & videoCodecSecondFile == "AVC" & audioCodecSecondFile.Contains("MPEG Audio"))
                 {
                     isParametersCorrect = true;
-                }
-                mediainfo.Close();
+                } 
+
+                mediainfo1.Close();
+                mediainfo2.Close();
 
                 Thread.Sleep(2000);
 
-                file.MoveTo(editedPathToFile);
-                file2.MoveTo(editedPathToFile2);
-            }
-
+                firstFile.MoveTo(editedPathToFirstFile);
+                secondFile.MoveTo(editedPathToSecondFile);
+            }         
 
             await Utils.ClearAllEntities();
 
@@ -803,9 +816,12 @@ namespace DTRest.Tests
             output.WriteLine("\nStoping sync recording result: " + stopSyncRec);
             output.WriteLine("\nDisabling <in sync> flag to first channel result: " + disableInSyncFirstCh);
             output.WriteLine("\nDisabling <in sync> flag to second channel result: " + disableInSyncSecondCh);
-            output.WriteLine("\nExpected format: Windows Media. Actual format: " + format);
-            output.WriteLine("\nExpected video codec: AVC. Actual video codec: " + videoCodec);
-            output.WriteLine("\nExpected audio codec: MPEG Audio. Actual audio codec: " + audioCodec);
+            output.WriteLine("\nExpected format of first file: Windows Media. Actual format: " + formatFirstFile);
+            output.WriteLine("\nExpected video codec of first file: AVC. Actual video codec: " + videoCodecFirstFile);
+            output.WriteLine("\nExpected audio codec of first file: MPEG Audio. Actual audio codec: " + audioCodecFirstFile);
+            output.WriteLine("\nExpected format of second file: Windows Media. Actual format: " + formatSecondFile);
+            output.WriteLine("\nExpected video codec of second file: AVC. Actual video codec: " + videoCodecSecondFile);
+            output.WriteLine("\nExpected audio codec of second file: MPEG Audio. Actual audio codec: " + audioCodecSecondFile);
 
 
             //Assert
@@ -863,37 +879,51 @@ namespace DTRest.Tests
 
             Thread.Sleep(3000);
 
-            string pathToFile = Environment.destination.Location + $"\\{Environment.mplink_source.Name}-{Environment.destination.Name}.asf";
-            string editedPathToFile = Environment.destination.Location + $"\\PauseSynchronousRecording_{date}_{Environment.mplink_source.Name}_{Environment.destination.Name}.asf";
-            string pathToFile2 = Environment.destination.Location + $"\\{Environment.webcamSource.Name}-{Environment.destination.Name}.asf";
-            string editedPathToFile2 = Environment.destination.Location + $"\\PauseSynchronousRecording_{date}_{Environment.webcamSource.Name}_{Environment.destination.Name}.asf";
+            string pathToFirstFile = Environment.destination.Location + $"\\{Environment.mplink_source.Name}-{Environment.destination.Name}.asf";
+            string editedPathToFirstFile = Environment.destination.Location + $"\\StartSynchronousRecording_{date}_{Environment.mplink_source.Name}_{Environment.destination.Name}.asf";
+            string pathToSecondFile = Environment.destination.Location + $"\\{Environment.webcamSource.Name}-{Environment.destination.Name}.asf";
+            string editedPathToSecondFile = Environment.destination.Location + $"\\StartSynchronousRecording_{date}_{Environment.webcamSource.Name}_{Environment.destination.Name}.asf";
 
-            string format = "";
-            string videoCodec = "";
-            string audioCodec = "";
+            string formatFirstFile = "";
+            string videoCodecFirstFile = "";
+            string audioCodecFirstFile = "";
+            string formatSecondFile = "";
+            string videoCodecSecondFile = "";
+            string audioCodecSecondFile = "";
 
-            FileInfo file = new FileInfo(pathToFile);
-            FileInfo file2 = new FileInfo(pathToFile2);
-            if (file.Exists && file2.Exists)
+            FileInfo firstFile = new FileInfo(pathToFirstFile);
+            FileInfo secondFile = new FileInfo(pathToSecondFile);
+
+            if (firstFile.Exists && secondFile.Exists)
             {
-                MediaInfo mediainfo = new MediaInfo();
-                mediainfo.Open(pathToFile);
-                mediainfo.Open(pathToFile2);
+                MediaInfo mediainfo1 = new MediaInfo();
+                MediaInfo mediainfo2 = new MediaInfo();
 
-                format += mediainfo.Get(StreamKind.General, 0, "Format");
-                videoCodec += mediainfo.Get(StreamKind.Video, 0, "Format");
-                audioCodec += mediainfo.Get(StreamKind.Audio, 0, "Format");
+                mediainfo1.Open(pathToFirstFile);
 
-                if (format == "Windows Media" & videoCodec == "AVC" & audioCodec.Contains("MPEG Audio"))
+                formatFirstFile += mediainfo1.Get(StreamKind.General, 0, "Format");
+                videoCodecFirstFile += mediainfo1.Get(StreamKind.Video, 0, "Format");
+                audioCodecFirstFile += mediainfo1.Get(StreamKind.Audio, 0, "Format");
+
+                mediainfo2.Open(pathToSecondFile);
+
+                formatSecondFile += mediainfo2.Get(StreamKind.General, 0, "Format");
+                videoCodecSecondFile += mediainfo2.Get(StreamKind.Video, 0, "Format");
+                audioCodecSecondFile += mediainfo2.Get(StreamKind.Audio, 0, "Format");
+
+                if (formatFirstFile == "Windows Media" & videoCodecFirstFile == "AVC" & audioCodecFirstFile.Contains("MPEG Audio") &
+                    formatSecondFile == "Windows Media" & videoCodecSecondFile == "AVC" & audioCodecSecondFile.Contains("MPEG Audio"))
                 {
                     isParametersCorrect = true;
                 }
-                mediainfo.Close();
+
+                mediainfo1.Close();
+                mediainfo2.Close();
 
                 Thread.Sleep(2000);
 
-                file.MoveTo(editedPathToFile);
-                file2.MoveTo(editedPathToFile2);
+                firstFile.MoveTo(editedPathToFirstFile);
+                secondFile.MoveTo(editedPathToSecondFile);
             }
 
             await Utils.ClearAllEntities();
@@ -913,9 +943,12 @@ namespace DTRest.Tests
             output.WriteLine("\nStoping sync recording result: " + stopSyncRec);
             output.WriteLine("\nDisabling <in sync> flag to first channel result: " + disableInSyncFirstCh);
             output.WriteLine("\nDisabling <in sync> flag to second channel result: " + disableInSyncSecondCh);
-            output.WriteLine("\nExpected format: Windows Media. Actual format: " + format);
-            output.WriteLine("\nExpected video codec: AVC. Actual video codec: " + videoCodec);
-            output.WriteLine("\nExpected audio codec: MPEG Audio. Actual audio codec: " + audioCodec);
+            output.WriteLine("\nExpected format of first file: Windows Media. Actual format: " + formatFirstFile);
+            output.WriteLine("\nExpected video codec of first file: AVC. Actual video codec: " + videoCodecFirstFile);
+            output.WriteLine("\nExpected audio codec of first file: MPEG Audio. Actual audio codec: " + audioCodecFirstFile);
+            output.WriteLine("\nExpected format of second file: Windows Media. Actual format: " + formatSecondFile);
+            output.WriteLine("\nExpected video codec of second file: AVC. Actual video codec: " + videoCodecSecondFile);
+            output.WriteLine("\nExpected audio codec of second file: MPEG Audio. Actual audio codec: " + audioCodecSecondFile);
 
             //Assert
             Assert.True(isParametersCorrect);
@@ -970,37 +1003,51 @@ namespace DTRest.Tests
 
             Thread.Sleep(3000);
 
-            string pathToFile = Environment.destination.Location + $"\\{Environment.mplink_source.Name}-{Environment.destination.Name}.asf";
-            string editedPathToFile = Environment.destination.Location + $"\\StopSynchronousRecording_{date}_{Environment.mplink_source.Name}_{Environment.destination.Name}.asf";
-            string pathToFile2 = Environment.destination.Location + $"\\{Environment.webcamSource.Name}-{Environment.destination.Name}.asf";
-            string editedPathToFile2 = Environment.destination.Location + $"\\StopSynchronousRecording_{date}_{Environment.webcamSource.Name}_{Environment.destination.Name}.asf";
+            string pathToFirstFile = Environment.destination.Location + $"\\{Environment.mplink_source.Name}-{Environment.destination.Name}.asf";
+            string editedPathToFirstFile = Environment.destination.Location + $"\\StartSynchronousRecording_{date}_{Environment.mplink_source.Name}_{Environment.destination.Name}.asf";
+            string pathToSecondFile = Environment.destination.Location + $"\\{Environment.webcamSource.Name}-{Environment.destination.Name}.asf";
+            string editedPathToSecondFile = Environment.destination.Location + $"\\StartSynchronousRecording_{date}_{Environment.webcamSource.Name}_{Environment.destination.Name}.asf";
 
-            string format = "";
-            string videoCodec = "";
-            string audioCodec = "";
+            string formatFirstFile = "";
+            string videoCodecFirstFile = "";
+            string audioCodecFirstFile = "";
+            string formatSecondFile = "";
+            string videoCodecSecondFile = "";
+            string audioCodecSecondFile = "";
 
-            FileInfo file = new FileInfo(pathToFile);
-            FileInfo file2 = new FileInfo(pathToFile2);
-            if (file.Exists && file2.Exists)
+            FileInfo firstFile = new FileInfo(pathToFirstFile);
+            FileInfo secondFile = new FileInfo(pathToSecondFile);
+
+            if (firstFile.Exists && secondFile.Exists)
             {
-                MediaInfo mediainfo = new MediaInfo();
-                mediainfo.Open(pathToFile);
-                mediainfo.Open(pathToFile2);
+                MediaInfo mediainfo1 = new MediaInfo();
+                MediaInfo mediainfo2 = new MediaInfo();
 
-                format += mediainfo.Get(StreamKind.General, 0, "Format");
-                videoCodec += mediainfo.Get(StreamKind.Video, 0, "Format");
-                audioCodec += mediainfo.Get(StreamKind.Audio, 0, "Format");
+                mediainfo1.Open(pathToFirstFile);
 
-                if (format == "Windows Media" & videoCodec == "AVC" & audioCodec.Contains("MPEG Audio"))
+                formatFirstFile += mediainfo1.Get(StreamKind.General, 0, "Format");
+                videoCodecFirstFile += mediainfo1.Get(StreamKind.Video, 0, "Format");
+                audioCodecFirstFile += mediainfo1.Get(StreamKind.Audio, 0, "Format");
+
+                mediainfo2.Open(pathToSecondFile);
+
+                formatSecondFile += mediainfo2.Get(StreamKind.General, 0, "Format");
+                videoCodecSecondFile += mediainfo2.Get(StreamKind.Video, 0, "Format");
+                audioCodecSecondFile += mediainfo2.Get(StreamKind.Audio, 0, "Format");
+
+                if (formatFirstFile == "Windows Media" & videoCodecFirstFile == "AVC" & audioCodecFirstFile.Contains("MPEG Audio") &
+                    formatSecondFile == "Windows Media" & videoCodecSecondFile == "AVC" & audioCodecSecondFile.Contains("MPEG Audio"))
                 {
                     isParametersCorrect = true;
                 }
-                mediainfo.Close();
+
+                mediainfo1.Close();
+                mediainfo2.Close();
 
                 Thread.Sleep(2000);
 
-                file.MoveTo(editedPathToFile);
-                file2.MoveTo(editedPathToFile2);
+                firstFile.MoveTo(editedPathToFirstFile);
+                secondFile.MoveTo(editedPathToSecondFile);
             }
 
             await Utils.ClearAllEntities();
@@ -1019,9 +1066,12 @@ namespace DTRest.Tests
             output.WriteLine("\nStoping sync recording result: " + stopSyncRec);
             output.WriteLine("\nDisabling <in sync> flag to first channel result: " + disableInSyncFirstCh);
             output.WriteLine("\nDisabling <in sync> flag to second channel result: " + disableInSyncSecondCh);
-            output.WriteLine("\nExpected format: Windows Media. Actual format: " + format);
-            output.WriteLine("\nExpected video codec: AVC. Actual video codec: " + videoCodec);
-            output.WriteLine("\nExpected audio codec: MPEG Audio. Actual audio codec: " + audioCodec);
+            output.WriteLine("\nExpected format of first file: Windows Media. Actual format: " + formatFirstFile);
+            output.WriteLine("\nExpected video codec of first file: AVC. Actual video codec: " + videoCodecFirstFile);
+            output.WriteLine("\nExpected audio codec of first file: MPEG Audio. Actual audio codec: " + audioCodecFirstFile);
+            output.WriteLine("\nExpected format of second file: Windows Media. Actual format: " + formatSecondFile);
+            output.WriteLine("\nExpected video codec of second file: AVC. Actual video codec: " + videoCodecSecondFile);
+            output.WriteLine("\nExpected audio codec of second file: MPEG Audio. Actual audio codec: " + audioCodecSecondFile);
 
             //Assert
             Assert.True(isParametersCorrect);
@@ -1064,7 +1114,7 @@ namespace DTRest.Tests
             bool isTypeEqual = false;
             try
             {
-                List<ChannelState>? channels = JsonSerializer.Deserialize<List<ChannelState>>(resultGettingChannels);
+                List<ChannelRequest>? channels = JsonSerializer.Deserialize<List<ChannelRequest>>(resultGettingChannels);
                 isTypeEqual = true;;
                 output.WriteLine($"\nResponse:" + resultGettingChannels);
             }
@@ -1118,9 +1168,12 @@ namespace DTRest.Tests
 
             try
             {
-                ChannelState? channels = JsonSerializer.Deserialize<ChannelState>(resultGettingChannel);
-                isEqual = true;
+                ChannelRequest? channels = JsonSerializer.Deserialize<ChannelRequest>(resultGettingChannel);
                 output.WriteLine($"\nResponse: " + resultGettingChannel);
+                if (channels.SourceName.Contains(Environment.mplink_source.Name))
+                {
+                    isEqual = true;
+                }
             }
 
             catch (Exception e)
@@ -1128,8 +1181,9 @@ namespace DTRest.Tests
                 output.WriteLine($"{e.Message} + getting channel: " + resultGettingChannel);
                 Console.WriteLine("Get channel error: " + e);
             }
-
+            
             await Utils.ClearAllEntities();
+
 
             //Assert
             Assert.True(isEqual);

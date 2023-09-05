@@ -19,12 +19,12 @@ namespace DTRest
         internal static string dirLogs = "C:\\Users\\makho\\AppData\\Roaming\\DT_logs";
 
         //for edik machine
-        /*internal static string urlSaveImage = "D:\\DirectTake\\SavedPictures\\image.png";
-        internal static string urlSaveFile = "D:\\DirectTake\\RecordedFiles";
-        internal static string urlCopyFileTo = "D:\\DirectTake\\Copy";
-        internal static string url = "D:\\DirectTake";
-        internal static string urlSaveProject = "D:\\DirectTake\\Projects\\dtproject.dtproj";
-        internal static string dirLogs = "D:\\DirectTake\\DT_logs";*/
+        //internal static string urlSaveImage = "D:\\DirectTake\\SavedPictures\\image.png";
+        //internal static string urlSaveFile = "D:\\DirectTake\\RecordedFiles";
+        //internal static string urlCopyFileTo = "D:\\DirectTake\\Copy";
+        //internal static string url = "D:\\DirectTake";
+        //internal static string urlSaveProject = "D:\\DirectTake\\Projects\\dtproject.dtproj";
+        //internal static string dirLogs = "D:\\DirectTake\\DT_logs";
 
 
 
@@ -126,7 +126,7 @@ namespace DTRest
         /// ////////////////////////////////////// Sources /////////////////////////////////////////////////////
    
         internal static SourceRequest bmd8kProSource { get; set; } = new(
-                "0",
+                0.0,
                 null,
                 null,
                 null,
@@ -137,7 +137,7 @@ namespace DTRest
                 new Device(0, 2, "DeckLink 8K Pro (3)"));
 
         internal static SourceRequest upd_bmd8kProSource { get; set; } = new(
-                "0",
+                0.0,
                 null,
                 null,
                 null,
@@ -148,7 +148,7 @@ namespace DTRest
                 new Device(0, 2, "DeckLink 8K Pro (3)"));
 
         internal static SourceRequest source { get; set; } = new(
-                "0",
+                0.0,
                 new Device(2, 3, "Микрофон(2 - HD Pro Webcam C920)"),
                 null,
                 "HD1080-30p MJPG 1920x1080@30.00p 16:9",
@@ -160,7 +160,7 @@ namespace DTRest
 
 
         internal static SourceRequest logitech_brio_source { get; set; } = new(
-                "0",
+                0.0,
                 new Device(2, 1, "PC Sounds (Loopback)"),
                 null,
                 "HD1080-30p MJPG 1920x1080@30.00p 16:9",
@@ -198,7 +198,7 @@ namespace DTRest
         //предусловие: завещать в playlist sample на ndi 
 
         internal static SourceRequest ndi_source { get; set; } = new(
-                "0",
+                0.0,
                 null,
                 null,
                 null,
@@ -209,7 +209,7 @@ namespace DTRest
                 new Device(0, 1, "NDI Receiver"));
 
         internal static SourceRequest youtubeSource { get; set; } = new(
-                "0",
+                0.0,
                 null,
                 null,
                 null,
@@ -220,7 +220,7 @@ namespace DTRest
                 new Device(18, 0, "Network Stream"));
         
         internal static SourceRequest udpSource { get; set; } = new(
-                "0",
+                0.0,
                 null,
                 null,
                 null,
@@ -232,7 +232,7 @@ namespace DTRest
         
 
         internal static SourceRequest upd_ndi_source { get; set; } = new(
-                "0",
+                0.0,
                 null,
                 null,
                 null,

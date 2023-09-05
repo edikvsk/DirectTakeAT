@@ -32,8 +32,8 @@ namespace DTRest.Tests
 
         //internal static string ComputerName = "DESKTOP-31I5KD5";
 
-        internal static string dirFileToPlay = @"C:\Users\makho\Videos\DirectTake\TestVideos\PXL.mp4";
-        internal static string dirInterlacedFileToPlay = @"C:\Users\makho\Videos\DirectTake\TestVideos\MJPEG_Interlace_59.94.avi";
+        //internal static string dirFileToPlay = @"C:\Users\makho\Videos\DirectTake\TestVideos\PXL.mp4";
+        //internal static string dirInterlacedFileToPlay = @"C:\Users\makho\Videos\DirectTake\TestVideos\MJPEG_Interlace_59.94.avi";
 
         //internal static string bmd_renderer = "DeckLink 8K Pro";
 
@@ -55,6 +55,7 @@ namespace DTRest.Tests
         internal static string dirLogs = "D:\\DirectTake\\DT_logs";
         internal static string ComputerName = "NIK";
         internal static string dirFileToPlay = @"D:\Test_video\!LG Jazz 1080-30p.mp4";
+        internal static string dirInterlacedFileToPlay = @"D:\Test_video\LGjazz_interlaced.mp4";
         internal static string bmd_renderer = "DeckLink Quad 2";
         internal static string NDIName = "My_NDI_Stream";
 
@@ -82,7 +83,7 @@ namespace DTRest.Tests
                 new Device(0, 4, "HD Pro Webcam C920"));*/
 
         internal static SourceRequest webcamSource { get; set; } = new(
-                "0",
+                0.0,
                 new Device(2, 2, "Микрофон (Logi C270 HD WebCam)"),
                 null,
                 "HD1080-30p MJPG 1920x1080@30.00p 16:9",
@@ -93,7 +94,7 @@ namespace DTRest.Tests
                 new Device(0, 8, "Logi C270 HD WebCam"));
 
         internal static SourceRequest mplink_source { get; set; } = new(
-                "0",
+                0.0,
                 null,
                 null,
                 null,
@@ -104,7 +105,7 @@ namespace DTRest.Tests
                 new Device(18, 0, "mp://mplaylist"));
 
         internal static SourceRequest youtubeSource { get; set; } = new(
-                "0",
+                0.0,
                 null,
                 null,
                 null,
@@ -1252,7 +1253,7 @@ namespace DTRest.Tests
         //предусловие: завещать в playlist sample на ndi 
 
         internal static SourceRequest ndi_source { get; set; } = new(
-                "0",
+                0.0,
                 null,
                 null,
                 null,
@@ -1320,7 +1321,7 @@ namespace DTRest.Tests
 
         // Decklink 
         internal static SourceRequest bmdSource { get; set; } = new(
-                "0",
+                0.0,
                 null,
                 null,
                 null,
@@ -1342,7 +1343,7 @@ namespace DTRest.Tests
                 new Device(0, 2, "DeckLink 8K Pro (3)"));*/
 
         internal static SourceRequest updBmdSource { get; set; } = new(
-                "0",
+                0.0,
                 null,
                 null,
                 null,
@@ -1353,7 +1354,7 @@ namespace DTRest.Tests
                 new Device(0, 2, "DeckLink 8K Pro (3)"));
 
         internal static SourceRequest bmdSource2 { get; set; } = new(
-                "0",
+                0.0,
                 null,
                 null,
                 null,
@@ -1365,7 +1366,7 @@ namespace DTRest.Tests
 
 
         internal static SourceRequest upd_ndi_source { get; set; } = new(
-                "0",
+                0.0,
                 null,
                 null,
                 null,

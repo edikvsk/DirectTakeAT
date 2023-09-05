@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MPLATFORMLib;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,42 +9,37 @@ namespace DTRest.Models
 {
     public class ChannelState
     {
-        public ChannelState(int _index, string _sourcename, List<string> _destinations, bool _isrecording,
-            bool _issomethingwrong, bool _isrecordingpause, bool _isinsync, bool _isinsyncrec, bool _isaudiopreview,
-            string _recordingduration, string _recordingfps, string _recordingbreaks, string _recordingdrops,
-            string _recordingbuffered)
+        public ChannelState(bool _isrecording, bool _isrecordingpause, List<string> _destinations, bool _isinsync, bool _isinsyncrec,
+            string _recordingduration, string _recordingfps, string _recordingbreaks, string _recordingdrops, string _recordingbuffered, string _timecode)
         {
-            Index = _index;
-            SourceName = _sourcename;
-            Destinations = _destinations;
+
+
             IsRecording = _isrecording;
-            IsSomethingWrong = _issomethingwrong;
             IsRecordingPause = _isrecordingpause;
+            Destinations = _destinations;
             IsInSync = _isinsync;
             IsInSyncRec = _isinsyncrec;
-            IsAudioPreview = _isaudiopreview;
             RecordingDuration = _recordingduration;
             RecordingFPS = _recordingfps;
             RecordingBreaks = _recordingbreaks;
             RecordingDrops = _recordingdrops;
             RecordingBuffered = _recordingbuffered;
+            Timecode = _timecode;
         }
 
         public ChannelState() { }
-        public int Index { get; set; }
-        public string SourceName { get; set; }
-        public List<string> Destinations = new List<string>();
         public bool IsRecording { get; set; }
-        public bool IsSomethingWrong { get; set; }
         public bool IsRecordingPause { get; set; }
+        public List<string> Destinations = new List<string>();
         public bool IsInSync { get; set; }
         public bool IsInSyncRec { get; set; }
-        public bool IsAudioPreview { get; set; }
         public string RecordingDuration { get; set; }
         public string RecordingFPS { get; set; }
         public string RecordingBreaks { get; set; }
         public string RecordingDrops { get; set; }
         public string RecordingBuffered { get; set; }
+        public string Timecode { get; set; }
     }
 }
+
 

@@ -58,15 +58,15 @@ namespace DTRest.Tests
 
             try
             {
-                List<AppStateItem>? statesList = JsonSerializer.Deserialize<List<AppStateItem>>(dataAppStateResult);
-                isTypeEqual = true; ;
+                AppStateItem? appStateItem = JsonSerializer.Deserialize<AppStateItem>(dataAppStateResult);
+                isTypeEqual = true;
                 output.WriteLine($"\nResponse:" + dataAppStateResult);
             }
 
             catch (Exception e)
             {
-                output.WriteLine($"{e.Message} + getting all channels: " + dataAppStateResult);
-                Console.WriteLine("Get channels error: " + e);
+                output.WriteLine($"{e.Message} + getting all states: " + dataAppStateResult);
+                Console.WriteLine("Get state error: " + e);
             }
 
             await Utils.ClearAllEntities();
