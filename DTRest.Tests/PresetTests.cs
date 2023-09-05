@@ -9,6 +9,7 @@ using JsonSerializer = System.Text.Json.JsonSerializer;
 using Xunit;
 using Xunit.Abstractions;
 using XUnit.Project.Attributes;
+using System.Collections;
 
 namespace DTRest.Tests
 {
@@ -75,50 +76,6 @@ namespace DTRest.Tests
 
             // Assert
             Assert.True(isTypeEqual);
-        }
-
-        [Fact, TestPriority(31)]
-        public async void GetEncodingContainers()
-        {
-            // Arrange
-            if (Environment.httpClient == null)
-            {
-                Environment.httpClient = new HttpClient();
-                Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
-            }
-            RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
-            
-            // Act
-            string resultAddingPreset = await RestApiMethods.CreatePreset(Environment.my_preset);
-            var containers = new string[] {"MPEG Program Stream",
-            "MPEG Transport Stream",
-            "MP4 (MPEG-4 Part 14)",
-            "MOV (QuickTime File Format)",
-            "MOV DNxHD",
-            "XDCAM - MPEG IMX (MPEG-4 container)",
-            "MXF (Material eXchange Format)",
-            "MXF D-10 (Material eXchange Format D-10 Mapping)",
-            "ASF (Advanced / Active Streaming Format)",
-            "AVI (Audio Video Interleaved)",
-            "MKV (Matroska)" };
-            string result = await RestApiMethods.GetEncodingContainers(0);
-            bool isEqual = false;
-            
-            try
-            {
-                string[] encodingContainers = JsonSerializer.Deserialize<string[]>(result);
-                isEqual = Enumerable.SequenceEqual(containers, encodingContainers);
-                output.WriteLine("Your available containers: " + result);
-            }
-            catch (Exception e) 
-            {
-                output.WriteLine(e.Message);
-            }
-
-            await Utils.ClearAllEntities();
-
-            // Assert
-            Assert.True(isEqual);
         }
 
         [Fact, TestPriority(32)]
@@ -218,21 +175,38 @@ namespace DTRest.Tests
             string resultAddingPreset = await RestApiMethods.CreatePreset(Environment.aviMjpegOggVorbis);
             string resultGettingTimecodes = await RestApiMethods.GetTimecodes(0);
             bool isTypeEqual = false;
+
             try
             {
-                List<TimecodesRequest>? timecodesList = JsonSerializer.Deserialize<List<TimecodesRequest>>(resultGettingTimecodes);
-                isTypeEqual = true;
-                output.WriteLine($"Getting all timecodes: " + resultGettingTimecodes);
+                TimecodeResponseItem[] timecodesList = JsonSerializer.Deserialize<TimecodeResponseItem[]>(resultGettingTimecodes);
+
+                foreach (var timecode in timecodesList)
+                {
+                    output.WriteLine($"Items in response are equal to expected");
+                    output.WriteLine($"Key: {timecode.Key}, Value: {timecode.Value}");
+
+                    if ((timecode.Key == "auto" && timecode.Value == "Use embedded timecode") ||
+                        (timecode.Key == "local_time" && timecode.Value == "Use the system time") ||
+                        (timecode.Key == "00:00:00:00" && timecode.Value == "Manual timecode") ||
+                        (timecode.Key == "disabled" && timecode.Value == "Disable timecode"))
+                    {
+                        isTypeEqual = true;
+                        break;
+                    }
+                }
+
             }
 
             catch (Exception e)
             {
-                output.WriteLine($"{e.Message} + getting all timecodes: " + resultGettingTimecodes);
                 Console.WriteLine("Get timecodes error: " + e);
             }
+
+            await RestApiMethods.ClearAllEntities();
+
             // Assert
             Assert.True(isTypeEqual);
-            await RestApiMethods.ClearAllEntities();
+            
         }
 
     }

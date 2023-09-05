@@ -30,7 +30,7 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
-            bool isFormatCorrect = false;
+            bool isParametersCorrect = false;
             
             // Play file
             MFileClass mFile = new MFileClass();
@@ -91,40 +91,49 @@ namespace DTRest.Tests
             string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destinationMxfMpeg2PCM16.Name);
             string resultSetSchedule = await RestApiMethods.SetScheduleParameters(Environment.scheduleAllChannels);
 
+            DateTime dateTime = DateTime.Now;
+            string date = dateTime.ToString("dd.MM.yyyy_HH.mm.ss");
+
             Thread.Sleep(190000);
 
-            string path = Environment.destinationMxfMpeg2PCM16.Location + $"\\{Environment.bmdSource.Name}-{Environment.destinationMxfMpeg2PCM16.Name}.mxf";
-            
-            FileInfo fileInfo = new FileInfo(path);
+            string pathToFile = Environment.destinationMxfMpeg2PCM16.Location + $"\\{Environment.bmdSource.Name}-{Environment.destinationMxfMpeg2PCM16.Name}.mxf";
+            string editedPathToFile = Environment.destinationMxfMpeg2PCM16.Location + $"\\Scenario7ScheduleAllChannelsRecording_{date}_{Environment.bmdSource.Name}_{Environment.destinationMxfMpeg2PCM16.Name}.mxf";
 
             string format = "";
+            string videoCodec = "";
+            string audioCodec = "";
 
-            if (fileInfo.Exists)
+            FileInfo file = new FileInfo(pathToFile);
+            if (file.Exists)
             {
                 MediaInfo mediainfo = new MediaInfo();
-                mediainfo.Open(Environment.destinationMxfMpeg2PCM16.Location + $"\\{Environment.bmdSource.Name}-{Environment.destinationMxfMpeg2PCM16.Name}.mxf");
+                mediainfo.Open(pathToFile);
 
-                format += mediainfo.Get(StreamKind.Video, 0, "CodecID");
+                format += mediainfo.Get(StreamKind.General, 0, "Format");
+                videoCodec += mediainfo.Get(StreamKind.Video, 0, "Format");
+                audioCodec += mediainfo.Get(StreamKind.Audio, 0, "Format");
 
-                if (format == "MXF")
+                if (format == "MXF" & videoCodec == "MPEG Video" & audioCodec.Contains("PCM"))
                 {
-                    isFormatCorrect = true;
+                    isParametersCorrect = true;
                 }
                 mediainfo.Close();
-            }
-            else
-            {
-                output.WriteLine("File doesn`t exist!");
+
+                Thread.Sleep(2000);
+
+                file.MoveTo(editedPathToFile);
             }
             output.WriteLine("\nSource adding result: " + resultSourceAdding);
             output.WriteLine("\nPreset adding result: " + resultPresetAdding);
             output.WriteLine("\nDestination adding result: " + resultAddingDest);
-            output.WriteLine("\nExpected format: hev1. Actual format" + format);
+            output.WriteLine("\nExpected format: MXF. Actual format: " + format);
+            output.WriteLine("\nExpected video codec: MPEG Video. Actual video codec: " + videoCodec);
+            output.WriteLine("\nExpected audio codec: PCM. Actual audio codec: " + audioCodec);
 
             await Utils.ClearAllEntities();
 
             //Assert
-            Assert.True(isFormatCorrect);
+            Assert.True(isParametersCorrect);
         }
     }
 }

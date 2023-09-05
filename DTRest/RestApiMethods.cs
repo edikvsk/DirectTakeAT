@@ -659,10 +659,10 @@ namespace DTRest
             Console.WriteLine("\n\n" + DateTime.Now + "\tGetting Channel Stat has invoked");
             using HttpRequestMessage getChannelStatRequest = new HttpRequestMessage(HttpMethod.Get, Program.url + $"/channels/{channelIndex}");
             using HttpResponseMessage getChannelStatResponse = await HttpClient.SendAsync(getChannelStatRequest);
-            string statusCode = getChannelStatResponse.StatusCode.ToString();
-            Console.WriteLine($"Status: {statusCode}\\n");
+            Console.WriteLine($"Status: {getChannelStatResponse.StatusCode}\n");
             var contentResponse = await getChannelStatResponse.Content.ReadAsStringAsync();
             Console.WriteLine("\nGetting channel stat request response: " + contentResponse);
+            Console.WriteLine($"Response: {getChannelStatResponse}");
             return contentResponse;
         }
 

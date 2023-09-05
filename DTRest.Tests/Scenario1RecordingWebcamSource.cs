@@ -29,9 +29,9 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
-            
+
             bool isParametersCorrect = false;
-            
+
             // Act
             try
             {
@@ -79,7 +79,7 @@ namespace DTRest.Tests
 
                     file.MoveTo(editedPathToFile);
                 }
-                
+
                 output.WriteLine("\nSource adding result: " + addSource);
                 output.WriteLine("\nPreset adding result: " + addPreset);
                 output.WriteLine("\nDestination adding result: " + addDest);
@@ -105,3 +105,4 @@ namespace DTRest.Tests
         }
     }
 }
+

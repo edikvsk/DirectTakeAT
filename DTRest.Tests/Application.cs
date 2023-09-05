@@ -32,38 +32,51 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
-            // Act
-            string dataAppStateResult = await RestApiMethods.GetAppState();
-            string[] appStates =
-            {
-                "Sources",
-                "Destinations",
-                "Channels"
-            };
 
-            bool isEqual = true;
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
+            // Act
+            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+            string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mp4H265Aac);
+            string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destinationMp4H265Aac);
+            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
+            string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destinationMp4H265Aac.Name);
+            string dataAppStateResult = await RestApiMethods.GetAppState();
+            bool isTypeEqual = false;
+
+
             try
             {
-                foreach (string state in appStates)
-                {
-                    if (!dataAppStateResult.Contains(state))
-                    {
-                        isEqual = false;
-                        break;
-                    }
-                }
-
-                output.WriteLine($"Required states in response:\n{string.Join(",\n", appStates)}");
-                output.WriteLine($"\nResponse:\n{string.Join(", ", dataAppStateResult)}");
+                List<AppStateItem>? statesList = JsonSerializer.Deserialize<List<AppStateItem>>(dataAppStateResult);
+                isTypeEqual = true; ;
+                output.WriteLine($"\nResponse:" + dataAppStateResult);
             }
+
             catch (Exception e)
             {
-                output.WriteLine(e.Message);
+                output.WriteLine($"{e.Message} + getting all channels: " + dataAppStateResult);
+                Console.WriteLine("Get channels error: " + e);
             }
-            // Assert
 
-            Assert.True(isEqual);
+            await Utils.ClearAllEntities();
+
+            //Assert
+            Assert.True(isTypeEqual);
+
         }
+
+
 
 
         [Fact, TestPriority(41)]

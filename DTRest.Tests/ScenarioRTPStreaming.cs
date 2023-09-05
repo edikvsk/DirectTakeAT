@@ -46,6 +46,8 @@ namespace DTRest.Tests
                 Thread.Sleep(5000);
                 string result_stop_rec = await RestApiMethods.StopRecord(0);
 
+                await Utils.ClearAllEntities();
+
                 //Assert
                 Assert.True(isVideoFormatCorrect);
 
@@ -58,7 +60,6 @@ namespace DTRest.Tests
                 output.WriteLine(ex.ToString());
             }
 
-            await Utils.ClearAllEntities();
         }
     }
 }
