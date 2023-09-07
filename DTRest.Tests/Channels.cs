@@ -1170,7 +1170,7 @@ namespace DTRest.Tests
             {
                 ChannelRequest? channels = JsonSerializer.Deserialize<ChannelRequest>(resultGettingChannel);
                 output.WriteLine($"\nResponse: " + resultGettingChannel);
-                if (channels.SourceName.Contains(Environment.mplink_source.Name))
+                if (channels.SourceName == Environment.mplink_source.Name && channels.Destinations.Contains(Environment.destinationMp4H265Aac.Name))
                 {
                     isEqual = true;
                 }

@@ -8,7 +8,7 @@ namespace DTRest.Models
 {
     public class ChannelRequest
     {
-        public ChannelRequest(int _index, string _sourcename, List<string> _destinations, bool _isrecording,
+        public ChannelRequest(int _index, string _sourcename, string[] _destinations, bool _isrecording,
             bool _issomethingwrong, bool _isrecordingpause, bool _isinsync, bool _isinsyncrec, bool _isaudiopreview,
             string _recordingduration, string _recordingfps, string _recordingbreaks, string _recordingdrops,
             string _recordingbuffered)
@@ -32,7 +32,7 @@ namespace DTRest.Models
         public ChannelRequest() { }
         public int Index { get; set; }
         public string SourceName { get; set; }
-        public List<string> Destinations = new List<string>();
+        public string[] Destinations { get; set; }
         public bool IsRecording { get; set; }
         public bool IsSomethingWrong { get; set; }
         public bool IsRecordingPause { get; set; }

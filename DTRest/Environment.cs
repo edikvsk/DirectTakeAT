@@ -80,7 +80,7 @@ namespace DTRest
                 false,
                 false,
                 15,
-                Environment.dirLogs,
+                dirLogs,
                 true,
                 true
                 );
@@ -93,7 +93,7 @@ namespace DTRest
                 false,
                 false,
                 10,
-                Environment.url,
+                url,
                 true,
                 true
                 );

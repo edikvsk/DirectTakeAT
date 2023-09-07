@@ -1219,7 +1219,7 @@ namespace DTRest.Tests
                 false,
                 false,
                 10,
-                Environment.url,
+                url,
                 true,
                 true
                 );

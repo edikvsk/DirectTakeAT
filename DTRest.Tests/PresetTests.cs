@@ -175,6 +175,7 @@ namespace DTRest.Tests
             string resultAddingPreset = await RestApiMethods.CreatePreset(Environment.aviMjpegOggVorbis);
             string resultGettingTimecodes = await RestApiMethods.GetTimecodes(0);
             bool isTypeEqual = false;
+            int counter = 0;
 
             try
             {
@@ -182,18 +183,28 @@ namespace DTRest.Tests
 
                 foreach (var timecode in timecodesList)
                 {
-                    output.WriteLine($"Items in response are equal to expected");
                     output.WriteLine($"Key: {timecode.Key}, Value: {timecode.Value}");
 
-                    if ((timecode.Key == "auto" && timecode.Value == "Use embedded timecode") ||
-                        (timecode.Key == "local_time" && timecode.Value == "Use the system time") ||
-                        (timecode.Key == "00:00:00:00" && timecode.Value == "Manual timecode") ||
-                        (timecode.Key == "disabled" && timecode.Value == "Disable timecode"))
+                    if (timecode.Key == "auto" && timecode.Value == "Use embedded timecode")
                     {
-                        isTypeEqual = true;
-                        break;
+                        counter++;
                     }
+                    if (timecode.Key == "local_time" && timecode.Value == "Use the system time")
+                    {
+                        counter++;
+                    }
+                    if (timecode.Key == "00:00:00:00" && timecode.Value == "Manual timecode")
+                    {
+                        counter++;
+                    }
+                    if (timecode.Key == "disabled" && timecode.Value == "Disable timecode")
+                    {
+                        counter++;
+                    }
+
                 }
+
+                isTypeEqual = counter == 4;
 
             }
 
