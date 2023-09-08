@@ -31,7 +31,7 @@ namespace DTRest.Tests
                 string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.rtpMp4Mp2);
                 string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destRtpMp4Mp2);
                 string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
-                string resultDestSetting = await RestApiMethods.SetDestToChannel(0, "destRtpMp4Mp2");
+                string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destRtpMp4Mp2.Name);
                 string resultStartRec = await RestApiMethods.StartRecord(0);
                 Thread.Sleep(10000);
 
