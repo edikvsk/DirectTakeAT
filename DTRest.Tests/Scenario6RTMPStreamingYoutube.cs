@@ -90,12 +90,12 @@ namespace DTRest.Tests
             string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.bmdSource.Name);
             string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destRtmpH264Mp3.Name);
             string resultStartRec = await RestApiMethods.StartRecord(0);
-            Thread.Sleep(5000);
+            Thread.Sleep(40000);
             string resultStopRec = await RestApiMethods.StopRecord(0);
             
-            output.WriteLine("\nSource adding result:" + resultSourceAdding);
-            output.WriteLine("\nPreset adding result:" + resultPresetAdding);
-            output.WriteLine("\nDestination adding result" + resultAddingDest);
+            output.WriteLine("\nSource adding result: " + resultSourceAdding);
+            output.WriteLine("\nPreset adding result: " + resultPresetAdding);
+            output.WriteLine("\nDestination adding result: " + resultAddingDest);
             
             await Utils.ClearAllEntities();
 

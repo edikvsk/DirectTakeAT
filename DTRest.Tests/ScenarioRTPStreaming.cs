@@ -23,6 +23,20 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            bool isVideoFormatCorrect = false;
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
             MFileClass _myFile = new MFileClass();
             // Act
             try
@@ -42,14 +56,11 @@ namespace DTRest.Tests
                 Thread.Sleep(10000);
                 (_myFile as IMProps).PropsGet("stat::video", out string result);
                 output.WriteLine("video format: " + result);
-                bool isVideoFormatCorrect = result.Contains("1920");
+                isVideoFormatCorrect = result.Contains("1920");
                 Thread.Sleep(5000);
                 string result_stop_rec = await RestApiMethods.StopRecord(0);
 
                 await Utils.ClearAllEntities();
-
-                //Assert
-                Assert.True(isVideoFormatCorrect);
 
                 output.WriteLine("\nSource adding result: " + resultSourceAdding);
                 output.WriteLine("\nPreset adding result: " + resultPresetAdding);
@@ -60,6 +71,8 @@ namespace DTRest.Tests
                 output.WriteLine(ex.ToString());
             }
 
+            //Assert
+            Assert.True(isVideoFormatCorrect);
         }
     }
 }

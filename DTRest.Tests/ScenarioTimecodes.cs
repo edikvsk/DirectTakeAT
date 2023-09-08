@@ -9,6 +9,7 @@ using MediaInfoLib;
 using Newtonsoft.Json.Linq;
 using XUnit.Project.Attributes;
 using DTRest.Models;
+using MPLATFORMLib;
 
 namespace DTRest.Tests
 {
@@ -138,6 +139,19 @@ namespace DTRest.Tests
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
 
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
             // Act
             string addSource = await RestApiMethods.CreateNewSource(Environment.mplink_source); //bmd8kProSource
             string addPreset = await RestApiMethods.CreatePreset(Environment.movMpeg4TimecodeSystemTime); //mp4HevcTimecodeSystemTime
@@ -243,6 +257,20 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
             // Act
             string addSource = await RestApiMethods.CreateNewSource(Environment.mplink_source); //bmd8kProSource
             string addPreset = await RestApiMethods.CreatePreset(Environment.movCiscoTimecodeManual); // movH264TimecodeManual
@@ -342,11 +370,25 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
             // Act
-            string addSource = await RestApiMethods.CreateNewSource(Environment.mplink_source); //bmd8kProSource
+            string addSource = await RestApiMethods.CreateNewSource(Environment.mplink_source); 
             string addPreset = await RestApiMethods.CreatePreset(Environment.mp4CiscoTimecodeDisable);
             string addDest = await RestApiMethods.CreateDestination(Environment.destMp4CiscoTimecodeDisable);
-            string setSource = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name); // bmd8kProSource
+            string setSource = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
             string setDest = await RestApiMethods.SetDestToChannel(0, Environment.destMp4CiscoTimecodeDisable.Name);
             string startRec = await RestApiMethods.StartRecord(0);
 

@@ -10,38 +10,134 @@ namespace DTRest.Tests
     internal class Environment
     {
         //internal static string token = "Bearer perm:edb98000-3f93-4a24-b983-1b84f530fea1";
-        //internal static string token = "Bearer perm:411b1b7d-2971-42a9-9a0f-9a4503cbe6a9";
+        
         internal static HttpClient httpClient;
 
-        //////////////////////////////////////////          URLS and directories      /////////////////////////////////////
+        //////////////////////////////////////////          QAServer      /////////////////////////////////////
+        
+        internal static string token = "Bearer perm:411b1b7d-2971-42a9-9a0f-9a4503cbe6a9";
+        internal static string url = @"C:\Users\qaServer\Videos\DirectTake\RecordedFiles";
+        internal static string dirFileToPlay = @"C:\Users\qaServer\Videos\Captures\PXL.mp4";
+        internal static string dirInterlacedFileToPlay = @"C:\Users\qaServer\Videos\Captures\MJPEG_Interlace_59.94.avi";
+        internal static string urlCopyFileTo = @"C:\Users\qaServer\Videos\DirectTake\Copy";
+        internal static string urlSaveImage = @"C:\Users\qaServer\Videos\DirectTake\SavedPictures\image.png";
+        internal static string urlSaveProject = @"C:\Users\qaServer\Desktop\DirectTake\Projects\dtproject.dtproj";
+        internal static string urlUDP = "udp://239.1.2.3:12345";
+        internal static string urlRTP = "rtp://239.0.0.1:5004";
+        internal static string urlHlsYoutube = "https://a.upload.youtube.com/http_upload_hls?cid=4t2j-jg85-t2cx-8ymt-5933&copy=0&file=";
+        internal static string streamKeyHlsYoutube = "4t2j-jg85-t2cx-8ymt-5933";
+        internal static string urlRtmpYoutube = "rtmp://a.rtmp.youtube.com/live2"; 
+        internal static string streamKeyRtmpYoutube = "1pch-tk45-eavu-z42k-e1f5"; 
+        internal static string dirLogs = @"C:\Users\qaServer\Desktop\DirectTake\Logs";
+        internal static string ComputerName = "MAHOVIK";
+        internal static string bmd_renderer = "DeckLink 8K Pro";
+        internal static string NDIName = "My_NDI_Stream";
 
-        //internal static string urlSaveImage = "C:\\Users\\qaServer\\Videos\\DirectTake\\SavedPictures\\image.png";
-        //internal static string urlSaveImage = @"C:\Users\makho\Videos\DirectTake\SavedPictures\image.png";
-        //internal static string url = "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles";
-        //internal static string urlCopyFileTo = "C:\\Users\\qaServer\\Videos\\DirectTake\\Copy";
-        //internal static string urlCopyFileTo = @"C:\\Users\\makho\\Videos\\DirectTake_copy_folder";
-        //internal static string url = @"C:\Users\makho\Videos\DirectTake";
-        //internal static string urlSaveProject = "C:\\Users\\makho\\Desktop\\Direct Take\\Projects\\dtproject.dtproj";
-        //internal static string urlUDP = "udp://239.1.2.3:12345";
-        //internal static string urlRTP = "rtp://239.0.0.1:5004";
-        //internal static string urlHlsYoutube = "https://a.upload.youtube.com/http_upload_hls?cid=x4d1-pfr3-bvx2-pfx2-42wm&copy=0&file=";
-        //internal static string streamKeyHlsYoutube = "x4d1-pfr3-bvx2-pfx2-42wm";
-        //internal static string urlRtmpYoutube = "rtmp://a.rtmp.youtube.com/live2";
-        //internal static string streamKeyRtmpYoutube = "tcdz-gjjy-u3zp-tk37-cgca";
-        //internal static string dirLogs = "C:\\Users\\makho\\AppData\\Roaming\\DT_logs";
+        internal static SourceRequest webcamSource { get; set; } = new(
+                0.0,
+                new Device(2, 1, "PC Sounds (Loopback)"),
+                null,
+                "HD720-60p MJPG 1280x720@60.00p 16:9",
+                null,
+                0,
+                null,
+                "webcamSource",
+                new Device(0, 8, "Logitech BRIO"));
 
-        //internal static string ComputerName = "DESKTOP-31I5KD5";
+        internal static SourceRequest bmdSource { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "bmdSource",
+                new Device(0, 2, "DeckLink 8K Pro (3)"));
 
-        //internal static string dirFileToPlay = @"C:\Users\makho\Videos\DirectTake\TestVideos\PXL.mp4";
-        //internal static string dirInterlacedFileToPlay = @"C:\Users\makho\Videos\DirectTake\TestVideos\MJPEG_Interlace_59.94.avi";
+        internal static NDISourceRequest ndiSource2 { get; set; } = new(
+            new Device(0, 5, "NDI Receiver"),
+            "ndi_source2",
+            "",
+            audioMeters,
+            null,
+            5,
+            "MAHOVIK (My_NDI_Stream)",
+            autoVideoFormats,
+            null,
+            null,
+            null,
+            0.0,
+            0.0,
+            ndiVideoLines);
 
-        //internal static string bmd_renderer = "DeckLink 8K Pro";
+        internal static string[] ndiVideoLines = new string[]
+        {
+            "DEMOSTAND (MFormats NDI)",
+            "HUDDLECAMHD (EPTZ, 192.168.10.120)",
+            "HUDDLECAMHD (Ref, 192.168.10.120)",
+            "MAHOVIK (My_NDI_Stream)",
+            "NIK (MFormats NDI)",
+            "PTZCAMERA (Camera, 192.168.10.102)"
+        };
 
-        //internal static string NDIName = "My_NDI_Stream";
+        
+        //////////////////////////////////////////          ROG STRIX      /////////////////////////////////////
+        /*
+        internal static string token = "Bearer perm:edb98000-3f93-4a24-b983-1b84f530fea1";
+        internal static string url = @"C:\Users\makho\Videos\DirectTake";
+        internal static string dirFileToPlay = @"C:\Users\makho\Videos\DirectTake\TestVideos\PXL.mp4";
+        internal static string dirInterlacedFileToPlay = @"C:\Users\makho\Videos\DirectTake\TestVideos\MJPEG_Interlace_59.94.avi";
+        internal static string urlCopyFileTo = @"C:\Users\makho\Videos\DirectTake_copy_folder";
+        internal static string urlSaveImage = @"C:\Users\makho\Videos\DirectTake\SavedPictures\image.png";
+        internal static string urlSaveProject = @"C:\Users\makho\Desktop\Direct Take\Projects\dtproject.dtproj";
+        internal static string dirLogs = @"C:\Users\makho\AppData\Roaming\DT_logs";
+        internal static string ComputerName = "DESKTOP-31I5KD5";
+        internal static string urlUDP = "udp://239.1.2.3:12345";
+        internal static string urlRTP = "rtp://239.0.0.1:5004";
+        internal static string urlHlsYoutube = "https://a.upload.youtube.com/http_upload_hls?cid=4t2j-jg85-t2cx-8ymt-5933&copy=0&file=";
+        internal static string streamKeyHlsYoutube = "4t2j-jg85-t2cx-8ymt-5933";
+        internal static string urlRtmpYoutube = "rtmp://a.rtmp.youtube.com/live2";
+        internal static string streamKeyRtmpYoutube = "1pch-tk45-eavu-z42k-e1f5";
+        internal static string NDIName = "My_NDI_Stream";
+        internal static string bmd_renderer = "DeckLink 8K Pro";
 
+        internal static SourceRequest webcamSource { get; set; } = new(
+                0.0,
+                new Device(2, 4, "Микрофон(2 - HD Pro Webcam C920)"),
+                null,
+                "HD1080-30p MJPG 1920x1080@30.00p 16:9",
+                null,
+                0,
+                null,
+               "webcamSource",
+                new Device(0, 4, "HD Pro Webcam C920"));
+
+        internal static NDISourceRequest ndiSource2 { get; set; } = new(
+            new Device(0, 1, "NDI Receiver"),
+            "ndi_source2",
+            "",
+            audioMeters,
+            null,
+            5,
+            "DESKTOP-31I5KD5 (My_NDI_Stream)",
+            autoVideoFormats,
+            null,
+            null,
+            null,
+            0.0,
+            0.0,
+            ndiVideoLines);
+
+        internal static string[] ndiVideoLines = new string[] {
+            "DESKTOP-31I5KD5 (My Connection)",
+            "DESKTOP-31I5KD5 (Remote Connection)",
+            "DESKTOP-31I5KD5 (My_NDI_Stream)",
+            "MACBOOK-PRO-VIKTORIA.LOCAL (NDI Virtual Input)" };
+        /*
         //////////////////////////////////////////          URLS and directories for Edik Machine      /////////////////////////////////////
 
-        internal static string token = "Bearer perm:4cee1ead-a3f0-4952-957c-4f5daa729bea";
+        /*internal static string token = "Bearer perm:4cee1ead-a3f0-4952-957c-4f5daa729bea";
         internal static string urlSaveImage = "D:\\DirectTake\\SavedPictures\\image.png";
         internal static string urlCopyFileTo = "D:\\DirectTake\\Copy";
         internal static string url = "D:\\DirectTake";
@@ -59,29 +155,6 @@ namespace DTRest.Tests
         internal static string bmd_renderer = "DeckLink Quad 2";
         internal static string NDIName = "My_NDI_Stream";
 
-        /////////////////////////////////////////////////// Sources ////////////////////////////////////////////////////////////////
-        /*internal static SourceRequest webcamSource { get; set; } = new(
-                "0",
-                new Device(2, 1, "PC Sounds (Loopback)"),
-                null,
-                "HD720-60p MJPG 1280x720@60.00p 16:9",
-                null,
-                0,
-                null,
-                "webcamSource",
-                new Device(0, 8, "Logitech BRIO")); */
-
-        /*internal static SourceRequest webcamSource { get; set; } = new(
-                "0",
-                new Device(2, 4, "Микрофон(2 - HD Pro Webcam C920)"),
-                null,
-                "HD1080-30p MJPG 1920x1080@30.00p 16:9",
-                null,
-                0,
-                null,
-               "webcamSource",
-                new Device(0, 4, "HD Pro Webcam C920"));*/
-
         internal static SourceRequest webcamSource { get; set; } = new(
                 0.0,
                 new Device(2, 2, "Микрофон (Logi C270 HD WebCam)"),
@@ -92,6 +165,35 @@ namespace DTRest.Tests
                 null,
                 "webcam_source_1",
                 new Device(0, 8, "Logi C270 HD WebCam"));
+        
+        internal static SourceRequest bmdSource { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "bmdSource",
+                new Device(0, 2, "DeckLink Quad 2 (3)"));
+
+        internal static NDISourceRequest ndiSource2 { get; set; } = new(
+           new Device(0, 5, "NDI Receiver"),
+           "ndi_source2",
+           "1080i29 • ",
+           audioMeters,
+           null,
+           5,
+           "NIK (MFormats NDI)",
+           autoVideoFormats,
+           null,
+           null,
+           null,
+           0.0,
+           0.0,
+           ndiVideoLines); */
+
+        /////////////////////////////////////////////////// Sources ////////////////////////////////////////////////////////////////
 
         internal static SourceRequest mplink_source { get; set; } = new(
                 0.0,
@@ -1265,43 +1367,6 @@ namespace DTRest.Tests
 
         internal static double[] audioMeters = { 0.0, 0.0 };
         internal static string[] autoVideoFormats = new string[] { "<Auto/Not Specified>", "<None>" };
-        internal static string[] ndiVideoLines = new string[] {
-        "DESKTOP-31I5KD5 (My Connection)",
-        "DESKTOP-31I5KD5 (Remote Connection)",
-        "DESKTOP-31I5KD5 (My_NDI_Stream)",
-        "MACBOOK-PRO-VIKTORIA.LOCAL (NDI Virtual Input)" };
-
-        /*internal static NDISourceRequest ndiSource2 { get; set; } = new(
-            new Device(0, 1, "NDI Receiver"),
-            "ndi_source2",
-            "",
-            audioMeters,
-            null,
-            5,
-            "DESKTOP-31I5KD5 (My_NDI_Stream)",
-            autoVideoFormats,
-            null,
-            null,
-            null,
-            0.0,
-            0.0,
-            ndiVideoLines);*/
-
-        internal static NDISourceRequest ndiSource2 { get; set; } = new(
-            new Device(0, 5, "NDI Receiver"),
-            "ndi_source2",
-            "1080i29 • ",
-            audioMeters,
-            null,
-            5,
-            "NIK (MFormats NDI)",
-            autoVideoFormats,
-            null,
-            null,
-            null,
-            0.0,
-            0.0,
-            ndiVideoLines);
 
         internal static NDISourceRequest ndiSourcePTZ { get; set; } = new(
             new Device(0, 5, "NDI Receiver"),
@@ -1320,27 +1385,6 @@ namespace DTRest.Tests
             ndiVideoLines);
 
         // Decklink 
-        internal static SourceRequest bmdSource { get; set; } = new(
-                0.0,
-                null,
-                null,
-                null,
-                null,
-                0,
-                null,
-                "bmdSource",
-                new Device(0, 2, "DeckLink Quad 2 (3)"));
-
-        /*internal static SourceRequest bmdSource { get; set; } = new(
-                "0",
-                null,
-                null,
-                null,
-                null,
-                0,
-                null,
-                "bmdSource",
-                new Device(0, 2, "DeckLink 8K Pro (3)"));*/
 
         internal static SourceRequest updBmdSource { get; set; } = new(
                 0.0,

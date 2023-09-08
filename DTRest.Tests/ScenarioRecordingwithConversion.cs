@@ -153,9 +153,22 @@ namespace DTRest.Tests
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
             bool isParametersCorrect = false;
 
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
             // Act
 
-            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.mplink_source); // bmdSource
+            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.mplink_source);
             string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mp4Mpeg4Aac);
             string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destMp4Mpeg4Aac);
             string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
@@ -221,9 +234,22 @@ namespace DTRest.Tests
             }
 
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
-            
+
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
             // Act
-            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.mplink_source); //bmdSource
+            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.mplink_source);
             string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mpegtsMpeg2Mp2); // aviMjpegOggVorbis
             string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destMpegtsMpeg2Mp2); // destAviMjpegOggVorbis
             string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name); //bmdSource
@@ -293,7 +319,20 @@ namespace DTRest.Tests
             }
 
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
-            
+
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
             // Act
             string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.mplink_source); // bmdSource
             string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mxfMpeg2PCM16);
@@ -359,6 +398,20 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
             // Act
             string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.mplink_source); // bmdSource
             string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.aviWmvMp2);
@@ -425,7 +478,21 @@ namespace DTRest.Tests
             }
 
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
-            
+
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
+
             // Act
             string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.mplink_source); // bmdSource
             string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mpegpsMpeg2Ac3fixed); // mkvCiscoh264Pcms32

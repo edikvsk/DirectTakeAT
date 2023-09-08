@@ -9,13 +9,16 @@ namespace DTRest
 {
     public class Environment
     {
+        ////////// QAServer /////////
+        internal static string urlSaveProject = @"C:\Users\qaServer\Desktop\DirectTake\Projects\\dtproject.dtproj";
         //internal static string urlSaveImage = "C:\\Users\\qaServer\\Videos\\DirectTake\\SavedPictures\\image.png";
         internal static string urlSaveImage = @"C:\Users\makho\Videos\DirectTake\SavedPictures\image.png";
         internal static string urlSaveFile = "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles";
         internal static string urlCopyFileTo = "C:\\Users\\qaServer\\Videos\\DirectTake\\Copy";
         //internal static string url = "C:\\Users\\qaServer\\Videos\\DirectTake\\RecordedFiles";
         internal static string url = "C:\\Users\\makho\\Videos\\DirectTake";
-        internal static string urlSaveProject = "C:\\Users\\makho\\Desktop\\Direct Take\\Projects\\dtproject.dtproj";
+
+        //internal static string urlSaveProject = @"C:\Users\makho\Desktop\Direct Take\Projects\dtproject.dtproj";
         internal static string dirLogs = "C:\\Users\\makho\\AppData\\Roaming\\DT_logs";
 
         //for edik machine

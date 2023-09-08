@@ -113,6 +113,7 @@ namespace DTRest.Tests
             {
                 isChannelNotSetted = false;
             }
+
             string setDefaultGridSize = await RestApiMethods.SetGridSize(4);
 
             output.WriteLine("\nSetting grid size 1 cell result: " + result);
@@ -680,6 +681,7 @@ namespace DTRest.Tests
                 {
                     isParametersCorrect = true;
                 }
+
                 mediainfo.Close();
 
                 Thread.Sleep(2000);
@@ -715,6 +717,7 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
             bool isParametersCorrect = false;
 
             // Create mp://mplaylist source
@@ -839,6 +842,7 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
             bool isParametersCorrect = false;
 
             // Create mp://mplaylist source

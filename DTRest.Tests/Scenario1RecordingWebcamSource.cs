@@ -35,10 +35,10 @@ namespace DTRest.Tests
             // Act
             try
             {
-                string addSource = await RestApiMethods.CreateNewSource(Environment.webcamSource); // logitech_brio_source
+                string addSource = await RestApiMethods.CreateNewSource(Environment.webcamSource); 
                 string addPreset = await RestApiMethods.CreatePreset(Environment.mp4H265Aac);
                 string addDest = await RestApiMethods.CreateDestination(Environment.destinationMp4H265Aac); 
-                string setSource = await RestApiMethods.SetSourceForChannel(0, Environment.webcamSource.Name); // logitech_brio_source
+                string setSource = await RestApiMethods.SetSourceForChannel(0, Environment.webcamSource.Name); 
                 string setDest = await RestApiMethods.SetDestToChannel(0, Environment.destinationMp4H265Aac.Name);
                 string startRec = await RestApiMethods.StartRecord(0);
 

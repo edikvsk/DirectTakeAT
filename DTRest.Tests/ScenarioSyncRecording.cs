@@ -7,6 +7,7 @@ using Xunit;
 using Xunit.Abstractions;
 using XUnit.Project.Attributes;
 using MediaInfoLib;
+using MPLATFORMLib;
 
 namespace DTRest.Tests
 {
@@ -29,15 +30,60 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
-            bool isTimecodesEqual = false; 
-            
+            bool isTimecodesEqual = false;
+
+            // Play file
+            MFileClass mFile = new MFileClass();
+            mFile.FileNameSet(Environment.dirFileToPlay, "");
+            Thread.Sleep(2000);
+            mFile.FilePlayStart();
+            mFile.PropsSet("loop", "true");
+            // Create an instance of MRenderer object
+            MRendererClass pRender = new MRendererClass();
+            //Enumerate devices
+            int devices = 0;
+
+            pRender.DeviceGetCount(0, "renderer", out devices);
+
+            List<string> renderersList = new List<string>();
+            for (int i = 0; i < devices; i++)
+            {
+                string strName;
+                string strXML;
+                pRender.DeviceGetByIndex(0, "renderer", i, out strName, out strXML);
+                renderersList.Add(strName);
+            }
+
+            pRender.DeviceSet("renderer", Environment.bmd_renderer, "");
+            // Set output line
+            int nCount = 0;
+            try
+            {
+                pRender.DeviceGetCount(0, "renderer::line-out", out nCount);
+
+            }
+            catch { }
+
+            List<string> myLinesList = new List<string>();
+            if (nCount > 0)
+            {
+                for (int i = 0; i < nCount; i++)
+                {
+                    string strName;
+                    string strDesc;
+                    pRender.DeviceGetByIndex(0, "renderer::line-out", i, out strName, out strDesc);
+                    myLinesList.Add(strName);
+                    Console.WriteLine(myLinesList);
+                }
+            }
+
             // Act
-            string resultSource1Adding = await RestApiMethods.CreateNewSource(Environment.mplink_source); // bmd8kProSource
-            string resultSource2Adding = await RestApiMethods.CreateNewSource(Environment.webcamSource); // bmd8kProSource2
+            string resultSource1Adding = await RestApiMethods.CreateNewSource(Environment.bmdSource); 
+            string resultSource2Adding = await RestApiMethods.CreateNewSource(Environment.webcamSource); 
             string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.movMpeg4TimecodeSystemTime);
             string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destMovMpeg4TimecodeSystemTime);
-            string resultChannel1Setting = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name); // Environment.bmd8kProSource.Name
-            string resultChannel2Setting = await RestApiMethods.SetSourceForChannel(1, Environment.webcamSource.Name); // Environment.bmd8kProSource2.Name
+            string resultChannel1Setting = await RestApiMethods.SetSourceForChannel(0, Environment.bmdSource.Name); 
+            string resultChannel2Setting = await RestApiMethods.SetSourceForChannel(1, Environment.webcamSource.Name); 
             string resultDest1Setting = await RestApiMethods.SetDestToChannel(0, Environment.destMovMpeg4TimecodeSystemTime.Name);
             string resultDest2Setting = await RestApiMethods.SetDestToChannel(1, Environment.destMovMpeg4TimecodeSystemTime.Name);
             string resultSetConversion = await RestApiMethods.SetConversionSettings(Environment.conversionProgressive);
@@ -53,8 +99,8 @@ namespace DTRest.Tests
 
             Thread.Sleep(3000);
 
-            string pathToFirstFile = Environment.destMovMpeg4TimecodeSystemTime.Location + $"\\{Environment.mplink_source.Name}-{Environment.destMovMpeg4TimecodeSystemTime.Name}.mov";
-            string editedPathToFirstFile = Environment.destMovMpeg4TimecodeSystemTime.Location + $"\\ScenarioSyncRecording_{date}_{Environment.mplink_source.Name}-{Environment.destMovMpeg4TimecodeSystemTime.Name}.mov";
+            string pathToFirstFile = Environment.destMovMpeg4TimecodeSystemTime.Location + $"\\{Environment.bmdSource.Name}-{Environment.destMovMpeg4TimecodeSystemTime.Name}.mov";
+            string editedPathToFirstFile = Environment.destMovMpeg4TimecodeSystemTime.Location + $"\\ScenarioSyncRecording_{date}_{Environment.bmdSource.Name}-{Environment.destMovMpeg4TimecodeSystemTime.Name}.mov";
             string pathToSecondFile = Environment.destMovMpeg4TimecodeSystemTime.Location + $"\\{Environment.webcamSource.Name}-{Environment.destMovMpeg4TimecodeSystemTime.Name}.mov";
             string editedPathToSecondFile = Environment.destMovMpeg4TimecodeSystemTime.Location + $"\\ScenarioSyncRecording_{date}_{Environment.webcamSource.Name}-{Environment.destMovMpeg4TimecodeSystemTime.Name}.mov";
 
