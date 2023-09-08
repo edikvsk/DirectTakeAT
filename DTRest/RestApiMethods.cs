@@ -233,14 +233,16 @@ namespace DTRest
             return messageStateContent;
         }
 
-        public static async Task TakeAction()
+        public static async Task<string> TakeAction()
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\t Taking Action For The Message has invoked\n");
             using HttpRequestMessage takeActionRequest = new HttpRequestMessage(HttpMethod.Put, Program.url+"/app/dialog/ok");
             using HttpResponseMessage takeActionResponse = await HttpClient.SendAsync(takeActionRequest);
-            Console.WriteLine($"\nStatus: {takeActionResponse.StatusCode}\n");
+            string statusCode = takeActionResponse.StatusCode.ToString();
             var actionContent = await takeActionResponse.Content.ReadAsStringAsync();
+            Console.WriteLine("\nStatus: " + statusCode);
             Console.WriteLine("\nTaking Action For The Message response:" + actionContent);
+            return statusCode;
         }
 
         ///////////////////////////////////////////////// Devices ////////////////////////////////////////////////////////////////

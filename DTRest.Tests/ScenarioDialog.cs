@@ -28,39 +28,35 @@ namespace DTRest.Tests
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
 
+            async void CallPopUp()
+            {
+                string resultRemovingPreset = await RestApiMethods.RemovePreset(0);
+            }
+
             // Act                      
-            string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mp4H265Aac); //mp4_h265_aac
-            string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destinationMp4H265Aac); //destination_mp4_h265_aac
-            string resultRemovingPreset = await RestApiMethods.RemovePreset(0);
+            string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mp4H265Aac);
+            string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destinationMp4H265Aac); 
+            string resultRemovingPreset = "";
+            
+            Thread thread = new Thread(CallPopUp);
+            thread.Start();
+
+            Thread.Sleep(1000);
+
             string resultMessageState = await RestApiMethods.GetMessageState();
-            string[] messageStates = 
-            { 
-                "IsDialog",
-                "DialogContent", 
-                "DialogButtons" 
-            };
-            bool isEqual = true;
-            try
-            {
-                foreach (string state in messageStates)
-                {
-                    if (!resultMessageState.Contains(state))
-                    {
-                        isEqual = false;
-                        break;
-                    }
-                }
+            Thread.Sleep(1000);
+            string resultClickOk = await RestApiMethods.TakeAction();
+            Thread.Sleep(2000);
+            
+            output.WriteLine("\nResult of preset adding: " + resultPresetAdding);
+            output.WriteLine("\nResult of destination adding: " + resultAddingDest);
+            output.WriteLine("\nMessageState result: " + resultMessageState);
+            output.WriteLine("\nResult of clicking Ok on dialog button: " + resultClickOk);
 
-                output.WriteLine($"Required states in response:\n{string.Join(",\n", messageStates)}");
-                output.WriteLine($"\nResponse:\n{string.Join(",\n", resultMessageState)}");
-            }
-            catch (Exception e)
-            {
-                output.WriteLine(e.Message);
-            }
-
+            await Utils.ClearAllEntities();
+            
             // Assert
-            Assert.True(isEqual);
+            Assert.Equal("OK", resultClickOk);
 
         }
     }
