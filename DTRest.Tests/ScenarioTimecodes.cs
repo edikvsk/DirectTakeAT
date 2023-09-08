@@ -153,11 +153,11 @@ namespace DTRest.Tests
             myLive.ObjectStart(null);
 
             // Act
-            string addSource = await RestApiMethods.CreateNewSource(Environment.mplink_source); //bmd8kProSource
-            string addPreset = await RestApiMethods.CreatePreset(Environment.movMpeg4TimecodeSystemTime); //mp4HevcTimecodeSystemTime
-            string addDest = await RestApiMethods.CreateDestination(Environment.destMovMpeg4TimecodeSystemTime); //destMp4HevcTimecodeSystemTime
-            string setSource = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name); //Environment.bmd8kProSource.Name
-            string setDest = await RestApiMethods.SetDestToChannel(0, Environment.destMovMpeg4TimecodeSystemTime.Name);//Environment.destMp4HevcTimecodeSystemTime.Name
+            string addSource = await RestApiMethods.CreateNewSource(Environment.mplink_source); 
+            string addPreset = await RestApiMethods.CreatePreset(Environment.movMpeg4TimecodeSystemTime); 
+            string addDest = await RestApiMethods.CreateDestination(Environment.destMovMpeg4TimecodeSystemTime); 
+            string setSource = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name); 
+            string setDest = await RestApiMethods.SetDestToChannel(0, Environment.destMovMpeg4TimecodeSystemTime.Name);
             string startRec = await RestApiMethods.StartRecord(0);
 
             DateTime dateTime = DateTime.Now;
@@ -272,9 +272,9 @@ namespace DTRest.Tests
             myLive.ObjectStart(null);
 
             // Act
-            string addSource = await RestApiMethods.CreateNewSource(Environment.mplink_source); //bmd8kProSource
-            string addPreset = await RestApiMethods.CreatePreset(Environment.movCiscoTimecodeManual); // movH264TimecodeManual
-            string addDest = await RestApiMethods.CreateDestination(Environment.destMovCiscoTimecodeManual); //destMovH264TimecodeManual
+            string addSource = await RestApiMethods.CreateNewSource(Environment.mplink_source); 
+            string addPreset = await RestApiMethods.CreatePreset(Environment.movCiscoTimecodeManual); 
+            string addDest = await RestApiMethods.CreateDestination(Environment.destMovCiscoTimecodeManual); 
             string setSource = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
             string setDest = await RestApiMethods.SetDestToChannel(0, Environment.destMovCiscoTimecodeManual.Name);
             string startRec = await RestApiMethods.StartRecord(0);

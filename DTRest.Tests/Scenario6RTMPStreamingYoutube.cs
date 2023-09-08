@@ -90,7 +90,7 @@ namespace DTRest.Tests
             string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.bmdSource.Name);
             string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destRtmpH264Mp3.Name);
             string resultStartRec = await RestApiMethods.StartRecord(0);
-            Thread.Sleep(40000);
+            Thread.Sleep(5000);
             string resultStopRec = await RestApiMethods.StopRecord(0);
             
             output.WriteLine("\nSource adding result: " + resultSourceAdding);
