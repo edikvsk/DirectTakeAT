@@ -22,7 +22,7 @@ namespace DTRest.Tests
             this.output = output;
         }
 
-        [Fact, TestPriority(40)]
+        [Fact]
         public async void AppState()
         {
             // Arrange
@@ -32,14 +32,52 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
             // Act
-            string result = await RestApiMethods.AppState();
+            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+            string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mp4H265Aac);
+            string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destinationMp4H265Aac);
+            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
+            string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destinationMp4H265Aac.Name);
+            string dataAppStateResult = await RestApiMethods.GetAppState();
+            bool isTypeEqual = false;
 
-            output.WriteLine("Getting app state result: " + result);
 
-            // Assert
-            Assert.Equal("OK", result);
+            try
+            {
+                AppStateItem? appStateItem = JsonSerializer.Deserialize<AppStateItem>(dataAppStateResult);
+                isTypeEqual = true;
+                output.WriteLine($"\nResponse:" + dataAppStateResult);
+            }
+
+            catch (Exception e)
+            {
+                output.WriteLine($"{e.Message} + getting all states: " + dataAppStateResult);
+                Console.WriteLine("Get state error: " + e);
+            }
+
+            await Utils.ClearAllEntities();
+
+            //Assert
+            Assert.True(isTypeEqual);
+
         }
+
+
+
 
         [Fact, TestPriority(41)]
         public async void StartNewProject()

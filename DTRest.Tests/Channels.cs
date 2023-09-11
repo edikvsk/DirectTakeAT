@@ -10,6 +10,8 @@ using XUnit.Project;
 using XUnit.Project.Attributes;
 using XUnit.Project.Orderers;
 using MPLATFORMLib;
+using System.Threading.Channels;
+using MediaInfoLib;
 
 namespace DTRest.Tests
 {
@@ -111,6 +113,7 @@ namespace DTRest.Tests
             {
                 isChannelNotSetted = false;
             }
+
             string setDefaultGridSize = await RestApiMethods.SetGridSize(4);
 
             output.WriteLine("\nSetting grid size 1 cell result: " + result);
@@ -449,6 +452,7 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            bool isParametersCorrect = false;
 
             // Create mp://mplaylist source
             MLiveClass myLive = new MLiveClass();
@@ -470,8 +474,42 @@ namespace DTRest.Tests
             string addDest = await RestApiMethods.CreateDestination(Environment.destination);
             string addDestToChannel = await RestApiMethods.SetDestToChannel(0, Environment.destination.Name);
             string startRec = await RestApiMethods.StartRecord(0);
-            Thread.Sleep(1000);
+
+            DateTime dateTime = DateTime.Now;
+            string date = dateTime.ToString("dd.MM.yyyy_HH.mm.ss");
+
+            Thread.Sleep(10000);
             string stopRec = await RestApiMethods.StopRecord(0);
+
+            Thread.Sleep(3000);
+
+            string pathToFile = Environment.destination.Location + $"\\{Environment.mplink_source.Name}-{Environment.destination.Name}.asf";
+            string editedPathToFile = Environment.destination.Location + $"\\StartRecordingForChannel_{date}_{Environment.mplink_source.Name}_{Environment.destination.Name}.asf";
+
+            string format = "";
+            string videoCodec = "";
+            string audioCodec = "";
+
+            FileInfo file = new FileInfo(pathToFile);
+            if (file.Exists)
+            {
+                MediaInfo mediainfo = new MediaInfo();
+                mediainfo.Open(pathToFile);
+
+                format += mediainfo.Get(StreamKind.General, 0, "Format");
+                videoCodec += mediainfo.Get(StreamKind.Video, 0, "Format");
+                audioCodec += mediainfo.Get(StreamKind.Audio, 0, "Format");
+
+                if (format == "Windows Media" & videoCodec == "AVC" & audioCodec.Contains("MPEG Audio"))
+                {
+                    isParametersCorrect = true;
+                }
+                mediainfo.Close();
+
+                Thread.Sleep(2000);
+
+                file.MoveTo(editedPathToFile);
+            }
 
             await Utils.ClearAllEntities();
 
@@ -482,9 +520,12 @@ namespace DTRest.Tests
             output.WriteLine("\nAdding destination to channel result: " + addDestToChannel);
             output.WriteLine("\nStarting channel recording result: " + startRec);
             output.WriteLine("\nStoping channel recording result: " + stopRec);
+            output.WriteLine("\nExpected format: Windows Media. Actual format: " + format);
+            output.WriteLine("\nExpected video codec: AVC. Actual video codec: " + videoCodec);
+            output.WriteLine("\nExpected audio codec: MPEG Audio. Actual audio codec: " + audioCodec);
 
             //Assert
-            Assert.Equal(startRec, "OK");
+            Assert.True(isParametersCorrect);
         }
 
         [Fact]
@@ -497,6 +538,7 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            bool isParametersCorrect = false;
 
             // Create mp://mplaylist source
             MLiveClass myLive = new MLiveClass();
@@ -518,10 +560,44 @@ namespace DTRest.Tests
             string addDest = await RestApiMethods.CreateDestination(Environment.destination);
             string addDestToChannel = await RestApiMethods.SetDestToChannel(0, Environment.destination.Name);
             string startRec = await RestApiMethods.StartRecord(0);
+
+            DateTime dateTime = DateTime.Now;
+            string date = dateTime.ToString("dd.MM.yyyy_HH.mm.ss");
+
             Thread.Sleep(1000);
             string pause = await RestApiMethods.PauseRecord(0);
             Thread.Sleep(1000);
             string stopRec = await RestApiMethods.StopRecord(0);
+
+            Thread.Sleep(3000);
+
+            string pathToFile = Environment.destination.Location + $"\\{Environment.mplink_source.Name}-{Environment.destination.Name}.asf";
+            string editedPathToFile = Environment.destination.Location + $"\\PauseRecordingForChannel_{date}_{Environment.mplink_source.Name}_{Environment.destination.Name}.asf";
+
+            string format = "";
+            string videoCodec = "";
+            string audioCodec = "";
+
+            FileInfo file = new FileInfo(pathToFile);
+            if (file.Exists)
+            {
+                MediaInfo mediainfo = new MediaInfo();
+                mediainfo.Open(pathToFile);
+
+                format += mediainfo.Get(StreamKind.General, 0, "Format");
+                videoCodec += mediainfo.Get(StreamKind.Video, 0, "Format");
+                audioCodec += mediainfo.Get(StreamKind.Audio, 0, "Format");
+
+                if (format == "Windows Media" & videoCodec == "AVC" & audioCodec.Contains("MPEG Audio"))
+                {
+                    isParametersCorrect = true;
+                }
+                mediainfo.Close();
+
+                Thread.Sleep(2000);
+
+                file.MoveTo(editedPathToFile);
+            }
 
             await Utils.ClearAllEntities();
 
@@ -533,8 +609,12 @@ namespace DTRest.Tests
             output.WriteLine("\nStarting channel recording result: " + startRec);
             output.WriteLine("\nChannel recording pause result: " + pause);
             output.WriteLine("\nStoping channel recording result: " + stopRec);
+            output.WriteLine("\nExpected format: Windows Media. Actual format: " + format);
+            output.WriteLine("\nExpected video codec: AVC. Actual video codec: " + videoCodec);
+            output.WriteLine("\nExpected audio codec: MPEG Audio. Actual audio codec: " + audioCodec);
 
             //Assert
+            Assert.True(isParametersCorrect);
             Assert.Equal(pause, "OK");
         }
 
@@ -549,6 +629,7 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            bool isParametersCorrect = false;
 
             // Create mp://mplaylist source
             MLiveClass myLive = new MLiveClass();
@@ -570,8 +651,43 @@ namespace DTRest.Tests
             string addDest = await RestApiMethods.CreateDestination(Environment.destination);
             string addDestToChannel = await RestApiMethods.SetDestToChannel(0, Environment.destination.Name);
             string startRec = await RestApiMethods.StartRecord(0);
-            Thread.Sleep(1000);
+
+            DateTime dateTime = DateTime.Now;
+            string date = dateTime.ToString("dd.MM.yyyy_HH.mm.ss");
+
+            Thread.Sleep(10000);
             string stopRec = await RestApiMethods.StopRecord(0);
+
+            Thread.Sleep(3000);
+
+            string pathToFile = Environment.destination.Location + $"\\{Environment.mplink_source.Name}-{Environment.destination.Name}.asf";
+            string editedPathToFile = Environment.destination.Location + $"\\StopRecordingForChannel_{date}_{Environment.mplink_source.Name}_{Environment.destination.Name}.asf";
+
+            string format = "";
+            string videoCodec = "";
+            string audioCodec = "";
+
+            FileInfo file = new FileInfo(pathToFile);
+            if (file.Exists)
+            {
+                MediaInfo mediainfo = new MediaInfo();
+                mediainfo.Open(pathToFile);
+
+                format += mediainfo.Get(StreamKind.General, 0, "Format");
+                videoCodec += mediainfo.Get(StreamKind.Video, 0, "Format");
+                audioCodec += mediainfo.Get(StreamKind.Audio, 0, "Format");
+
+                if (format == "Windows Media" & videoCodec == "AVC" & audioCodec.Contains("MPEG Audio"))
+                {
+                    isParametersCorrect = true;
+                }
+
+                mediainfo.Close();
+
+                Thread.Sleep(2000);
+
+                file.MoveTo(editedPathToFile);
+            }
 
             await Utils.ClearAllEntities();
 
@@ -582,8 +698,12 @@ namespace DTRest.Tests
             output.WriteLine("\nAdding destination to channel result: " + addDestToChannel);
             output.WriteLine("\nStarting channel recording result: " + startRec);
             output.WriteLine("\nStoping channel recording result: " + stopRec);
+            output.WriteLine("\nExpected format: Windows Media. Actual format: " + format);
+            output.WriteLine("\nExpected video codec: AVC. Actual video codec: " + videoCodec);
+            output.WriteLine("\nExpected audio codec: MPEG Audio. Actual audio codec: " + audioCodec);
 
             //Assert
+            Assert.True(isParametersCorrect);
             Assert.Equal(stopRec, "OK");
         }
 
@@ -597,6 +717,8 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
+            bool isParametersCorrect = false;
 
             // Create mp://mplaylist source
             MLiveClass myLive = new MLiveClass();
@@ -623,10 +745,63 @@ namespace DTRest.Tests
             string enableInSyncFirstCh = await RestApiMethods.EnableInSync(0);
             string enableInSyncSecondCh = await RestApiMethods.EnableInSync(1);
             string startSyncRec = await RestApiMethods.SyncRecStart();
+
+            DateTime dateTime = DateTime.Now;
+            string date = dateTime.ToString("dd.MM.yyyy_HH.mm.ss");
+
             Thread.Sleep(1000);
             string stopSyncRec = await RestApiMethods.SyncRecStop();
             string disableInSyncFirstCh = await RestApiMethods.DisableInSync(0);
             string disableInSyncSecondCh = await RestApiMethods.DisableInSync(1);
+
+            Thread.Sleep(3000);
+
+            string pathToFirstFile = Environment.destination.Location + $"\\{Environment.mplink_source.Name}-{Environment.destination.Name}.asf";
+            string editedPathToFirstFile = Environment.destination.Location + $"\\StartSynchronousRecording_{date}_{Environment.mplink_source.Name}_{Environment.destination.Name}.asf";
+            string pathToSecondFile = Environment.destination.Location + $"\\{Environment.webcamSource.Name}-{Environment.destination.Name}.asf";
+            string editedPathToSecondFile = Environment.destination.Location + $"\\StartSynchronousRecording_{date}_{Environment.webcamSource.Name}_{Environment.destination.Name}.asf";
+
+            string formatFirstFile = "";
+            string videoCodecFirstFile = "";
+            string audioCodecFirstFile = "";
+            string formatSecondFile = "";
+            string videoCodecSecondFile = "";
+            string audioCodecSecondFile = "";
+
+            FileInfo firstFile = new FileInfo(pathToFirstFile);
+            FileInfo secondFile = new FileInfo(pathToSecondFile);
+
+            if (firstFile.Exists && secondFile.Exists)
+            {
+                MediaInfo mediainfo1 = new MediaInfo();
+                MediaInfo mediainfo2 = new MediaInfo();
+
+                mediainfo1.Open(pathToFirstFile);
+
+                formatFirstFile += mediainfo1.Get(StreamKind.General, 0, "Format");
+                videoCodecFirstFile += mediainfo1.Get(StreamKind.Video, 0, "Format");
+                audioCodecFirstFile += mediainfo1.Get(StreamKind.Audio, 0, "Format");
+
+                mediainfo2.Open(pathToSecondFile);
+
+                formatSecondFile += mediainfo2.Get(StreamKind.General, 0, "Format");
+                videoCodecSecondFile += mediainfo2.Get(StreamKind.Video, 0, "Format");
+                audioCodecSecondFile += mediainfo2.Get(StreamKind.Audio, 0, "Format");
+
+                if (formatFirstFile == "Windows Media" & videoCodecFirstFile == "AVC" & audioCodecFirstFile.Contains("MPEG Audio") &
+                    formatSecondFile == "Windows Media" & videoCodecSecondFile == "AVC" & audioCodecSecondFile.Contains("MPEG Audio"))
+                {
+                    isParametersCorrect = true;
+                } 
+
+                mediainfo1.Close();
+                mediainfo2.Close();
+
+                Thread.Sleep(2000);
+
+                firstFile.MoveTo(editedPathToFirstFile);
+                secondFile.MoveTo(editedPathToSecondFile);
+            }         
 
             await Utils.ClearAllEntities();
 
@@ -644,9 +819,16 @@ namespace DTRest.Tests
             output.WriteLine("\nStoping sync recording result: " + stopSyncRec);
             output.WriteLine("\nDisabling <in sync> flag to first channel result: " + disableInSyncFirstCh);
             output.WriteLine("\nDisabling <in sync> flag to second channel result: " + disableInSyncSecondCh);
+            output.WriteLine("\nExpected format of first file: Windows Media. Actual format: " + formatFirstFile);
+            output.WriteLine("\nExpected video codec of first file: AVC. Actual video codec: " + videoCodecFirstFile);
+            output.WriteLine("\nExpected audio codec of first file: MPEG Audio. Actual audio codec: " + audioCodecFirstFile);
+            output.WriteLine("\nExpected format of second file: Windows Media. Actual format: " + formatSecondFile);
+            output.WriteLine("\nExpected video codec of second file: AVC. Actual video codec: " + videoCodecSecondFile);
+            output.WriteLine("\nExpected audio codec of second file: MPEG Audio. Actual audio codec: " + audioCodecSecondFile);
 
 
             //Assert
+            Assert.True(isParametersCorrect);
             Assert.Equal(startSyncRec, "OK");
         }
 
@@ -660,6 +842,8 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
+            bool isParametersCorrect = false;
 
             // Create mp://mplaylist source
             MLiveClass myLive = new MLiveClass();
@@ -686,12 +870,65 @@ namespace DTRest.Tests
             string enableInSyncFirstCh = await RestApiMethods.EnableInSync(0);
             string enableInSyncSecondCh = await RestApiMethods.EnableInSync(1);
             string startSyncRec = await RestApiMethods.SyncRecStart();
+
+            DateTime dateTime = DateTime.Now;
+            string date = dateTime.ToString("dd.MM.yyyy_HH.mm.ss");
+
             Thread.Sleep(1000);
             string pause = await RestApiMethods.SyncRecPause();
             Thread.Sleep(1000);
             string stopSyncRec = await RestApiMethods.SyncRecStop();
             string disableInSyncFirstCh = await RestApiMethods.DisableInSync(0);
             string disableInSyncSecondCh = await RestApiMethods.DisableInSync(1);
+
+            Thread.Sleep(3000);
+
+            string pathToFirstFile = Environment.destination.Location + $"\\{Environment.mplink_source.Name}-{Environment.destination.Name}.asf";
+            string editedPathToFirstFile = Environment.destination.Location + $"\\StartSynchronousRecording_{date}_{Environment.mplink_source.Name}_{Environment.destination.Name}.asf";
+            string pathToSecondFile = Environment.destination.Location + $"\\{Environment.webcamSource.Name}-{Environment.destination.Name}.asf";
+            string editedPathToSecondFile = Environment.destination.Location + $"\\StartSynchronousRecording_{date}_{Environment.webcamSource.Name}_{Environment.destination.Name}.asf";
+
+            string formatFirstFile = "";
+            string videoCodecFirstFile = "";
+            string audioCodecFirstFile = "";
+            string formatSecondFile = "";
+            string videoCodecSecondFile = "";
+            string audioCodecSecondFile = "";
+
+            FileInfo firstFile = new FileInfo(pathToFirstFile);
+            FileInfo secondFile = new FileInfo(pathToSecondFile);
+
+            if (firstFile.Exists && secondFile.Exists)
+            {
+                MediaInfo mediainfo1 = new MediaInfo();
+                MediaInfo mediainfo2 = new MediaInfo();
+
+                mediainfo1.Open(pathToFirstFile);
+
+                formatFirstFile += mediainfo1.Get(StreamKind.General, 0, "Format");
+                videoCodecFirstFile += mediainfo1.Get(StreamKind.Video, 0, "Format");
+                audioCodecFirstFile += mediainfo1.Get(StreamKind.Audio, 0, "Format");
+
+                mediainfo2.Open(pathToSecondFile);
+
+                formatSecondFile += mediainfo2.Get(StreamKind.General, 0, "Format");
+                videoCodecSecondFile += mediainfo2.Get(StreamKind.Video, 0, "Format");
+                audioCodecSecondFile += mediainfo2.Get(StreamKind.Audio, 0, "Format");
+
+                if (formatFirstFile == "Windows Media" & videoCodecFirstFile == "AVC" & audioCodecFirstFile.Contains("MPEG Audio") &
+                    formatSecondFile == "Windows Media" & videoCodecSecondFile == "AVC" & audioCodecSecondFile.Contains("MPEG Audio"))
+                {
+                    isParametersCorrect = true;
+                }
+
+                mediainfo1.Close();
+                mediainfo2.Close();
+
+                Thread.Sleep(2000);
+
+                firstFile.MoveTo(editedPathToFirstFile);
+                secondFile.MoveTo(editedPathToSecondFile);
+            }
 
             await Utils.ClearAllEntities();
 
@@ -710,8 +947,15 @@ namespace DTRest.Tests
             output.WriteLine("\nStoping sync recording result: " + stopSyncRec);
             output.WriteLine("\nDisabling <in sync> flag to first channel result: " + disableInSyncFirstCh);
             output.WriteLine("\nDisabling <in sync> flag to second channel result: " + disableInSyncSecondCh);
+            output.WriteLine("\nExpected format of first file: Windows Media. Actual format: " + formatFirstFile);
+            output.WriteLine("\nExpected video codec of first file: AVC. Actual video codec: " + videoCodecFirstFile);
+            output.WriteLine("\nExpected audio codec of first file: MPEG Audio. Actual audio codec: " + audioCodecFirstFile);
+            output.WriteLine("\nExpected format of second file: Windows Media. Actual format: " + formatSecondFile);
+            output.WriteLine("\nExpected video codec of second file: AVC. Actual video codec: " + videoCodecSecondFile);
+            output.WriteLine("\nExpected audio codec of second file: MPEG Audio. Actual audio codec: " + audioCodecSecondFile);
 
             //Assert
+            Assert.True(isParametersCorrect);
             Assert.Equal(pause, "OK");
         }
 
@@ -725,6 +969,7 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+            bool isParametersCorrect = false;
 
             // Create mp://mplaylist source
             MLiveClass myLive = new MLiveClass();
@@ -751,10 +996,63 @@ namespace DTRest.Tests
             string enableInSyncFirstCh = await RestApiMethods.EnableInSync(0);
             string enableInSyncSecondCh = await RestApiMethods.EnableInSync(1);
             string startSyncRec = await RestApiMethods.SyncRecStart();
+
+            DateTime dateTime = DateTime.Now;
+            string date = dateTime.ToString("dd.MM.yyyy_HH.mm.ss");
+
             Thread.Sleep(1000);
             string stopSyncRec = await RestApiMethods.SyncRecStop();
             string disableInSyncFirstCh = await RestApiMethods.DisableInSync(0);
             string disableInSyncSecondCh = await RestApiMethods.DisableInSync(1);
+
+            Thread.Sleep(3000);
+
+            string pathToFirstFile = Environment.destination.Location + $"\\{Environment.mplink_source.Name}-{Environment.destination.Name}.asf";
+            string editedPathToFirstFile = Environment.destination.Location + $"\\StartSynchronousRecording_{date}_{Environment.mplink_source.Name}_{Environment.destination.Name}.asf";
+            string pathToSecondFile = Environment.destination.Location + $"\\{Environment.webcamSource.Name}-{Environment.destination.Name}.asf";
+            string editedPathToSecondFile = Environment.destination.Location + $"\\StartSynchronousRecording_{date}_{Environment.webcamSource.Name}_{Environment.destination.Name}.asf";
+
+            string formatFirstFile = "";
+            string videoCodecFirstFile = "";
+            string audioCodecFirstFile = "";
+            string formatSecondFile = "";
+            string videoCodecSecondFile = "";
+            string audioCodecSecondFile = "";
+
+            FileInfo firstFile = new FileInfo(pathToFirstFile);
+            FileInfo secondFile = new FileInfo(pathToSecondFile);
+
+            if (firstFile.Exists && secondFile.Exists)
+            {
+                MediaInfo mediainfo1 = new MediaInfo();
+                MediaInfo mediainfo2 = new MediaInfo();
+
+                mediainfo1.Open(pathToFirstFile);
+
+                formatFirstFile += mediainfo1.Get(StreamKind.General, 0, "Format");
+                videoCodecFirstFile += mediainfo1.Get(StreamKind.Video, 0, "Format");
+                audioCodecFirstFile += mediainfo1.Get(StreamKind.Audio, 0, "Format");
+
+                mediainfo2.Open(pathToSecondFile);
+
+                formatSecondFile += mediainfo2.Get(StreamKind.General, 0, "Format");
+                videoCodecSecondFile += mediainfo2.Get(StreamKind.Video, 0, "Format");
+                audioCodecSecondFile += mediainfo2.Get(StreamKind.Audio, 0, "Format");
+
+                if (formatFirstFile == "Windows Media" & videoCodecFirstFile == "AVC" & audioCodecFirstFile.Contains("MPEG Audio") &
+                    formatSecondFile == "Windows Media" & videoCodecSecondFile == "AVC" & audioCodecSecondFile.Contains("MPEG Audio"))
+                {
+                    isParametersCorrect = true;
+                }
+
+                mediainfo1.Close();
+                mediainfo2.Close();
+
+                Thread.Sleep(2000);
+
+                firstFile.MoveTo(editedPathToFirstFile);
+                secondFile.MoveTo(editedPathToSecondFile);
+            }
 
             await Utils.ClearAllEntities();
 
@@ -772,9 +1070,127 @@ namespace DTRest.Tests
             output.WriteLine("\nStoping sync recording result: " + stopSyncRec);
             output.WriteLine("\nDisabling <in sync> flag to first channel result: " + disableInSyncFirstCh);
             output.WriteLine("\nDisabling <in sync> flag to second channel result: " + disableInSyncSecondCh);
+            output.WriteLine("\nExpected format of first file: Windows Media. Actual format: " + formatFirstFile);
+            output.WriteLine("\nExpected video codec of first file: AVC. Actual video codec: " + videoCodecFirstFile);
+            output.WriteLine("\nExpected audio codec of first file: MPEG Audio. Actual audio codec: " + audioCodecFirstFile);
+            output.WriteLine("\nExpected format of second file: Windows Media. Actual format: " + formatSecondFile);
+            output.WriteLine("\nExpected video codec of second file: AVC. Actual video codec: " + videoCodecSecondFile);
+            output.WriteLine("\nExpected audio codec of second file: MPEG Audio. Actual audio codec: " + audioCodecSecondFile);
 
             //Assert
+            Assert.True(isParametersCorrect);
             Assert.Equal(stopSyncRec, "OK");
+        }
+
+        [Fact]
+        public async void GetChannels()
+        {
+            // Arrange
+            if (Environment.httpClient == null)
+            {
+                Environment.httpClient = new HttpClient();
+                Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
+            }
+            RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
+            // Act
+            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+            string resultSource2Adding = await RestApiMethods.CreateNewSource(Environment.bmdSource);
+            string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mp4H265Aac);
+            string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destinationMp4H265Aac);
+            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
+            string resultChannel2Setting = await RestApiMethods.SetSourceForChannel(1, Environment.bmdSource.Name);
+            string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destinationMp4H265Aac.Name);
+            string resultGettingChannels = await RestApiMethods.GetAllChannels();
+            bool isTypeEqual = false;
+            try
+            {
+                List<ChannelRequest>? channels = JsonSerializer.Deserialize<List<ChannelRequest>>(resultGettingChannels);
+                isTypeEqual = true;;
+                output.WriteLine($"\nResponse:" + resultGettingChannels);
+            }
+
+            catch (Exception e)
+            {
+                output.WriteLine($"{e.Message} + getting all channels: " + resultGettingChannels);
+                Console.WriteLine("Get channels error: " + e);
+            }
+
+            await Utils.ClearAllEntities();
+
+            //Assert
+            Assert.True(isTypeEqual);   
+
+        }
+
+        [Fact]
+        public async void GetChannel()
+        {
+            // Arrange
+            if (Environment.httpClient == null)
+            {
+                Environment.httpClient = new HttpClient();
+                Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
+            }
+            RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
+
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
+            // Act
+            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+            string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mp4H265Aac);
+            string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destinationMp4H265Aac);
+            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
+            string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destinationMp4H265Aac.Name);
+            string resultGettingChannel = await RestApiMethods.GetChannelStat(0);
+
+            bool isEqual = false;
+
+            try
+            {
+                ChannelRequest? channels = JsonSerializer.Deserialize<ChannelRequest>(resultGettingChannel);
+                output.WriteLine($"\nResponse: " + resultGettingChannel);
+                if (channels.SourceName == Environment.mplink_source.Name && channels.Destinations.Contains(Environment.destinationMp4H265Aac.Name))
+                {
+                    isEqual = true;
+                }
+            }
+
+            catch (Exception e)
+            {
+                output.WriteLine($"{e.Message} + getting channel: " + resultGettingChannel);
+                Console.WriteLine("Get channel error: " + e);
+            }
+            
+            await Utils.ClearAllEntities();
+
+
+            //Assert
+            Assert.True(isEqual);
         }
     }
 }

@@ -8,7 +8,8 @@ namespace DTRest.Models
 {
     public class SourceRequest
     {
-        public SourceRequest(string _audg, object _auddev, object _ltctc, string _vidformat, string _vidline,
+        public SourceRequest() { }
+        public SourceRequest(double _audg, object _auddev, object _ltctc, string _vidformat, string _vidline,
             int _streambuf, string _streamurl, string _name, object _viddev)
         {
             AudioGain = _audg;
@@ -21,7 +22,7 @@ namespace DTRest.Models
             Name = _name;
             VideoDevice = _viddev;
         }
-        public string AudioGain { get; set; }
+        public double AudioGain { get; set; }
         public object AudioDevice { get; set; }
         public object LTCTimecode { get; set; }
         public string VideoFormat { get; set; }
