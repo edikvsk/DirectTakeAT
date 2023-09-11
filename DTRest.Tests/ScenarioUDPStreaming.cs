@@ -35,8 +35,21 @@ namespace DTRest.Tests
             
             MFileClass _myFile = new MFileClass();
 
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.ObjectStart(null);
+
             // Act
-            string result_source_adding = await RestApiMethods.CreateNewSource(Environment.mplink_source); // bmd8kProSource 
+            string result_source_adding = await RestApiMethods.CreateNewSource(Environment.mplink_source);  
             string result_preset_adding = await RestApiMethods.CreatePreset(Environment.udpIntelQuickSyncHevcAac); // udpHevcAac для AMD-машины
             string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destUdpIntelQuickSyncHevcAac); // destUdpHevcAac для AMD-машины
             string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);

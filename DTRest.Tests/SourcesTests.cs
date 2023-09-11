@@ -106,8 +106,8 @@ namespace DTRest.Tests
 
             catch (Exception e)
             {
-                output.WriteLine($"{e.Message} + getting all presets: " + sources);
-                Console.WriteLine("Get preset error: " + e);
+                output.WriteLine($"{e.Message} + getting sources: " + sources);
+                Console.WriteLine("Get source error: " + e);
             }
 
             output.WriteLine("\nAdding first source: " + resultAddingSource);

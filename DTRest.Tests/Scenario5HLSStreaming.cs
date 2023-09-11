@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using XUnit.Project.Attributes;
 using Xunit;
 using Xunit.Abstractions;
+using MPLATFORMLib;
 
 namespace DTRest.Tests
 {
@@ -30,25 +31,77 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
-            
+
+            // Play file
+            MFileClass mFile = new MFileClass();
+            mFile.FileNameSet(Environment.dirFileToPlay, "");
+            Thread.Sleep(2000);
+            mFile.FilePlayStart();
+            mFile.PropsSet("loop", "true");
+            // Create an instance of MRenderer object
+            MRendererClass pRender = new MRendererClass();
+            //Enumerate devices
+            int devices = 0;
+
+            pRender.DeviceGetCount(0, "renderer", out devices);
+
+            List<string> renderersList = new List<string>();
+            for (int i = 0; i < devices; i++)
+            {
+                string strName;
+                string strXML;
+                pRender.DeviceGetByIndex(0, "renderer", i, out strName, out strXML);
+                renderersList.Add(strName);
+            }
+
+            pRender.DeviceSet("renderer", Environment.bmd_renderer, "");
+            // Set output line
+            int nCount = 0;
+            try
+            {
+                pRender.DeviceGetCount(0, "renderer::line-out", out nCount);
+
+            }
+            catch { }
+
+            List<string> myLinesList = new List<string>();
+            if (nCount > 0)
+            {
+                for (int i = 0; i < nCount; i++)
+                {
+                    string strName;
+                    string strDesc;
+                    pRender.DeviceGetByIndex(0, "renderer::line-out", i, out strName, out strDesc);
+                    myLinesList.Add(strName);
+                    Console.WriteLine(myLinesList);
+                }
+            }
+
+            // Set the desired line
+            pRender.DeviceSet("renderer::line-out", myLinesList[0], "");
+            // Start output
+            (pRender as IMObject).ObjectStart(mFile);
+
+            Thread.Sleep(2000);
+
             // Act
-            string result_source_adding = await RestApiMethods.CreateNewSource(Environment.bmdSource);
-            string result_preset_adding = await RestApiMethods.CreatePreset(Environment.hlsHevcAtsc);
-            string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destHlsHevcAtsc);
-            string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, Environment.bmdSource.Name);
-            string result_dest_setting = await RestApiMethods.SetDestToChannel(0, Environment.destHlsHevcAtsc.Name);
-            string result_start_rec = await RestApiMethods.StartRecord(0);
-            Thread.Sleep(30000);
-            string result_stop_rec = await RestApiMethods.StopRecord(0);
+            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.bmdSource);
+            string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.hlsHevcAtsc);
+            string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destHlsHevcAtsc);
+            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.bmdSource.Name);
+            string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destHlsHevcAtsc.Name);
+            string resultStartRec = await RestApiMethods.StartRecord(0);
+            Thread.Sleep(60000);
+            string resultStopRec = await RestApiMethods.StopRecord(0);
             
-            output.WriteLine("\nSource adding result:" + result_source_adding);
-            output.WriteLine("\nPreset adding result:" + result_preset_adding);
-            output.WriteLine("\nDestination adding result" + result_adding_dest);
+            output.WriteLine("\nSource adding result: " + resultSourceAdding);
+            output.WriteLine("\nPreset adding result: " + resultPresetAdding);
+            output.WriteLine("\nDestination adding result: " + resultAddingDest);
 
             await Utils.ClearAllEntities();
             
             //Assert 
-            Assert.Equal("OK", result_stop_rec);
+            Assert.Equal("OK", resultStopRec);
         }
     }
 }

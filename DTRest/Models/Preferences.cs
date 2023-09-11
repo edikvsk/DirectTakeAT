@@ -9,7 +9,7 @@ namespace DTRest.Models
     public class Preferences
     {
         public Preferences(bool _openasync, bool _startatstarup, bool _alwaysshowaudiometers, bool _alwaysshowstatistics, bool _previewstretch,
-            bool _loadlastsession, int _previewrefresh, string _logfolder)
+            bool _loadlastsession, int _previewrefresh, string _logfolder, bool _isadjustpreview, bool _isNotificationAdmin)
         {
             OpenAsync = _openasync;
             StartArStartup = _startatstarup;
@@ -19,7 +19,10 @@ namespace DTRest.Models
             LoadLastSession = _loadlastsession;
             PreviewRefresh = _previewrefresh;
             LogFolder = _logfolder;
+            IsAdjustPreview = _isadjustpreview;
+            IsNotificationAdmin = _isNotificationAdmin;
         }
+        public Preferences() { }
         public bool OpenAsync { get; set; }
         public bool StartArStartup { get; set; }
         public bool AlwaysShowAudioMeters { get; set; }
@@ -28,5 +31,8 @@ namespace DTRest.Models
         public bool LoadLastSession { get; set; }
         public int PreviewRefresh { get; set; }
         public string LogFolder { get; set; }
+        public bool IsAdjustPreview { get; set; }
+        public bool IsNotificationAdmin { get; set; }
+
     }
 }
