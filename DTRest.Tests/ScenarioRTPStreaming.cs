@@ -3,6 +3,8 @@ using MPLATFORMLib;
 
 namespace DTRest.Tests
 {
+    [Collection("Sequential")]
+
     public class ScenarioRTPStreaming
     {
         private readonly ITestOutputHelper output;

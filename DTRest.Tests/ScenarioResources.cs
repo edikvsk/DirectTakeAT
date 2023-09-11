@@ -9,6 +9,8 @@ using JsonSerializer = System.Text.Json.JsonSerializer;
 
 namespace DTRest.Tests
 {
+    [Collection("Sequential")]
+
     public class ScenarioResources
     {
         private readonly ITestOutputHelper output;

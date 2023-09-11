@@ -9,6 +9,8 @@ using Xunit.Abstractions;
 
 namespace DTRest.Tests
 {
+    [Collection("Sequential")]
+
     public class ScenarioRecordingPTZ
     {
         private readonly ITestOutputHelper output;

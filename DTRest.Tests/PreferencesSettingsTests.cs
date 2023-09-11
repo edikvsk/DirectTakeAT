@@ -4,6 +4,8 @@ using JsonSerializer = System.Text.Json.JsonSerializer;
 
 namespace DTRest.Tests
 {
+    [Collection("Sequential")]
+
     public class PreferencesSettingsTests
     {
         private readonly ITestOutputHelper output;

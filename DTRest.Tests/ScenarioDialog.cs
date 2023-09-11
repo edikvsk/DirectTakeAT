@@ -7,6 +7,8 @@ using Xunit.Abstractions;
 
 namespace DTRest.Tests
 {
+    [Collection("Sequential")]
+
     public class ScenarioDialog
     {
         private readonly ITestOutputHelper output;
