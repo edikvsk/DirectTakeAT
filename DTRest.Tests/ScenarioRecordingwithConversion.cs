@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using XUnit.Project.Attributes;
 using Xunit;
 using Xunit.Abstractions;
 using MediaInfoLib;
@@ -22,7 +21,7 @@ namespace DTRest.Tests
             this.output = output;
         }
 
-        [Fact, TestPriority(10)]
+        [Fact]
         public async void bmdRecConvDefault()
         {
             // Arrange
@@ -143,7 +142,7 @@ namespace DTRest.Tests
             Assert.True(isParametersCorrect);
         }
 
-        [Fact, TestPriority(11)]
+        [Fact]
         public async void bmdRecConvField1First()
         {
             // Arrange
@@ -225,7 +224,7 @@ namespace DTRest.Tests
             Assert.True(isParametersCorrect); 
         }
 
-        [Fact, TestPriority(12)]
+        [Fact]
         public async void bmdRecConvField2First()
         {
             // Arrange
@@ -310,7 +309,7 @@ namespace DTRest.Tests
             Assert.True(isParametersCorrect);
         }
 
-        [Fact, TestPriority(13)]
+        [Fact]
         public async void bmdRecConvProgressive()
         {
             // Arrange
@@ -390,7 +389,7 @@ namespace DTRest.Tests
             Assert.True(isParametersCorrect);
         }
 
-        [Fact, TestPriority(14)]
+        [Fact]
         public async void bmdRecConvInverse()
         {
             // Arrange
@@ -469,7 +468,7 @@ namespace DTRest.Tests
             Assert.True(isParametersCorrect);
         }
 
-        [Fact, TestPriority(15)]
+        [Fact]
         public async void bmdRecConvOneField()
         {
             // Arrange
@@ -552,7 +551,7 @@ namespace DTRest.Tests
 
         }
 
-        [Fact, TestPriority(16)]
+        [Fact]
         public async void bmdRecConvDeinterlaceF1()
         {
             // Arrange
@@ -632,7 +631,7 @@ namespace DTRest.Tests
         
     }
 
-        [Fact, TestPriority(17)]
+        [Fact]
         public async void bmdRecConvDeinterlaceF2()
         {
             // Arrange

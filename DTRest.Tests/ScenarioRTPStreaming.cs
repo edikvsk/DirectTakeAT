@@ -1,5 +1,4 @@
-﻿using XUnit.Project.Attributes;
-using Xunit.Abstractions;
+﻿using Xunit.Abstractions;
 using MPLATFORMLib;
 
 namespace DTRest.Tests
@@ -13,7 +12,7 @@ namespace DTRest.Tests
             this.output = output;
         }
 
-        [Fact, TestPriority(49)]
+        [Fact]
         public async void rtpStreaming()
         {
             // Arrange

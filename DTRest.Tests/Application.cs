@@ -6,9 +6,6 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Text.Json;
 using Xunit.Abstractions;
-using XUnit.Project;
-using XUnit.Project.Attributes;
-using XUnit.Project.Orderers;
 using MPLATFORMLib;
 
 namespace DTRest.Tests
@@ -81,7 +78,7 @@ namespace DTRest.Tests
 
 
 
-        [Fact, TestPriority(41)]
+        [Fact]
         public async void StartNewProject()
         {
             // Arrange
@@ -144,7 +141,7 @@ namespace DTRest.Tests
             Assert.True(result);
         }
 
-        [Fact, TestPriority(42)]
+        [Fact]
         public async void SaveProject()
         {
             // Arrange
@@ -202,7 +199,7 @@ namespace DTRest.Tests
             Assert.True(result);
         }
 
-        [Fact, TestPriority(43)]
+        [Fact]
         public async void LoadProject()
         {
             // Arrange

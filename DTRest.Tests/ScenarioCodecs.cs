@@ -6,7 +6,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Xunit.Abstractions;
-using XUnit.Project.Attributes;
 using JsonSerializer = System.Text.Json.JsonSerializer;
 
 namespace DTRest.Tests
@@ -20,7 +19,7 @@ namespace DTRest.Tests
             this.output = output;
         }
 
-        [Fact, TestPriority(000)]
+        [Fact]
         public async void GetLocalEncodingContainers()
         {
             // Arrange
@@ -50,7 +49,7 @@ namespace DTRest.Tests
             Assert.True(isEqual);
         }
 
-        [Fact, TestPriority(000)]
+        [Fact]
         public async void GetNetworkEncodingContainers()
         {
             // Arrange

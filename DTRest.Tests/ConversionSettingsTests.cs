@@ -5,7 +5,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Text.Json;
-using XUnit.Project.Attributes;
 using Microsoft.VisualStudio.TestPlatform.Utilities;
 using Xunit.Abstractions;
 //using JsonSerializer = System.Text.Json.JsonSerializer;
@@ -23,7 +22,7 @@ namespace DTRest.Tests
             this.output = output;
         }
 
-        [Fact, TestPriority(44)]
+        [Fact]
         public async void GetConversionSettings()
         {
             // Arrange
@@ -58,7 +57,7 @@ namespace DTRest.Tests
             Assert.True(isTypeEqual);
         }
 
-        [Fact, TestPriority(45)]
+        [Fact]
         public async void SetConversionSettings()
         {
             // Arrange
@@ -96,7 +95,7 @@ namespace DTRest.Tests
             Assert.True(isConfigsEqual);
         }
 
-        [Fact, TestPriority(46)]
+        [Fact]
         public async void GetConversionConfig()
         {
             // Arrange

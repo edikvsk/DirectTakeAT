@@ -8,7 +8,6 @@ using System.Text.Json;
 using JsonSerializer = System.Text.Json.JsonSerializer;
 using Xunit;
 using Xunit.Abstractions;
-using XUnit.Project.Attributes;
 
 namespace DTRest.Tests
 {
@@ -23,7 +22,7 @@ namespace DTRest.Tests
             this.output = output;
         }
 
-        [Fact, TestPriority(35)]
+        [Fact]
         public async void CreateDestination()
         {
             // Arrange
@@ -46,7 +45,7 @@ namespace DTRest.Tests
             Assert.Equal("OK", result);   
         }
 
-        [Fact, TestPriority(36)]
+        [Fact]
         public async void GetDestination()
         {
             // Arrange
@@ -81,7 +80,7 @@ namespace DTRest.Tests
             Assert.True(isTypeEqual);
         }
 
-        [Fact, TestPriority(37)]
+        [Fact]
         public async void GetDestinations()
         {
             // Arrange
@@ -118,7 +117,7 @@ namespace DTRest.Tests
             Assert.True(isTypeEqual);
         }
 
-        [Fact, TestPriority(38)]
+        [Fact]
         public async void UpdateDestination()
         {
             // Arrange
@@ -143,7 +142,7 @@ namespace DTRest.Tests
             Assert.Equal("OK", updatingResult);
         }
 
-        [Fact, TestPriority(39)]
+        [Fact]
         public async void RemoveDestination()
         {
             // Arrange

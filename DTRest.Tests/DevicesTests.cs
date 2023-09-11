@@ -10,7 +10,6 @@ using Newtonsoft.Json;
 using System.Text.Json;
 using JsonSerializer = System.Text.Json.JsonSerializer;
 using Xunit.Abstractions;
-using XUnit.Project.Attributes;
 
 namespace DTRest.Tests
 {
@@ -25,7 +24,7 @@ namespace DTRest.Tests
             this.output = output;
         }
 
-        [Fact, TestPriority(47)]
+        [Fact]
         public async void GetAudioDevices()
         {
             // Arrange
@@ -56,7 +55,7 @@ namespace DTRest.Tests
             Assert.True(isTypeEqual);
         }
 
-        [Fact, TestPriority(48)]
+        [Fact]
         public async void GetVideoDevices()
         {
             // Arrange

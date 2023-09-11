@@ -5,7 +5,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Xunit.Abstractions;
-using XUnit.Project.Attributes;
 using JsonSerializer = System.Text.Json.JsonSerializer;
 
 namespace DTRest.Tests
@@ -19,7 +18,7 @@ namespace DTRest.Tests
             this.output = output;
         }
 
-        [Fact, TestPriority(54)]
+        [Fact]
         public async void GetResources()
         {
             // Arrange

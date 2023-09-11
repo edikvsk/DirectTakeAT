@@ -4,7 +4,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Xunit.Abstractions;
-using XUnit.Project.Attributes;
 
 namespace DTRest.Tests
 {
@@ -17,7 +16,7 @@ namespace DTRest.Tests
             this.output = output;
         }
 
-        [Fact, TestPriority(53)]
+        [Fact]
         public async void GetMessageState()
         {
             // Arrange

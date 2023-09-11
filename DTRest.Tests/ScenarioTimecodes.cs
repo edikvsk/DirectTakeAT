@@ -7,7 +7,6 @@ using System.Threading.Tasks;
 using Xunit.Abstractions;
 using MediaInfoLib;
 using Newtonsoft.Json.Linq;
-using XUnit.Project.Attributes;
 using DTRest.Models;
 using MPLATFORMLib;
 
@@ -249,7 +248,7 @@ namespace DTRest.Tests
             Assert.True(isTimecodesEqual);
         }
 
-        [Fact, TestPriority(21)]
+        [Fact]
         public async void recManualTimeCode()
         {
             // Arrange
@@ -362,7 +361,7 @@ namespace DTRest.Tests
             Assert.True(isTimecodeEqualManual);
         }
 
-        [Fact, TestPriority(22)]
+        [Fact]
         public async void recDisableTimeCode()
         {
             // Arrange

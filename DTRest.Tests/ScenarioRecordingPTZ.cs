@@ -6,7 +6,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Xunit.Abstractions;
-using XUnit.Project.Attributes;
 
 namespace DTRest.Tests
 {
@@ -19,7 +18,7 @@ namespace DTRest.Tests
             this.output = output;
         }
 
-        [Fact, TestPriority(50)]
+        [Fact]
         public async void ptzSourceRecording()
         {
             // Arrange

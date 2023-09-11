@@ -12,7 +12,7 @@ namespace DTRest.Tests
         internal static HttpClient httpClient;
 
         //////////////////////////////////////////          QAServer      /////////////////////////////////////
-        
+        /*
         internal static string token = "Bearer perm:411b1b7d-2971-42a9-9a0f-9a4503cbe6a9";
         internal static string url = @"C:\Users\qaServer\Videos\DirectTake\RecordedFiles";
         internal static string dirFileToPlay = @"C:\Users\qaServer\Videos\Captures\PXL.mp4";
@@ -78,9 +78,9 @@ namespace DTRest.Tests
             "NIK (MFormats NDI)",
             "PTZCAMERA (Camera, 192.168.10.102)"
         };
-        
+        */
         //////////////////////////////////////////          ROG STRIX      /////////////////////////////////////
-        /*
+        
         internal static string token = "Bearer perm:edb98000-3f93-4a24-b983-1b84f530fea1";
         internal static string url = @"C:\Users\makho\Videos\DirectTake";
         internal static string dirFileToPlay = @"C:\Users\makho\Videos\DirectTake\TestVideos\PXL.mp4";
@@ -131,7 +131,18 @@ namespace DTRest.Tests
             "DESKTOP-31I5KD5 (Remote Connection)",
             "DESKTOP-31I5KD5 (My_NDI_Stream)",
             "MACBOOK-PRO-VIKTORIA.LOCAL (NDI Virtual Input)" };
-        /*
+
+        internal static SourceRequest bmdSource { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "bmdSource",
+                new Device(0, 2, "DeckLink 8K Pro (3)"));
+
         //////////////////////////////////////////          URLS and directories for Edik Machine      /////////////////////////////////////
 
         /*internal static string token = "Bearer perm:4cee1ead-a3f0-4952-957c-4f5daa729bea";

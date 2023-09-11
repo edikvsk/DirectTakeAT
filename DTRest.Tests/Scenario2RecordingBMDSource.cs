@@ -3,10 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using XUnit.Project.Attributes;
 using Xunit;
 using Xunit.Abstractions;
-using XUnit.Project.Attributes;
 using MPLATFORMLib;
 using MediaInfoLib;
 
@@ -23,7 +21,7 @@ namespace DTRest.Tests
             this.output = output;
         }
 
-        [Fact, TestPriority(2)]
+        [Fact]
         public async void bmdSourceRecording()
         {
             // Arrange

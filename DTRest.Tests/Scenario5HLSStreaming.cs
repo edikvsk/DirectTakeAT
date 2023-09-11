@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using XUnit.Project.Attributes;
 using Xunit;
 using Xunit.Abstractions;
 using MPLATFORMLib;
@@ -21,7 +20,7 @@ namespace DTRest.Tests
             this.output = output;
         }
 
-        [Fact, TestPriority(5)]
+        [Fact]
         public async void hlsStreaming()
         {
             // Arrange

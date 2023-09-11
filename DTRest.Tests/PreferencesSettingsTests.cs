@@ -1,5 +1,4 @@
-﻿using XUnit.Project.Attributes;
-using Xunit.Abstractions;
+﻿using Xunit.Abstractions;
 using DTRest.Models;
 using JsonSerializer = System.Text.Json.JsonSerializer;
 
