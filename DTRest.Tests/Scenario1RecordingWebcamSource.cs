@@ -37,10 +37,10 @@ namespace DTRest.Tests
             try
             {
                 string addSource = await RestApiMethods.CreateNewSource(Environment.webcamSource); 
-                string addPreset = await RestApiMethods.CreatePreset(Environment.mp4H265Aac);
-                string addDest = await RestApiMethods.CreateDestination(Environment.destinationMp4H265Aac); 
+                string addPreset = await RestApiMethods.CreatePreset(Environment.mp4Mpeg4mp2);
+                string addDest = await RestApiMethods.CreateDestination(Environment.destinationMp4Mpeg4mp2); 
                 string setSource = await RestApiMethods.SetSourceForChannel(0, Environment.webcamSource.Name); 
-                string setDest = await RestApiMethods.SetDestToChannel(0, Environment.destinationMp4H265Aac.Name);
+                string setDest = await RestApiMethods.SetDestToChannel(0, Environment.destinationMp4Mpeg4mp2.Name);
                 string startRec = await RestApiMethods.StartRecord(0);
 
                 DateTime dateTime = DateTime.Now;
@@ -51,8 +51,8 @@ namespace DTRest.Tests
 
                 Thread.Sleep(3000);
 
-                string pathToFile = Environment.destinationMp4H265Aac.Location + $"\\{Environment.webcamSource.Name}-{Environment.destinationMp4H265Aac.Name}.mp4";
-                string editedPathToFile = Environment.destinationMp4H265Aac.Location + $"\\Scenario1RecordingWebcamSource_{date}_{Environment.webcamSource.Name}_{Environment.destinationMp4H265Aac.Name}.mp4";
+                string pathToFile = Environment.destinationMp4Mpeg4mp2.Location + $"\\{Environment.webcamSource.Name}-{Environment.destinationMp4Mpeg4mp2.Name}.mp4";
+                string editedPathToFile = Environment.destinationMp4Mpeg4mp2.Location + $"\\Scenario1RecordingWebcamSource_{date}_{Environment.webcamSource.Name}_{Environment.destinationMp4Mpeg4mp2.Name}.mp4";
 
                 string format = "";
                 string codecId = "";
@@ -70,13 +70,13 @@ namespace DTRest.Tests
                     videoCodec += mediainfo.Get(StreamKind.Video, 0, "Format");
                     audioCodec += mediainfo.Get(StreamKind.Audio, 0, "Format");
 
-                    if (format == "MPEG-4" & codecId == "hev1" & videoCodec == "HEVC" & audioCodec.Contains("AAC"))
+                    if (format == "MPEG-4" & codecId == "mp4v-20" & videoCodec == "MPEG-4 Visual" & audioCodec == "MPEG Audio")
                     {
                         isParametersCorrect = true;
                     }
                     mediainfo.Close();
 
-                    Thread.Sleep(2000);
+                    Thread.Sleep(5000);
 
                     file.MoveTo(editedPathToFile);
                 }
@@ -103,6 +103,8 @@ namespace DTRest.Tests
 
             // Assert
             Assert.True(isParametersCorrect);
+
+            Thread.Sleep(2000);
         }
     }
 }

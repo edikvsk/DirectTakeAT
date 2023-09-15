@@ -505,7 +505,7 @@ namespace DTRest.Tests
                 }
                 mediainfo.Close();
 
-                Thread.Sleep(2000);
+                Thread.Sleep(5000);
 
                 file.MoveTo(editedPathToFile);
             }
@@ -593,7 +593,7 @@ namespace DTRest.Tests
                 }
                 mediainfo.Close();
 
-                Thread.Sleep(2000);
+                Thread.Sleep(5000);
 
                 file.MoveTo(editedPathToFile);
             }
@@ -683,7 +683,7 @@ namespace DTRest.Tests
 
                 mediainfo.Close();
 
-                Thread.Sleep(2000);
+                Thread.Sleep(5000);
 
                 file.MoveTo(editedPathToFile);
             }
@@ -796,7 +796,7 @@ namespace DTRest.Tests
                 mediainfo1.Close();
                 mediainfo2.Close();
 
-                Thread.Sleep(2000);
+                Thread.Sleep(5000);
 
                 firstFile.MoveTo(editedPathToFirstFile);
                 secondFile.MoveTo(editedPathToSecondFile);
@@ -923,7 +923,7 @@ namespace DTRest.Tests
                 mediainfo1.Close();
                 mediainfo2.Close();
 
-                Thread.Sleep(2000);
+                Thread.Sleep(5000);
 
                 firstFile.MoveTo(editedPathToFirstFile);
                 secondFile.MoveTo(editedPathToSecondFile);
@@ -1047,7 +1047,7 @@ namespace DTRest.Tests
                 mediainfo1.Close();
                 mediainfo2.Close();
 
-                Thread.Sleep(2000);
+                Thread.Sleep(5000);
 
                 firstFile.MoveTo(editedPathToFirstFile);
                 secondFile.MoveTo(editedPathToSecondFile);
@@ -1108,11 +1108,11 @@ namespace DTRest.Tests
             // Act
             string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.mplink_source);
             string resultSource2Adding = await RestApiMethods.CreateNewSource(Environment.bmdSource);
-            string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mp4H265Aac);
-            string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destinationMp4H265Aac);
+            string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mp4MjpegMp3lame);
+            string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destinationMp4MjpegMp3lame);
             string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
             string resultChannel2Setting = await RestApiMethods.SetSourceForChannel(1, Environment.bmdSource.Name);
-            string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destinationMp4H265Aac.Name);
+            string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destinationMp4MjpegMp3lame.Name);
             string resultGettingChannels = await RestApiMethods.GetAllChannels();
             bool isTypeEqual = false;
             try
@@ -1131,8 +1131,7 @@ namespace DTRest.Tests
             await Utils.ClearAllEntities();
 
             //Assert
-            Assert.True(isTypeEqual);   
-
+            Assert.True(isTypeEqual);
         }
 
         [Fact]
@@ -1161,10 +1160,10 @@ namespace DTRest.Tests
 
             // Act
             string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.mplink_source);
-            string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mp4H265Aac);
-            string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destinationMp4H265Aac);
+            string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mp4MjpegMp3lame); //mp4H265Aac
+            string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destinationMp4MjpegMp3lame); //destinationMp4H265Aac
             string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
-            string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destinationMp4H265Aac.Name);
+            string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destinationMp4MjpegMp3lame.Name); //destinationMp4H265Aac
             string resultGettingChannel = await RestApiMethods.GetChannelStat(0);
 
             bool isEqual = false;
@@ -1173,7 +1172,7 @@ namespace DTRest.Tests
             {
                 ChannelRequest? channels = JsonSerializer.Deserialize<ChannelRequest>(resultGettingChannel);
                 output.WriteLine($"\nResponse: " + resultGettingChannel);
-                if (channels.SourceName == Environment.mplink_source.Name && channels.Destinations.Contains(Environment.destinationMp4H265Aac.Name))
+                if (channels.SourceName == Environment.mplink_source.Name && channels.Destinations.Contains(Environment.destinationMp4MjpegMp3lame.Name))
                 {
                     isEqual = true;
                 }
@@ -1186,7 +1185,6 @@ namespace DTRest.Tests
             }
             
             await Utils.ClearAllEntities();
-
 
             //Assert
             Assert.True(isEqual);

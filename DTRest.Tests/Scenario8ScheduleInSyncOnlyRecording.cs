@@ -92,7 +92,7 @@ namespace DTRest.Tests
                 mediainfo1.Close();
                 mediainfo2.Close();
 
-                Thread.Sleep(2000);
+                Thread.Sleep(5000);
 
                 firstFile.MoveTo(editedPathToFirstFile);
                 secondFile.MoveTo(editedPathToSecondFile);

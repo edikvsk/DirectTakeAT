@@ -127,11 +127,14 @@ namespace DTRest.Tests
 
                 mediaInfo.Close();
 
-                Thread.Sleep(2000);
+                Thread.Sleep(5000);
 
                 file.MoveTo(editedPathToFile);
             }
-            
+
+            pRender.ObjectClose();
+            mFile.ObjectClose();
+
             output.WriteLine("\nExpected height: 1080. Actual height: " + height);
             output.WriteLine("\nExpected width: 1920. Actual width: " + width);
             output.WriteLine("\nExpected frame rate: 60.000. Actual frame rate: " + frameRate);
@@ -209,6 +212,8 @@ namespace DTRest.Tests
                     isParametersCorrect = true;
                 }
                 mediaInfo.Close();
+
+                Thread.Sleep(5000);
 
                 file.MoveTo(editedPathToFile);
             }
@@ -295,6 +300,8 @@ namespace DTRest.Tests
 
                 mediaInfo.Close();
 
+                Thread.Sleep(5000);
+
                 file.MoveTo(editedPathToFile);
             }
                 
@@ -376,6 +383,8 @@ namespace DTRest.Tests
                 }
                 mediaInfo.Close();
 
+                Thread.Sleep(5000);
+
                 file.MoveTo(editedPathToFile);
             }
                
@@ -454,6 +463,8 @@ namespace DTRest.Tests
                     isParametersCorrect = true;
                 }
                 mediaInfo.Close();
+
+                Thread.Sleep(5000);
 
                 file.MoveTo(editedPathToFile);
             }
@@ -537,6 +548,8 @@ namespace DTRest.Tests
 
                 mediaInfo.Close();
 
+                Thread.Sleep(5000);
+
                 file.MoveTo(editedPathToFile);
             }
 
@@ -617,6 +630,8 @@ namespace DTRest.Tests
 
                 mediaInfo.Close();
 
+                Thread.Sleep(5000);
+
                 file.MoveTo(editedPathToFile);
             }
 
@@ -696,6 +711,8 @@ namespace DTRest.Tests
                 }
 
                 mediaInfo.Close();
+
+                Thread.Sleep(5000);
 
                 file.MoveTo(editedPathToFile);
             }

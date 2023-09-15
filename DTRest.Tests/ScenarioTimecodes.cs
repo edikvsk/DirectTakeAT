@@ -103,6 +103,11 @@ namespace DTRest.Tests
 
                 mediainfo.Close();
 
+                while (!fileInfo.Exists)
+                {
+                    Thread.Sleep(1000);
+                }
+
                 fileInfo.MoveTo(editedPathToFile);
             }
             else
@@ -222,6 +227,11 @@ namespace DTRest.Tests
 
                 mediainfo.Close();
 
+                while (!fileInfo.Exists)
+                {
+                    Thread.Sleep(1000);
+                }
+
                 fileInfo.MoveTo(editedPathToFile);
             }
             else
@@ -335,6 +345,11 @@ namespace DTRest.Tests
                 }
                 mediainfo.Close();
 
+                while (!fileInfo.Exists)
+                {
+                    Thread.Sleep(1000);
+                }
+
                 fileInfo.MoveTo(editedPathToFile);
             }
             else
@@ -425,6 +440,11 @@ namespace DTRest.Tests
                     isTimecodesDisabled = true;
                 }
                 mediainfo.Close();
+
+                while (!fileInfo.Exists)
+                {
+                    Thread.Sleep(1000);
+                }
 
                 fileInfo.MoveTo(editedPathToFile);
             }

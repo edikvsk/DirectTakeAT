@@ -124,11 +124,15 @@ namespace DTRest.Tests
                 }
                 mediainfo.Close();
 
-                Thread.Sleep(2000);
-
+                Thread.Sleep(5000);
+                
                 file.MoveTo(editedPathToFile);
+
             }
-            
+
+            pRender.ObjectClose();
+            mFile.ObjectClose();
+
             output.WriteLine("\nAdding source result: " + addSource);
             output.WriteLine("\nAdding preset result: " + addPreset);
             output.WriteLine("\nAdding destination result: " + addDest);
@@ -144,6 +148,8 @@ namespace DTRest.Tests
 
             //Assert
             Assert.True(isParametersCorrect);
+
+            Thread.Sleep(2000);
 
         }
     }

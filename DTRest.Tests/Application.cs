@@ -33,17 +33,17 @@ namespace DTRest.Tests
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
 
             // Create mp://mplaylist source
-            MLiveClass myLive = new MLiveClass();
-            MPlaylistClass myPlaylist = new MPlaylistClass();
+            MLiveClass myLive1 = new MLiveClass();
+            MPlaylistClass myPlaylist1 = new MPlaylistClass();
 
-            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            myPlaylist1.FileNameSet(Environment.dirFileToPlay, "");
             M_VID_PROPS vidProps = new M_VID_PROPS();
             vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
-            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
-            myPlaylist.FilePlayStart();
+            myPlaylist1.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist1.FilePlayStart();
 
-            myLive.DeviceSet("mplink", "mp://mplaylist", "");
-            myLive.ObjectStart(null);
+            myLive1.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive1.ObjectStart(null);
 
             // Act
             string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.mplink_source);
@@ -70,12 +70,13 @@ namespace DTRest.Tests
 
             await Utils.ClearAllEntities();
 
+            myPlaylist1.ObjectClose();
+            myLive1.ObjectClose();
+
             //Assert
             Assert.True(isTypeEqual);
 
         }
-
-
 
 
         [Fact]
@@ -90,17 +91,17 @@ namespace DTRest.Tests
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
 
             // Create mp://mplaylist source
-            MLiveClass myLive = new MLiveClass();
-            MPlaylistClass myPlaylist = new MPlaylistClass();
+            MLiveClass myLive2 = new MLiveClass();
+            MPlaylistClass myPlaylist2 = new MPlaylistClass();
 
-            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            myPlaylist2.FileNameSet(Environment.dirFileToPlay, "");
             M_VID_PROPS vidProps = new M_VID_PROPS();
             vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
-            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
-            myPlaylist.FilePlayStart();
+            myPlaylist2.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist2.FilePlayStart();
 
-            myLive.DeviceSet("mplink", "mp://mplaylist", "");
-            myLive.ObjectStart(null);
+            myLive2.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive2.ObjectStart(null);
 
             bool isFormatCorrect = false;
 
@@ -126,7 +127,11 @@ namespace DTRest.Tests
             {
                 result = true;
             }
+
             await Utils.ClearAllEntities();
+
+            myPlaylist2.ObjectClose();
+            myLive2.ObjectClose();
 
             output.WriteLine("Source adding result: " + sourceAddingResult);
             output.WriteLine("Source setting to channel result: " + sourceSettingToChannel);
@@ -153,17 +158,17 @@ namespace DTRest.Tests
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
 
             // Create mp://mplaylist source
-            MLiveClass myLive = new MLiveClass();
-            MPlaylistClass myPlaylist = new MPlaylistClass();
+            MLiveClass myLive3 = new MLiveClass();
+            MPlaylistClass myPlaylist3 = new MPlaylistClass();
 
-            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            myPlaylist3.FileNameSet(Environment.dirFileToPlay, "");
             M_VID_PROPS vidProps = new M_VID_PROPS();
             vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
-            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
-            myPlaylist.FilePlayStart();
+            myPlaylist3.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist3.FilePlayStart();
 
-            myLive.DeviceSet("mplink", "mp://mplaylist", "");
-            myLive.ObjectStart(null);
+            myLive3.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive3.ObjectStart(null);
 
             bool isFormatCorrect = false;
 
@@ -185,6 +190,9 @@ namespace DTRest.Tests
             }
 
             await Utils.ClearAllEntities();
+
+            myPlaylist3.ObjectClose();
+            myLive3.ObjectClose();
 
             output.WriteLine("Source adding result: " + sourceAddingResult);
             output.WriteLine("Source setting to channel result: " + sourceSettingToChannel);
@@ -211,17 +219,17 @@ namespace DTRest.Tests
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
 
             // Create mp://mplaylist source
-            MLiveClass myLive = new MLiveClass();
-            MPlaylistClass myPlaylist = new MPlaylistClass();
+            MLiveClass myLive4 = new MLiveClass();
+            MPlaylistClass myPlaylist4 = new MPlaylistClass();
 
-            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            myPlaylist4.FileNameSet(Environment.dirFileToPlay, "");
             M_VID_PROPS vidProps = new M_VID_PROPS();
             vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
-            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
-            myPlaylist.FilePlayStart();
+            myPlaylist4.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist4.FilePlayStart();
 
-            myLive.DeviceSet("mplink", "mp://mplaylist", "");
-            myLive.ObjectStart(null);
+            myLive4.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive4.ObjectStart(null);
 
             bool isFormatCorrect = false;
 
@@ -255,6 +263,9 @@ namespace DTRest.Tests
 
             await Utils.ClearAllEntities();
 
+            myPlaylist4.ObjectClose();
+            myLive4.ObjectClose();
+
             output.WriteLine("Source adding result: " + sourceAddingResult);
             output.WriteLine("Source setting to channel result: " + sourceSettingToChannel);
             output.WriteLine("Preset adding result: " + presetAddingResult);
@@ -268,8 +279,6 @@ namespace DTRest.Tests
 
             //Assert
             Assert.True(result);
-
-            
         }
 
     }

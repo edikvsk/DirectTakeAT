@@ -69,7 +69,7 @@ namespace DTRest.Tests
                     }
                     mediainfo.Close();
 
-                    Thread.Sleep(2000);
+                    Thread.Sleep(5000);
 
                     file.MoveTo(editedPathToFile);
                 }

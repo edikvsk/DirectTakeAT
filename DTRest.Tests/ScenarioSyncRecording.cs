@@ -145,7 +145,7 @@ namespace DTRest.Tests
 
                 mediainfo1.Close();
 
-                Thread.Sleep(2000);
+                Thread.Sleep(5000);
 
                 firstFile.MoveTo(editedPathToFirstFile);
             }
@@ -176,7 +176,7 @@ namespace DTRest.Tests
 
                 mediainfo2.Close();
 
-                Thread.Sleep(2000);
+                Thread.Sleep(5000);
 
                 secondFile.MoveTo(editedPathToSecondFile);
             }
@@ -190,6 +190,9 @@ namespace DTRest.Tests
             }
             
             await Utils.ClearAllEntities();
+
+            pRender.ObjectClose();
+            mFile.ObjectClose();
 
             output.WriteLine("\nFirst Source adding result: " + resultSource1Adding);
             output.WriteLine("\nSecond Source adding result: " + resultSource2Adding);
