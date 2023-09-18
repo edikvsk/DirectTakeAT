@@ -35,10 +35,10 @@ namespace DTRest.Tests
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
             
             // Act
-            string addSource = await RestApiMethods.CreateNewSource(Environment.webcamSource); // logitech_brio_source
+            string addSource = await RestApiMethods.CreateNewSource(Environment.webcamSource); 
             string addPreset = await RestApiMethods.CreatePreset(Environment.mxfmpeg2UseEmbeddedTimecode);
             string addDest = await RestApiMethods.CreateDestination(Environment.destMxfmpeg2UseEmbeddedTimecode);
-            string setSource = await RestApiMethods.SetSourceForChannel(0, Environment.webcamSource.Name); // logitech_brio_source
+            string setSource = await RestApiMethods.SetSourceForChannel(0, Environment.webcamSource.Name); 
             string setDest = await RestApiMethods.SetDestToChannel(0, Environment.destMxfmpeg2UseEmbeddedTimecode.Name);
             string startRec = await RestApiMethods.StartRecord(0);
             DateTime startTime = DateTime.Now;
@@ -103,10 +103,7 @@ namespace DTRest.Tests
 
                 mediainfo.Close();
 
-                while (!fileInfo.Exists)
-                {
-                    Thread.Sleep(1000);
-                }
+                Thread.Sleep(5000);
 
                 fileInfo.MoveTo(editedPathToFile);
             }
@@ -153,16 +150,17 @@ namespace DTRest.Tests
             M_VID_PROPS vidProps = new M_VID_PROPS();
             vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
             myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.ObjectNameSet("rectimecodeusesystemtime");
             myPlaylist.FilePlayStart();
 
-            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.DeviceSet("mplink", "mp://rectimecodeusesystemtime", "");
             myLive.ObjectStart(null);
 
             // Act
-            string addSource = await RestApiMethods.CreateNewSource(Environment.mplink_source); 
+            string addSource = await RestApiMethods.CreateNewSource(Environment.rectimecodeusesystemtime); 
             string addPreset = await RestApiMethods.CreatePreset(Environment.movMpeg4TimecodeSystemTime); 
             string addDest = await RestApiMethods.CreateDestination(Environment.destMovMpeg4TimecodeSystemTime); 
-            string setSource = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name); 
+            string setSource = await RestApiMethods.SetSourceForChannel(0, Environment.rectimecodeusesystemtime.Name); 
             string setDest = await RestApiMethods.SetDestToChannel(0, Environment.destMovMpeg4TimecodeSystemTime.Name);
             string startRec = await RestApiMethods.StartRecord(0);
 
@@ -227,11 +225,8 @@ namespace DTRest.Tests
 
                 mediainfo.Close();
 
-                while (!fileInfo.Exists)
-                {
-                    Thread.Sleep(1000);
-                }
-
+                Thread.Sleep(1000);
+                
                 fileInfo.MoveTo(editedPathToFile);
             }
             else
@@ -239,6 +234,9 @@ namespace DTRest.Tests
                 output.WriteLine("File doesn`t exist!");
             }
             await Utils.ClearAllEntities();
+
+            myPlaylist.ObjectClose();
+            myLive.ObjectClose();
 
             output.WriteLine("\nAdding source result: " + addSource);
             output.WriteLine("\nAdding preset rsult: " + addPreset);

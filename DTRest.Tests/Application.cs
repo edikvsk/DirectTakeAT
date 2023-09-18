@@ -33,23 +33,24 @@ namespace DTRest.Tests
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
 
             // Create mp://mplaylist source
-            MLiveClass myLive1 = new MLiveClass();
-            MPlaylistClass myPlaylist1 = new MPlaylistClass();
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
 
-            myPlaylist1.FileNameSet(Environment.dirFileToPlay, "");
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
             M_VID_PROPS vidProps = new M_VID_PROPS();
             vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
-            myPlaylist1.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
-            myPlaylist1.FilePlayStart();
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.ObjectNameSet("appstate");
+            myPlaylist.FilePlayStart();
 
-            myLive1.DeviceSet("mplink", "mp://mplaylist", "");
-            myLive1.ObjectStart(null);
+            myLive.DeviceSet("mplink", "mp://appstate", "");
+            myLive.ObjectStart(null);
 
             // Act
-            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.appstate);
             string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mp4H265Aac);
             string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destinationMp4H265Aac);
-            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
+            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.appstate.Name);
             string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destinationMp4H265Aac.Name);
             string dataAppStateResult = await RestApiMethods.GetAppState();
             bool isTypeEqual = false;
@@ -70,8 +71,8 @@ namespace DTRest.Tests
 
             await Utils.ClearAllEntities();
 
-            myPlaylist1.ObjectClose();
-            myLive1.ObjectClose();
+            myPlaylist.ObjectClose();
+            myLive.ObjectClose();
 
             //Assert
             Assert.True(isTypeEqual);
@@ -91,23 +92,24 @@ namespace DTRest.Tests
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
 
             // Create mp://mplaylist source
-            MLiveClass myLive2 = new MLiveClass();
-            MPlaylistClass myPlaylist2 = new MPlaylistClass();
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
 
-            myPlaylist2.FileNameSet(Environment.dirFileToPlay, "");
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
             M_VID_PROPS vidProps = new M_VID_PROPS();
             vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
-            myPlaylist2.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
-            myPlaylist2.FilePlayStart();
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.ObjectNameSet("startnewproject");
+            myPlaylist.FilePlayStart();
 
-            myLive2.DeviceSet("mplink", "mp://mplaylist", "");
-            myLive2.ObjectStart(null);
+            myLive.DeviceSet("mplink", "mp://startnewproject", "");
+            myLive.ObjectStart(null);
 
             bool isFormatCorrect = false;
 
             // Act
-            string sourceAddingResult = await RestApiMethods.CreateNewSource(Environment.mplink_source);
-            string sourceSettingToChannel = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
+            string sourceAddingResult = await RestApiMethods.CreateNewSource(Environment.startnewproject);
+            string sourceSettingToChannel = await RestApiMethods.SetSourceForChannel(0, Environment.startnewproject.Name);
             string presetAddingResult = await RestApiMethods.CreatePreset(Environment.my_preset);
             string destinationAddingResult = await RestApiMethods.CreateDestination(Environment.destination);
             string destinationSettingToChannel = await RestApiMethods.SetDestToChannel(0, Environment.destination.Name);
@@ -130,8 +132,8 @@ namespace DTRest.Tests
 
             await Utils.ClearAllEntities();
 
-            myPlaylist2.ObjectClose();
-            myLive2.ObjectClose();
+            myPlaylist.ObjectClose();
+            myLive.ObjectClose();
 
             output.WriteLine("Source adding result: " + sourceAddingResult);
             output.WriteLine("Source setting to channel result: " + sourceSettingToChannel);
@@ -158,23 +160,24 @@ namespace DTRest.Tests
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
 
             // Create mp://mplaylist source
-            MLiveClass myLive3 = new MLiveClass();
-            MPlaylistClass myPlaylist3 = new MPlaylistClass();
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
 
-            myPlaylist3.FileNameSet(Environment.dirFileToPlay, "");
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
             M_VID_PROPS vidProps = new M_VID_PROPS();
             vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
-            myPlaylist3.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
-            myPlaylist3.FilePlayStart();
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.ObjectNameSet("saveproject");
+            myPlaylist.FilePlayStart();
 
-            myLive3.DeviceSet("mplink", "mp://mplaylist", "");
-            myLive3.ObjectStart(null);
+            myLive.DeviceSet("mplink", "mp://saveproject", "");
+            myLive.ObjectStart(null);
 
             bool isFormatCorrect = false;
 
             // Act
-            string sourceAddingResult = await RestApiMethods.CreateNewSource(Environment.mplink_source);
-            string sourceSettingToChannel = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
+            string sourceAddingResult = await RestApiMethods.CreateNewSource(Environment.saveproject);
+            string sourceSettingToChannel = await RestApiMethods.SetSourceForChannel(0, Environment.saveproject.Name);
             string presetAddingResult = await RestApiMethods.CreatePreset(Environment.my_preset);
             string destinationAddingResult = await RestApiMethods.CreateDestination(Environment.destination);
             string destinationSettingToChannel = await RestApiMethods.SetDestToChannel(0, Environment.destination.Name);
@@ -191,8 +194,8 @@ namespace DTRest.Tests
 
             await Utils.ClearAllEntities();
 
-            myPlaylist3.ObjectClose();
-            myLive3.ObjectClose();
+            myPlaylist.ObjectClose();
+            myLive.ObjectClose();
 
             output.WriteLine("Source adding result: " + sourceAddingResult);
             output.WriteLine("Source setting to channel result: " + sourceSettingToChannel);
@@ -219,23 +222,24 @@ namespace DTRest.Tests
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
 
             // Create mp://mplaylist source
-            MLiveClass myLive4 = new MLiveClass();
-            MPlaylistClass myPlaylist4 = new MPlaylistClass();
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
 
-            myPlaylist4.FileNameSet(Environment.dirFileToPlay, "");
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
             M_VID_PROPS vidProps = new M_VID_PROPS();
             vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
-            myPlaylist4.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
-            myPlaylist4.FilePlayStart();
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.ObjectNameSet("loadproject");
+            myPlaylist.FilePlayStart();
 
-            myLive4.DeviceSet("mplink", "mp://mplaylist", "");
-            myLive4.ObjectStart(null);
+            myLive.DeviceSet("mplink", "mp://loadproject", "");
+            myLive.ObjectStart(null);
 
             bool isFormatCorrect = false;
 
             // Act
-            string sourceAddingResult = await RestApiMethods.CreateNewSource(Environment.mplink_source);
-            string sourceSettingToChannel = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name); //"mplink_source"
+            string sourceAddingResult = await RestApiMethods.CreateNewSource(Environment.loadproject);
+            string sourceSettingToChannel = await RestApiMethods.SetSourceForChannel(0, Environment.loadproject.Name); 
             string presetAddingResult = await RestApiMethods.CreatePreset(Environment.my_preset);
             string destinationAddingResult = await RestApiMethods.CreateDestination(Environment.destination);
             string destinationSettingToChannel = await RestApiMethods.SetDestToChannel(0, Environment.destination.Name);
@@ -256,15 +260,15 @@ namespace DTRest.Tests
             ScheduleRequest? sch = JsonSerializer.Deserialize<ScheduleRequest>(schConfig);
 
             bool result = false;
-            if (s.Name == Environment.mplink_source.Name & d.Name == Environment.destination.Name & c.Interlace == Environment.conversionDefault.Interlace & sch.ScheduleType == Environment.scheduleAllChannels.ScheduleType)
+            if (s.Name == Environment.loadproject.Name & d.Name == Environment.destination.Name & c.Interlace == Environment.conversionDefault.Interlace & sch.ScheduleType == Environment.scheduleAllChannels.ScheduleType)
             {
                 result = true;
             }
 
             await Utils.ClearAllEntities();
 
-            myPlaylist4.ObjectClose();
-            myLive4.ObjectClose();
+            myPlaylist.ObjectClose();
+            myLive.ObjectClose();
 
             output.WriteLine("Source adding result: " + sourceAddingResult);
             output.WriteLine("Source setting to channel result: " + sourceSettingToChannel);

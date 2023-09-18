@@ -103,6 +103,9 @@ namespace DTRest.Tests
 
             await Utils.ClearAllEntities();
 
+            m_objRenderer.ObjectClose();
+            m_objFile.ObjectClose();
+
             //Assert
             Assert.True(isFormatCorrect);
         }

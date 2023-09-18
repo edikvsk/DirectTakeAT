@@ -97,7 +97,7 @@ namespace DTRest.Tests
             
             // Act
             string resultAddingSource = await RestApiMethods.CreateNewSource(Environment.bmdSource);
-            string resultAddingSource2 = await RestApiMethods.CreateNewSource(Environment.bmdSource2);
+            string resultAddingSource2 = await RestApiMethods.CreateNewSource(Environment.webcamSource);
             string sources = await RestApiMethods.GetSources();
             
             bool isTypeEqual = false;

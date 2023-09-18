@@ -202,7 +202,7 @@ namespace DTRest.Tests
            ndiVideoLines); */
 
         /////////////////////////////////////////////////// Sources ////////////////////////////////////////////////////////////////
-
+        
         internal static SourceRequest mplink_source { get; set; } = new(
                 0.0,
                 null,
@@ -213,6 +213,336 @@ namespace DTRest.Tests
                 null,
                 "mplink_source",
                 new Device(18, 0, "mp://mplaylist"));
+        
+        internal static SourceRequest appstate { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "appstate",
+                new Device(18, 0, "mp://appstate"));
+
+        internal static SourceRequest startnewproject { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "startnewproject",
+                new Device(18, 0, "mp://startnewproject"));
+
+        internal static SourceRequest saveproject { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "saveproject",
+                new Device(18, 0, "mp://saveproject"));
+
+        internal static SourceRequest loadproject { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "loadproject",
+                new Device(18, 0, "mp://loadproject"));
+
+        internal static SourceRequest getpreview { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "getpreview",
+                new Device(18, 0, "mp://getpreview"));
+
+        internal static SourceRequest setgridsizeonecell { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "setgridsizeonecell",
+                new Device(18, 0, "mp://setgridsizeonecell"));
+
+        internal static SourceRequest setgridsizeninecells { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "setgridsizeninecells",
+                new Device(18, 0, "mp://setgridsizeninecells"));
+
+        internal static SourceRequest setgridsizesixteencells { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "setgridsizesixteencells",
+                new Device(18, 0, "mp://setgridsizesixteencells"));
+
+        internal static SourceRequest setsourceforchannel { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "setsourceforchannel",
+                new Device(18, 0, "mp://setsourceforchannel"));
+
+        internal static SourceRequest removesourcefromchannel { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "removesourcefromchannel",
+                new Device(18, 0, "mp://removesourcefromchannel"));
+
+        internal static SourceRequest enableinsyncforchannel { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "enableinsyncforchannel",
+                new Device(18, 0, "mp://enableinsyncforchannel"));
+
+        internal static SourceRequest disableinsyncforchannel { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "disableinsyncforchannel",
+                new Device(18, 0, "mp://disableinsyncforchannel"));
+
+        internal static SourceRequest startrecordingforchannel { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "startrecordingforchannel",
+                new Device(18, 0, "mp://startrecordingforchannel"));
+
+        internal static SourceRequest pauserecordingforchannel { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "pauserecordingforchannel",
+                new Device(18, 0, "mp://pauserecordingforchannel"));
+
+        internal static SourceRequest stoprecordingforchannel { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "stoprecordingforchannel",
+                new Device(18, 0, "mp://stoprecordingforchannel"));
+
+        internal static SourceRequest startsynchronousrecording { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "startsynchronousrecording",
+                new Device(18, 0, "mp://startsynchronousrecording"));
+
+        internal static SourceRequest pausesynchronousrecording { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "pausesynchronousrecording",
+                new Device(18, 0, "mp://pausesynchronousrecording"));
+        
+        internal static SourceRequest stopsynchronousrecording { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "stopsynchronousrecording",
+                new Device(18, 0, "mp://stopsynchronousrecording"));
+
+        internal static SourceRequest getchannels { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "getchannels",
+                new Device(18, 0, "mp://getchannels"));
+
+        internal static SourceRequest getchannel { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "getchannel",
+                new Device(18, 0, "mp://getchannel"));
+
+        internal static SourceRequest mpsourcerecording { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "mpsourcerecording",
+                new Device(18, 0, "mp://mpsourcerecording"));
+        
+        internal static SourceRequest scheduleinsynconlyrecording { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "scheduleinsynconlyrecording",
+                new Device(18, 0, "mp://scheduleinsynconlyrecording"));
+
+        internal static SourceRequest bmdrecconvfield1first { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "bmdrecconvfield1first",
+                new Device(18, 0, "mp://bmdrecconvfield1first"));
+
+        internal static SourceRequest bmdrecconvfield2first { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "bmdrecconvfield2first",
+                new Device(18, 0, "mp://bmdrecconvfield2first"));
+
+        internal static SourceRequest bmdrecconvprogressive { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "bmdrecconvprogressive",
+                new Device(18, 0, "mp://bmdrecconvprogressive"));
+
+        internal static SourceRequest bmdrecconvinverse { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "bmdrecconvinverse",
+                new Device(18, 0, "mp://bmdrecconvinverse"));
+
+        internal static SourceRequest bmdrecconvonefield { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "bmdrecconvonefield",
+                new Device(18, 0, "mp://bmdrecconvonefield"));
+
+        internal static SourceRequest bmdrecconvdeinterlacef1 { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "bmdrecconvdeinterlacef1",
+                new Device(18, 0, "mp://bmdrecconvdeinterlacef1"));
+
+        internal static SourceRequest bmdrecconvdeinterlacef2 { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "bmdrecconvdeinterlacef2",
+                new Device(18, 0, "mp://bmdrecconvdeinterlacef2"));
+
+        internal static SourceRequest rtpstreaming { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "rtpstreaming",
+                new Device(18, 0, "mp://rtpstreaming"));
 
         internal static SourceRequest youtubeSource { get; set; } = new(
                 0.0,

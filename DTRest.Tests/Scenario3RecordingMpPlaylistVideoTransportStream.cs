@@ -43,19 +43,20 @@ namespace DTRest.Tests
             M_VID_PROPS vidProps = new M_VID_PROPS();
             vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
             myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.ObjectNameSet("mpsourcerecording");
             myPlaylist.FilePlayStart();
 
-            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.DeviceSet("mplink", "mp://mpsourcerecording", "");
             myLive.ObjectStart(null);
 
             bool isParametersCorrect = false;
             // Act
             try
             {
-                string addSource = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+                string addSource = await RestApiMethods.CreateNewSource(Environment.mpsourcerecording);
                 string addPreset = await RestApiMethods.CreatePreset(Environment.asfWmv2Atsc);
                 string addDest = await RestApiMethods.CreateDestination(Environment.destinationAsfWmv2Atsc);
-                string setSourceToChannel = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
+                string setSourceToChannel = await RestApiMethods.SetSourceForChannel(0, Environment.mpsourcerecording.Name);
                 string setDestToChannel = await RestApiMethods.SetDestToChannel(0, Environment.destinationAsfWmv2Atsc.Name);
                 string startRec = await RestApiMethods.StartRecord(0);
 
@@ -67,8 +68,8 @@ namespace DTRest.Tests
 
                 Thread.Sleep(3000);
 
-                string pathToFile = Environment.destinationAsfWmv2Atsc.Location + $"\\{Environment.mplink_source.Name}-{Environment.destinationAsfWmv2Atsc.Name}.asf";
-                string editedPathToFile = Environment.destinationAsfWmv2Atsc.Location + $"\\Scenario3RecordingMpPlaylistVideoTransportStream_{date}_{Environment.mplink_source.Name}_{Environment.destinationAsfWmv2Atsc.Name}.asf";
+                string pathToFile = Environment.destinationAsfWmv2Atsc.Location + $"\\{Environment.mpsourcerecording.Name}-{Environment.destinationAsfWmv2Atsc.Name}.asf";
+                string editedPathToFile = Environment.destinationAsfWmv2Atsc.Location + $"\\Scenario3RecordingMpPlaylistVideoTransportStream_{date}_{Environment.destinationAsfWmv2Atsc.Name}.asf";
 
                 string format = "";
                 string videoCodec = "";
@@ -113,6 +114,9 @@ namespace DTRest.Tests
             }
 
             await Utils.ClearAllEntities();
+
+            myPlaylist.ObjectClose();
+            myLive.ObjectClose();
 
             //Assert
             Assert.True(isParametersCorrect);

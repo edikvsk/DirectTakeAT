@@ -7,6 +7,7 @@ using Xunit;
 using Xunit.Abstractions;
 using MediaInfoLib;
 using MPLATFORMLib;
+using System.Reflection.PortableExecutable;
 
 namespace DTRest.Tests
 {
@@ -33,13 +34,79 @@ namespace DTRest.Tests
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
             bool isParametersCorrect = false;
 
+            // Create mp://mplaylist source
+            MLiveClass myLive = new MLiveClass();
+            MPlaylistClass myPlaylist = new MPlaylistClass();
+
+            myPlaylist.FileNameSet(Environment.dirFileToPlay, "");
+            M_VID_PROPS vidProps = new M_VID_PROPS();
+            vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
+            myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.ObjectNameSet("scheduleinsynconlyrecording");
+            myPlaylist.FilePlayStart();
+
+            myLive.DeviceSet("mplink", "mp://scheduleinsynconlyrecording", "");
+            myLive.ObjectStart(null);
+
+            // Play file
+            MFileClass mFile = new MFileClass();
+            mFile.FileNameSet(Environment.dirFileToPlay, "");
+            Thread.Sleep(2000);
+            mFile.FilePlayStart();
+            mFile.PropsSet("loop", "true");
+            // Create an instance of MRenderer object
+            MRendererClass pRender = new MRendererClass();
+            //Enumerate devices
+            int devices = 0;
+
+            pRender.DeviceGetCount(0, "renderer", out devices);
+
+            List<string> renderersList = new List<string>();
+            for (int i = 0; i < devices; i++)
+            {
+                string strName;
+                string strXML;
+                pRender.DeviceGetByIndex(0, "renderer", i, out strName, out strXML);
+                renderersList.Add(strName);
+            }
+
+            pRender.DeviceSet("renderer", Environment.bmd_renderer, "");
+            // Set output line
+            int nCount = 0;
+            try
+            {
+                pRender.DeviceGetCount(0, "renderer::line-out", out nCount);
+
+            }
+            catch { }
+
+            List<string> myLinesList = new List<string>();
+            if (nCount > 0)
+            {
+                for (int i = 0; i < nCount; i++)
+                {
+                    string strName;
+                    string strDesc;
+                    pRender.DeviceGetByIndex(0, "renderer::line-out", i, out strName, out strDesc);
+                    myLinesList.Add(strName);
+                    Console.WriteLine(myLinesList);
+                }
+            }
+
+            // Set the desired line
+            pRender.DeviceSet("renderer::line-out", myLinesList[0], "");
+            // Start output
+            (pRender as IMObject).ObjectStart(mFile);
+
+            Thread.Sleep(2000);
+
             // Act
             string resultSource1Adding = await RestApiMethods.CreateNewSource(Environment.bmdSource);
-            string resultSource2Adding = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+            string resultSource2Adding = await RestApiMethods.CreateNewSource(Environment.scheduleinsynconlyrecording);
             string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mp4H265Aac);
             string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destinationMp4H265Aac);
             string resultChannel1Setting = await RestApiMethods.SetSourceForChannel(0, Environment.bmdSource.Name);
-            string resultChannel2Setting = await RestApiMethods.SetSourceForChannel(1, Environment.mplink_source.Name);
+            string resultChannel2Setting = await RestApiMethods.SetSourceForChannel(1, Environment.scheduleinsynconlyrecording.Name);
             string resultDest1Setting = await RestApiMethods.SetDestToChannel(0, Environment.destinationMp4H265Aac.Name);
             string resultDest2Setting = await RestApiMethods.SetDestToChannel(1, Environment.destinationMp4H265Aac.Name);
             string resultInsync1Setting = await RestApiMethods.EnableInSync(0);
@@ -53,8 +120,8 @@ namespace DTRest.Tests
 
             string pathToFirstFile = Environment.destinationMp4H265Aac.Location + $"\\{Environment.bmdSource.Name}-{Environment.destinationMp4H265Aac.Name}.mp4";
             string editedPathToFirstFile = Environment.destinationMp4H265Aac.Location + $"\\Scenario8ScheduleSyncOnlyRecording_{date}_{Environment.bmdSource.Name}_{Environment.destinationMp4H265Aac.Name}.mp4";
-            string pathToSecondFile = Environment.destinationMp4H265Aac.Location + $"\\{Environment.mplink_source.Name}-{Environment.destinationMp4H265Aac.Name}.mp4";
-            string editedPathToSecondFile = Environment.destinationMp4H265Aac.Location + $"\\Scenario8ScheduleSyncOnlyRecording_{date}_{Environment.mplink_source.Name}_{Environment.destinationMp4H265Aac.Name}.mp4";
+            string pathToSecondFile = Environment.destinationMp4H265Aac.Location + $"\\{Environment.scheduleinsynconlyrecording.Name}-{Environment.destinationMp4H265Aac.Name}.mp4";
+            string editedPathToSecondFile = Environment.destinationMp4H265Aac.Location + $"\\Scenario8ScheduleSyncOnlyRecording_{date}_{Environment.destinationMp4H265Aac.Name}.mp4";
 
             string formatFirstFile = "";
             string videoCodecFirstFile = "";
@@ -99,6 +166,11 @@ namespace DTRest.Tests
             }
 
             await Utils.ClearAllEntities();
+
+            myPlaylist.ObjectClose();
+            myLive.ObjectClose();
+            pRender.ObjectClose();
+            mFile.ObjectClose();
 
             output.WriteLine("\nFirst source adding result: " + resultSource1Adding);
             output.WriteLine("\nSecond source adding result: " + resultChannel2Setting);

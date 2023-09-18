@@ -125,6 +125,8 @@ namespace DTRest.Tests
                 file.MoveTo(editedPathToFile);
             }
 
+            await Utils.ClearAllEntities();
+
             pRender.ObjectClose();
             mFile.ObjectClose();
 
@@ -134,8 +136,6 @@ namespace DTRest.Tests
             output.WriteLine("\nExpected format: MXF. Actual format: " + format);
             output.WriteLine("\nExpected video codec: MPEG Video. Actual video codec: " + videoCodec);
             output.WriteLine("\nExpected audio codec: PCM. Actual audio codec: " + audioCodec);
-
-            await Utils.ClearAllEntities();
 
             //Assert
             Assert.True(isParametersCorrect);

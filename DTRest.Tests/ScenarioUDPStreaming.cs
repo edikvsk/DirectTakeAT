@@ -42,17 +42,18 @@ namespace DTRest.Tests
             M_VID_PROPS vidProps = new M_VID_PROPS();
             vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
             myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.ObjectNameSet("udpstreaming");
             myPlaylist.FilePlayStart();
 
-            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.DeviceSet("mplink", "mp://udpstreaming", "");
             myLive.ObjectStart(null);
 
             // Act
-            string result_source_adding = await RestApiMethods.CreateNewSource(Environment.mplink_source);  
-            string result_preset_adding = await RestApiMethods.CreatePreset(Environment.udpIntelQuickSyncHevcAac); // udpHevcAac для AMD-машины
-            string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destUdpIntelQuickSyncHevcAac); // destUdpHevcAac для AMD-машины
-            string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
-            string result_dest_setting = await RestApiMethods.SetDestToChannel(0, Environment.destUdpIntelQuickSyncHevcAac.Name); // destUdpHevcAac для AMD-машины
+            string result_source_adding = await RestApiMethods.CreateNewSource(Environment.udpstreaming);  
+            string result_preset_adding = await RestApiMethods.CreatePreset(Environment.udpIntelQuickSyncHevcAac); 
+            string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destUdpIntelQuickSyncHevcAac); 
+            string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, Environment.udpstreaming.Name);
+            string result_dest_setting = await RestApiMethods.SetDestToChannel(0, Environment.destUdpIntelQuickSyncHevcAac.Name); 
             string result_start_rec = await RestApiMethods.StartRecord(0);
             Thread.Sleep(10000);
 

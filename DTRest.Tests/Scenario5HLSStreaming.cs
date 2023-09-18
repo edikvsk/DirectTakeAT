@@ -93,14 +93,14 @@ namespace DTRest.Tests
             Thread.Sleep(60000);
             string resultStopRec = await RestApiMethods.StopRecord(0);
 
+            await Utils.ClearAllEntities();
+
             pRender.ObjectClose();
             mFile.ObjectClose();
 
             output.WriteLine("\nSource adding result: " + resultSourceAdding);
             output.WriteLine("\nPreset adding result: " + resultPresetAdding);
             output.WriteLine("\nDestination adding result: " + resultAddingDest);
-
-            await Utils.ClearAllEntities();
             
             //Assert 
             Assert.Equal("OK", resultStopRec);

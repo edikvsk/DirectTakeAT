@@ -33,19 +33,20 @@ namespace DTRest.Tests
             M_VID_PROPS vidProps = new M_VID_PROPS();
             vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
             myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.ObjectNameSet("rtpstreaming");
             myPlaylist.FilePlayStart();
 
-            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.DeviceSet("mplink", "mp://rtpstreaming", "");
             myLive.ObjectStart(null);
 
             MFileClass _myFile = new MFileClass();
             // Act
             try
             {
-                string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+                string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.rtpstreaming);
                 string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.rtpMp4Mp2);
                 string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destRtpMp4Mp2);
-                string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
+                string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.rtpstreaming.Name);
                 string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destRtpMp4Mp2.Name);
                 string resultStartRec = await RestApiMethods.StartRecord(0);
                 Thread.Sleep(10000);
@@ -62,6 +63,10 @@ namespace DTRest.Tests
                 string result_stop_rec = await RestApiMethods.StopRecord(0);
 
                 await Utils.ClearAllEntities();
+
+                _myFile.ObjectClose();
+                myLive.ObjectClose();
+                myPlaylist.ObjectClose();
 
                 output.WriteLine("\nSource adding result: " + resultSourceAdding);
                 output.WriteLine("\nPreset adding result: " + resultPresetAdding);

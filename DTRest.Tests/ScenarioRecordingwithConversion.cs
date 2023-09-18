@@ -7,6 +7,8 @@ using Xunit;
 using Xunit.Abstractions;
 using MediaInfoLib;
 using MPLATFORMLib;
+using System.Reflection.PortableExecutable;
+using System.IO.MemoryMappedFiles;
 
 namespace DTRest.Tests
 {
@@ -165,17 +167,18 @@ namespace DTRest.Tests
             M_VID_PROPS vidProps = new M_VID_PROPS();
             vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
             myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.ObjectNameSet("bmdrecconvfield1first");
             myPlaylist.FilePlayStart();
 
-            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.DeviceSet("mplink", "mp://bmdrecconvfield1first", "");
             myLive.ObjectStart(null);
-
+           
             // Act
 
-            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.bmdrecconvfield1first);
             string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mp4Mpeg4Aac);
             string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destMp4Mpeg4Aac);
-            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
+            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.bmdrecconvfield1first.Name);
             string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destMp4Mpeg4Aac.Name);
             string resultSetConversion = await RestApiMethods.SetConversionSettings(Environment.conversionField1First);
             string resultStartRec = await RestApiMethods.StartRecord(0);
@@ -188,8 +191,8 @@ namespace DTRest.Tests
 
             Thread.Sleep(3000);
 
-            string pathToFile = Environment.destMp4Mpeg4Aac.Location + $"\\{Environment.mplink_source.Name}-{Environment.destMp4Mpeg4Aac.Name}.mp4";
-            string editedPathToFile = Environment.destMp4Mpeg4Aac.Location + $"\\ScenarioRecordingwithConversion_bmdRecConvField1First_{date}_{Environment.mplink_source.Name}-{Environment.destMp4Mpeg4Aac.Name}.mp4";
+            string pathToFile = Environment.destMp4Mpeg4Aac.Location + $"\\{Environment.bmdrecconvfield1first.Name}-{Environment.destMp4Mpeg4Aac.Name}.mp4";
+            string editedPathToFile = Environment.destMp4Mpeg4Aac.Location + $"\\ScenarioRecordingwithConversion_bmdRecConvFieldFirst_{date}_{Environment.destMp4Mpeg4Aac.Name}.mp4";
 
             string scanType = "";
             string scanOrder = "";
@@ -225,6 +228,9 @@ namespace DTRest.Tests
 
             await Utils.ClearAllEntities();
 
+            myLive.ObjectClose();
+            myPlaylist.ObjectClose();
+            
             //Assert
             Assert.True(isParametersCorrect); 
         }
@@ -249,16 +255,17 @@ namespace DTRest.Tests
             M_VID_PROPS vidProps = new M_VID_PROPS();
             vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
             myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.ObjectNameSet("bmdrecconvfield2first");
             myPlaylist.FilePlayStart();
 
-            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.DeviceSet("mplink", "mp://bmdrecconvfield2first", "");
             myLive.ObjectStart(null);
 
             // Act
-            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.bmdrecconvfield2first);
             string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mpegtsMpeg2Mp2); // aviMjpegOggVorbis
             string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destMpegtsMpeg2Mp2); // destAviMjpegOggVorbis
-            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name); //bmdSource
+            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.bmdrecconvfield2first.Name); //bmdSource
             string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destMpegtsMpeg2Mp2.Name); //destAviMjpegOggVorbis
             string resultSetConversion = await RestApiMethods.SetConversionSettings(Environment.conversionField2First);
             string resultStartRec = await RestApiMethods.StartRecord(0);
@@ -272,8 +279,8 @@ namespace DTRest.Tests
 
             Thread.Sleep(3000);
 
-            string pathToFile = Environment.destMpegtsMpeg2Mp2.Location + $"\\{Environment.mplink_source.Name}-{Environment.destMpegtsMpeg2Mp2.Name}.ts";
-            string editedPathToFile = Environment.destMpegtsMpeg2Mp2.Location + $"\\ScenarioRecordingwithConversion_bmdRecConvField2First_{date}_{Environment.mplink_source.Name}-{Environment.destMpegtsMpeg2Mp2.Name}.ts";
+            string pathToFile = Environment.destMpegtsMpeg2Mp2.Location + $"\\{Environment.bmdrecconvfield2first.Name}-{Environment.destMpegtsMpeg2Mp2.Name}.ts";
+            string editedPathToFile = Environment.destMpegtsMpeg2Mp2.Location + $"\\ScenarioRecordingwithConversion_bmdRecConvField2First_{date}_{Environment.destMpegtsMpeg2Mp2.Name}.ts";
 
             string scanType = "";
             string scanOrder = "";
@@ -312,6 +319,9 @@ namespace DTRest.Tests
 
             await Utils.ClearAllEntities();
 
+            myLive.ObjectClose();
+            myPlaylist.ObjectClose();
+
             //Assert
             Assert.True(isParametersCorrect);
         }
@@ -336,16 +346,17 @@ namespace DTRest.Tests
             M_VID_PROPS vidProps = new M_VID_PROPS();
             vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
             myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.ObjectNameSet("bmdrecconvprogressive");
             myPlaylist.FilePlayStart();
 
-            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.DeviceSet("mplink", "mp://bmdrecconvprogressive", "");
             myLive.ObjectStart(null);
 
             // Act
-            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.mplink_source); // bmdSource
+            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.bmdrecconvprogressive); // bmdSource
             string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mxfMpeg2PCM16);
             string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destinationMxfMpeg2PCM16);
-            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
+            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.bmdrecconvprogressive.Name);
             string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destinationMxfMpeg2PCM16.Name);
             string resultSetConversion = await RestApiMethods.SetConversionSettings(Environment.conversionProgressive);
             string resultStartRec = await RestApiMethods.StartRecord(0);
@@ -358,8 +369,8 @@ namespace DTRest.Tests
 
             Thread.Sleep(3000);
 
-            string pathToFile = Environment.destinationMxfMpeg2PCM16.Location + $"\\{Environment.mplink_source.Name}-{Environment.destinationMxfMpeg2PCM16.Name}.mxf";
-            string editedPathToFile = Environment.destinationMxfMpeg2PCM16.Location + $"\\ScenarioRecordingwithConversion_bmdRecConvProgressive_{date}_{Environment.mplink_source.Name}-{Environment.destinationMxfMpeg2PCM16.Name}.mxf";
+            string pathToFile = Environment.destinationMxfMpeg2PCM16.Location + $"\\{Environment.bmdrecconvprogressive.Name}-{Environment.destinationMxfMpeg2PCM16.Name}.mxf";
+            string editedPathToFile = Environment.destinationMxfMpeg2PCM16.Location + $"\\ScenarioRecordingwithConversion_bmdRecConvProgressive_{date}_{Environment.destinationMxfMpeg2PCM16.Name}.mxf";
 
             string scanType = "";
             string height = "";
@@ -394,6 +405,9 @@ namespace DTRest.Tests
 
             await Utils.ClearAllEntities();
 
+            myLive.ObjectClose();
+            myPlaylist.ObjectClose();
+
             //Assert
             Assert.True(isParametersCorrect);
         }
@@ -417,16 +431,17 @@ namespace DTRest.Tests
             M_VID_PROPS vidProps = new M_VID_PROPS();
             vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
             myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.ObjectNameSet("bmdrecconvinverse");
             myPlaylist.FilePlayStart();
 
-            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.DeviceSet("mplink", "mp://bmdrecconvinverse", "");
             myLive.ObjectStart(null);
 
             // Act
-            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.mplink_source); // bmdSource
+            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.bmdrecconvinverse);
             string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.aviWmvMp2);
             string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destAviWmvMp2);
-            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
+            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.bmdrecconvinverse.Name);
             string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destAviWmvMp2.Name);
             string resultSetConversion = await RestApiMethods.SetConversionSettings(Environment.conversionInverse);
             string resultStartRec = await RestApiMethods.StartRecord(0);
@@ -439,8 +454,8 @@ namespace DTRest.Tests
 
             Thread.Sleep(3000);
 
-            string pathToFile = Environment.destAviWmvMp2.Location + $"\\{Environment.mplink_source.Name}-{Environment.destAviWmvMp2.Name}.avi";
-            string editedPathToFile = Environment.destAviWmvMp2.Location + $"\\ScenarioRecordingwithConversion_bmdRecConvInverse_{date}_{Environment.mplink_source.Name}-{Environment.destAviWmvMp2.Name}.avi";
+            string pathToFile = Environment.destAviWmvMp2.Location + $"\\{Environment.bmdrecconvinverse.Name}-{Environment.destAviWmvMp2.Name}.avi";
+            string editedPathToFile = Environment.destAviWmvMp2.Location + $"\\ScenarioRecordingwithConversion_bmdRecConvInverse_{date}_{Environment.destAviWmvMp2.Name}.avi";
 
             string scanType = "";
             string height = "";
@@ -475,6 +490,9 @@ namespace DTRest.Tests
 
             await Utils.ClearAllEntities();
 
+            myLive.ObjectClose();
+            myPlaylist.ObjectClose();
+
             //Assert
             Assert.True(isParametersCorrect);
         }
@@ -499,17 +517,17 @@ namespace DTRest.Tests
             M_VID_PROPS vidProps = new M_VID_PROPS();
             vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
             myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.ObjectNameSet("bmdrecconvonefield");
             myPlaylist.FilePlayStart();
 
-            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.DeviceSet("mplink", "mp://bmdrecconvonefield", "");
             myLive.ObjectStart(null);
 
-
             // Act
-            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.mplink_source); // bmdSource
-            string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mpegpsMpeg2Ac3fixed); // mkvCiscoh264Pcms32
+            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.bmdrecconvonefield); 
+            string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mpegpsMpeg2Ac3fixed); 
             string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destMpegpsMpeg2Ac3fixed);
-            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name); // bmdSource
+            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.bmdrecconvonefield.Name);
             string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destMpegpsMpeg2Ac3fixed.Name);
             string resultSetConversion = await RestApiMethods.SetConversionSettings(Environment.conversionOneField);
             string resultStartRec = await RestApiMethods.StartRecord(0);
@@ -522,8 +540,8 @@ namespace DTRest.Tests
 
             Thread.Sleep(3000);
 
-            string pathToFile = Environment.destMpegpsMpeg2Ac3fixed.Location + $"\\{Environment.mplink_source.Name}-{Environment.destMpegpsMpeg2Ac3fixed.Name}.mpg";
-            string editedPathToFile = Environment.destMpegpsMpeg2Ac3fixed.Location + $"\\ScenarioRecordingwithConversion_bmdRecConvOneField_{date}_{Environment.mplink_source.Name}-{Environment.destMpegpsMpeg2Ac3fixed.Name}.mpg";
+            string pathToFile = Environment.destMpegpsMpeg2Ac3fixed.Location + $"\\{Environment.bmdrecconvonefield.Name}-{Environment.destMpegpsMpeg2Ac3fixed.Name}.mpg";
+            string editedPathToFile = Environment.destMpegpsMpeg2Ac3fixed.Location + $"\\ScenarioRecordingwithConversion_bmdRecConvOneField_{date}_{Environment.destMpegpsMpeg2Ac3fixed.Name}.mpg";
 
             string scanType = "";
             string height = "";
@@ -559,9 +577,11 @@ namespace DTRest.Tests
 
             await Utils.ClearAllEntities();
 
+            myLive.ObjectClose();
+            myPlaylist.ObjectClose();
+
             //Assert
             Assert.True(isParametersCorrect);
-
         }
 
         [Fact]
@@ -582,16 +602,17 @@ namespace DTRest.Tests
             myPlaylist.FileNameSet(Environment.dirInterlacedFileToPlay, "");
             M_VID_PROPS vidProps = new M_VID_PROPS();
             myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.ObjectNameSet("bmdrecconvdeinterlacef1");
             myPlaylist.FilePlayStart();
 
-            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.DeviceSet("mplink", "mp://bmdrecconvdeinterlacef1", "");
             myLive.ObjectStart(null);
 
             // Act
-            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.mplink_source);
+            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.bmdrecconvdeinterlacef1);
             string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mkvNvencH264Aac);
             string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destMkvNvencH264Aac);
-            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
+            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.bmdrecconvdeinterlacef1.Name);
             string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destMkvNvencH264Aac.Name);
             string resultSetConversion = await RestApiMethods.SetConversionSettings(Environment.conversionDeinterlaceF1);
             string resultStartRec = await RestApiMethods.StartRecord(0);
@@ -604,8 +625,8 @@ namespace DTRest.Tests
 
             Thread.Sleep(3000);
 
-            string pathToFile = Environment.destMkvNvencH264Aac.Location + $"\\{Environment.mplink_source.Name}-{Environment.destMkvNvencH264Aac.Name}.mkv";
-            string editedPathToFile = Environment.destMkvNvencH264Aac.Location + $"\\ScenarioRecordingwithConversion_bmdRecConvDeinterlaceF1_{date}_{Environment.mplink_source.Name}-{Environment.destMkvNvencH264Aac.Name}.mkv";
+            string pathToFile = Environment.destMkvNvencH264Aac.Location + $"\\{Environment.bmdrecconvdeinterlacef1.Name}-{Environment.destMkvNvencH264Aac.Name}.mkv";
+            string editedPathToFile = Environment.destMkvNvencH264Aac.Location + $"\\ScenarioRecordingwithConversion_bmdRecConvDeinterlaceF1_{date}_{Environment.destMkvNvencH264Aac.Name}.mkv";
 
             string scanType = "";
             string height = "";
@@ -640,6 +661,9 @@ namespace DTRest.Tests
             output.WriteLine("\nExpected width is 1280. Actual width: " + width);
 
             await Utils.ClearAllEntities();
+
+            myLive.ObjectClose();
+            myPlaylist.ObjectClose();
 
             //Assert
             Assert.True(isParametersCorrect); 
@@ -664,16 +688,17 @@ namespace DTRest.Tests
             myPlaylist.FileNameSet(Environment.dirInterlacedFileToPlay, "");
             M_VID_PROPS vidProps = new M_VID_PROPS();
             myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.ObjectNameSet("bmdrecconvdeinterlacef2");
             myPlaylist.FilePlayStart();
 
-            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.DeviceSet("mplink", "mp://bmdrecconvdeinterlacef2", "");
             myLive.ObjectStart(null);
 
             // Act
-            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.mplink_source); // bmdSource
+            string resultSourceAdding = await RestApiMethods.CreateNewSource(Environment.bmdrecconvdeinterlacef2); 
             string resultPresetAdding = await RestApiMethods.CreatePreset(Environment.mkvQ264swAtsc);
             string resultAddingDest = await RestApiMethods.CreateDestination(Environment.destMkvQ264swAtsc);
-            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name); // bmdSource
+            string resultChannelSetting = await RestApiMethods.SetSourceForChannel(0, Environment.bmdrecconvdeinterlacef2.Name); 
             string resultDestSetting = await RestApiMethods.SetDestToChannel(0, Environment.destMkvQ264swAtsc.Name);
             string resultSetConversion = await RestApiMethods.SetConversionSettings(Environment.conversionDeinterlaceF2);
             string resultStartRec = await RestApiMethods.StartRecord(0);
@@ -686,8 +711,8 @@ namespace DTRest.Tests
 
             Thread.Sleep(3000);
 
-            string pathToFile = Environment.destMkvQ264swAtsc.Location + $"\\{Environment.mplink_source.Name}-{Environment.destMkvQ264swAtsc.Name}.mkv";
-            string editedPathToFile = Environment.destMkvQ264swAtsc.Location + $"\\ScenarioRecordingwithConversion_bmdRecConvDeinterlaceF2_{date}_{Environment.mplink_source.Name}-{Environment.destMkvQ264swAtsc.Name}.mkv";
+            string pathToFile = Environment.destMkvQ264swAtsc.Location + $"\\{Environment.bmdrecconvdeinterlacef2.Name}-{Environment.destMkvQ264swAtsc.Name}.mkv";
+            string editedPathToFile = Environment.destMkvQ264swAtsc.Location + $"\\ScenarioRecordingwithConversion_bmdRecConvDeinterlaceF2_{date}_{Environment.destMkvQ264swAtsc.Name}.mkv";
 
             string scanType = "";
             string height = "";
@@ -722,6 +747,9 @@ namespace DTRest.Tests
             output.WriteLine("\nExpected width is 1280. Actual width: " + width);
 
             await Utils.ClearAllEntities();
+
+            myLive.ObjectClose();
+            myPlaylist.ObjectClose();
 
             //Assert
             Assert.True(isParametersCorrect);
