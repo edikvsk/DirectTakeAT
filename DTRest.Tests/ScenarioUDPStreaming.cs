@@ -75,6 +75,10 @@ namespace DTRest.Tests
 
             await Utils.ClearAllEntities();
 
+            _myFile.ObjectClose();
+            myPlaylist.ObjectClose();
+            myLive.ObjectClose();
+
             output.WriteLine("\nSource adding result: " + result_source_adding);
             output.WriteLine("\nPreset adding result: " + result_preset_adding);
             output.WriteLine("\nDestination adding result: " + result_adding_dest);

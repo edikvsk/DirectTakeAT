@@ -111,6 +111,7 @@ namespace DTRest.Tests
             {
                 output.WriteLine("File doesn`t exist!");
             }
+
             await Utils.ClearAllEntities();
 
             output.WriteLine("\nAdding source result: " + addSource);
@@ -174,8 +175,8 @@ namespace DTRest.Tests
 
             Thread.Sleep(2000);
 
-            string pathToFile = Environment.destMovMpeg4TimecodeSystemTime.Location + $"\\{Environment.mplink_source.Name}-{Environment.destMovMpeg4TimecodeSystemTime.Name}.mov";
-            string editedPathToFile = Environment.destMovMpeg4TimecodeSystemTime.Location + $"\\recTimecodeUseSystemTime_{date}_{Environment.mplink_source.Name}_{Environment.destMovMpeg4TimecodeSystemTime.Name}.mov";
+            string pathToFile = Environment.destMovMpeg4TimecodeSystemTime.Location + $"\\{Environment.rectimecodeusesystemtime.Name}-{Environment.destMovMpeg4TimecodeSystemTime.Name}.mov";
+            string editedPathToFile = Environment.destMovMpeg4TimecodeSystemTime.Location + $"\\recTimecodeUseSystemTime_{date}_{Environment.destMovMpeg4TimecodeSystemTime.Name}.mov";
             string timecodeFF = "";
             string timecodeLF = "";
 
@@ -233,6 +234,7 @@ namespace DTRest.Tests
             {
                 output.WriteLine("File doesn`t exist!");
             }
+
             await Utils.ClearAllEntities();
 
             myPlaylist.ObjectClose();
@@ -275,16 +277,17 @@ namespace DTRest.Tests
             M_VID_PROPS vidProps = new M_VID_PROPS();
             vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
             myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.ObjectNameSet("recmanualtimecode");
             myPlaylist.FilePlayStart();
 
-            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.DeviceSet("mplink", "mp://recmanualtimecode", "");
             myLive.ObjectStart(null);
 
             // Act
-            string addSource = await RestApiMethods.CreateNewSource(Environment.mplink_source); 
+            string addSource = await RestApiMethods.CreateNewSource(Environment.recmanualtimecode); 
             string addPreset = await RestApiMethods.CreatePreset(Environment.movCiscoTimecodeManual); 
             string addDest = await RestApiMethods.CreateDestination(Environment.destMovCiscoTimecodeManual); 
-            string setSource = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
+            string setSource = await RestApiMethods.SetSourceForChannel(0, Environment.recmanualtimecode.Name);
             string setDest = await RestApiMethods.SetDestToChannel(0, Environment.destMovCiscoTimecodeManual.Name);
             string startRec = await RestApiMethods.StartRecord(0);
 
@@ -299,8 +302,8 @@ namespace DTRest.Tests
 
             Thread.Sleep(3000);
 
-            string pathToFile = Environment.destMovCiscoTimecodeManual.Location + $"\\{Environment.mplink_source.Name}-{Environment.destMovCiscoTimecodeManual.Name}.mov";
-            string editedPathToFile = Environment.destMovCiscoTimecodeManual.Location + $"\\recManualTimeCode_{date}_{Environment.mplink_source.Name}_{Environment.destMovCiscoTimecodeManual.Name}.mov";
+            string pathToFile = Environment.destMovCiscoTimecodeManual.Location + $"\\{Environment.recmanualtimecode.Name}-{Environment.destMovCiscoTimecodeManual.Name}.mov";
+            string editedPathToFile = Environment.destMovCiscoTimecodeManual.Location + $"\\recManualTimeCode_{date}_{Environment.destMovCiscoTimecodeManual.Name}.mov";
 
             string timecodeFF = "";
             string timecodeLF = "";
@@ -354,7 +357,11 @@ namespace DTRest.Tests
             {
                 output.WriteLine("File doesn`t exist!");
             }
+
             await Utils.ClearAllEntities();
+
+            myPlaylist.ObjectClose();
+            myLive.ObjectClose();
 
             output.WriteLine("\nAdding source result: " + addSource);
             output.WriteLine("\nAdding preset rsult: " + addPreset);
@@ -393,16 +400,17 @@ namespace DTRest.Tests
             M_VID_PROPS vidProps = new M_VID_PROPS();
             vidProps.eVideoFormat = eMVideoFormat.eMVF_HD1080_30p;
             myPlaylist.FormatVideoSet(eMFormatType.eMFT_Convert, ref vidProps);
+            myPlaylist.ObjectNameSet("recdisabletimecode");
             myPlaylist.FilePlayStart();
 
-            myLive.DeviceSet("mplink", "mp://mplaylist", "");
+            myLive.DeviceSet("mplink", "mp://recdisabletimecode", "");
             myLive.ObjectStart(null);
 
             // Act
-            string addSource = await RestApiMethods.CreateNewSource(Environment.mplink_source); 
+            string addSource = await RestApiMethods.CreateNewSource(Environment.recdisabletimecode); 
             string addPreset = await RestApiMethods.CreatePreset(Environment.mp4CiscoTimecodeDisable);
             string addDest = await RestApiMethods.CreateDestination(Environment.destMp4CiscoTimecodeDisable);
-            string setSource = await RestApiMethods.SetSourceForChannel(0, Environment.mplink_source.Name);
+            string setSource = await RestApiMethods.SetSourceForChannel(0, Environment.recdisabletimecode.Name);
             string setDest = await RestApiMethods.SetDestToChannel(0, Environment.destMp4CiscoTimecodeDisable.Name);
             string startRec = await RestApiMethods.StartRecord(0);
 
@@ -416,8 +424,8 @@ namespace DTRest.Tests
 
             Thread.Sleep(5000);
 
-            string pathToFile = Environment.destMp4CiscoTimecodeDisable.Location + $"\\{Environment.mplink_source.Name}-{Environment.destMp4CiscoTimecodeDisable.Name}.mp4";
-            string editedPathToFile = Environment.destMp4CiscoTimecodeDisable.Location + $"\\recDisableTimeCode_{date}_{Environment.mplink_source.Name}_{Environment.destMp4CiscoTimecodeDisable.Name}.mp4";
+            string pathToFile = Environment.destMp4CiscoTimecodeDisable.Location + $"\\{Environment.recdisabletimecode.Name}-{Environment.destMp4CiscoTimecodeDisable.Name}.mp4";
+            string editedPathToFile = Environment.destMp4CiscoTimecodeDisable.Location + $"\\recDisableTimeCode_{date}_{Environment.destMp4CiscoTimecodeDisable.Name}.mp4";
 
             string timecodeFF = "";
             string timecodeLF = "";
@@ -452,6 +460,9 @@ namespace DTRest.Tests
             }
             
             await Utils.ClearAllEntities();
+
+            myPlaylist.ObjectClose();
+            myLive.ObjectClose();
 
             output.WriteLine("\nAdding source result: " + addSource);
             output.WriteLine("\nAdding preset rsult: " + addPreset);
