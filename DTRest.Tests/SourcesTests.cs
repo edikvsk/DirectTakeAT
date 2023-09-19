@@ -40,10 +40,7 @@ namespace DTRest.Tests
             await Utils.ClearAllEntities();
 
             // Assert
-            Assert.Equal("OK", result);
-
-            Thread.Sleep(2000);
-            
+            Assert.Equal("OK", result); 
         }
 
         [Fact]
@@ -80,8 +77,6 @@ namespace DTRest.Tests
 
             // Assert
             Assert.True(isTypeEqual);
-
-            Thread.Sleep(2000);
         }
 
         [Fact]
@@ -121,8 +116,6 @@ namespace DTRest.Tests
 
             // Assert
             Assert.True(isTypeEqual);
-
-            Thread.Sleep(2000);
         }
 
         [Fact]
@@ -147,8 +140,6 @@ namespace DTRest.Tests
 
             // Assert
             Assert.Equal("OK", result);
-
-            Thread.Sleep(2000);
         }
 
         [Fact]
@@ -173,8 +164,6 @@ namespace DTRest.Tests
 
             // Assert
             Assert.Equal("OK", result);
-
-            Thread.Sleep(2000);
         }
     }
 }

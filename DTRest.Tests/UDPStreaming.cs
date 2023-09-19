@@ -12,11 +12,11 @@ namespace DTRest.Tests
 {
     [Collection("Sequential")]
 
-    public class ScenarioUDPStreaming
+    public class UDPStreaming
     {
         private readonly ITestOutputHelper output;
 
-        public ScenarioUDPStreaming(ITestOutputHelper output)
+        public UDPStreaming(ITestOutputHelper output)
         {
             this.output = output;
         }
@@ -31,7 +31,7 @@ namespace DTRest.Tests
                 Environment.httpClient.DefaultRequestHeaders.Add("Authorization", Environment.token);
             }
             RestApiMethods restApiMethods = new RestApiMethods(Environment.httpClient);
-            
+
             MFileClass _myFile = new MFileClass();
 
             // Create mp://mplaylist source
@@ -48,26 +48,35 @@ namespace DTRest.Tests
             myLive.DeviceSet("mplink", "mp://udpstreaming", "");
             myLive.ObjectStart(null);
 
+            bool isVideoFormatCorrect = false;
+            
             // Act
-            string result_source_adding = await RestApiMethods.CreateNewSource(Environment.udpstreaming);  
-            string result_preset_adding = await RestApiMethods.CreatePreset(Environment.udpIntelQuickSyncHevcAac); 
-            string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destUdpIntelQuickSyncHevcAac); 
+            string result_source_adding = await RestApiMethods.CreateNewSource(Environment.udpstreaming);
+            string result_preset_adding = await RestApiMethods.CreatePreset(Environment.udpSwh264Aac);
+            string result_adding_dest = await RestApiMethods.CreateDestination(Environment.destUdpSwh264Aac);
             string result_channel_setting = await RestApiMethods.SetSourceForChannel(0, Environment.udpstreaming.Name);
-            string result_dest_setting = await RestApiMethods.SetDestToChannel(0, Environment.destUdpIntelQuickSyncHevcAac.Name); 
+            string result_dest_setting = await RestApiMethods.SetDestToChannel(0, Environment.destUdpSwh264Aac.Name);
             string result_start_rec = await RestApiMethods.StartRecord(0);
             Thread.Sleep(10000);
 
             string pathToFile = Environment.urlUDP;
 
-            _myFile.FileNameSet(pathToFile, "");
-            Thread.Sleep(2000);
-            _myFile.FilePlayStart();
-            Thread.Sleep(10000);
-            (_myFile as IMProps).PropsGet("stat::video", out string result);
+            try
+            {
+                _myFile.FileNameSet(pathToFile, "");
+                Thread.Sleep(2000);
+                _myFile.FilePlayStart();
+                Thread.Sleep(10000);
+                (_myFile as IMProps).PropsGet("stat::video", out string result);
 
-            output.WriteLine("video format: " + result);
+                output.WriteLine("video format: " + result);
 
-            bool isVideoFormatCorrect = result.Contains("1920");
+                if (result.Contains("1920"))
+                {
+                    isVideoFormatCorrect = true;
+                }
+            }
+            catch (Exception ex) { output.WriteLine(ex.ToString()); };
 
             Thread.Sleep(5000);
 

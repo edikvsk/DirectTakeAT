@@ -14,7 +14,7 @@ namespace DTRest.Tests
         //////////////////////////////////////////          QAServer      /////////////////////////////////////
         
         internal static string token = "Bearer perm:411b1b7d-2971-42a9-9a0f-9a4503cbe6a9";
-        internal static string url = @"C:\Users\qaServer\Videos\DirectTake\RecordedFiles";
+        internal static string url = @"D:\DT\RecordedFiles";
         internal static string dirFileToPlay = @"C:\Users\qaServer\Videos\Captures\PXL.mp4";
         internal static string dirInterlacedFileToPlay = @"C:\Users\qaServer\Videos\Captures\MJPEG_Interlace_59.94.avi";
         internal static string urlCopyFileTo = @"C:\Users\qaServer\Videos\DirectTake\Copy";
@@ -1023,6 +1023,19 @@ namespace DTRest.Tests
                 "format='mpegts' protocol='udp://' start_timecode='auto' video::codec='q265hw' video::qs_impl='MFX_IMPL_HARDWARE(0302)' video::qs_version=' 1.   35' audio::codec='aac' audio::profile='aac_main'"
                 );
 
+        internal static PresetRequest udpSwh264Aac { get; set; } = new(
+                "udpSwh264Aac",
+                "Network Streaming",
+                "UDP Streaming",
+                "Intel QuickSync SW H.264 Encoder",
+                "AAC (Advanced Audio Coding)",
+                null,
+                null,
+                timecode,
+                "00:00:00:00",
+                "format='mpegts' protocol='udp://' start_timecode='auto' video::codec='q264sw' video::qs_impl='MFX_IMPL_SOFTWARE' video::qs_version=' 0.    0' audio::codec='aac' audio::profile='aac_main'"
+                );
+        
         internal static PresetRequest hlsHevcAtsc { get; set; } = new(
                 "hlsHevcAtsc",
                 "Network Streaming",
@@ -1340,6 +1353,19 @@ namespace DTRest.Tests
                 false,
                 "00:00:00",
                 "udpIntelQuickSyncHevcAac",
+                null,
+                null);
+
+        internal static DestinationRequest destUdpSwh264Aac { get; set; } = new(
+                "destUdpSwh264Aac",
+                null,
+                "Network Streaming",
+                urlUDP,
+                null,
+                "{source_name}_{hour}-{minute}-{second}",
+                false,
+                "00:00:00",
+                "udpSwh264Aac",
                 null,
                 null);
 
