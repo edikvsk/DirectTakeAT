@@ -544,6 +544,50 @@ namespace DTRest.Tests
                 "rtpstreaming",
                 new Device(18, 0, "mp://rtpstreaming"));
 
+        internal static SourceRequest recmanualtimecode { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "recmanualtimecode",
+                new Device(18, 0, "mp://recmanualtimecode"));
+
+        internal static SourceRequest recdisabletimecode { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "recdisabletimecode",
+                new Device(18, 0, "mp://recdisabletimecode"));
+
+        internal static SourceRequest rectimecodeusesystemtime { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "rectimecodeusesystemtime",
+                new Device(18, 0, "mp://rectimecodeusesystemtime"));
+
+        internal static SourceRequest udpstreaming { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "udpstreaming",
+                new Device(18, 0, "mp://udpstreaming"));
+
         internal static SourceRequest youtubeSource { get; set; } = new(
                 0.0,
                 null,
