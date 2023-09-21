@@ -226,7 +226,7 @@ namespace DTRest.Tests
 
                 mediainfo.Close();
 
-                Thread.Sleep(1000);
+                Thread.Sleep(5000);
                 
                 fileInfo.MoveTo(editedPathToFile);
             }
@@ -346,10 +346,7 @@ namespace DTRest.Tests
                 }
                 mediainfo.Close();
 
-                while (!fileInfo.Exists)
-                {
-                    Thread.Sleep(1000);
-                }
+                Thread.Sleep(5000);
 
                 fileInfo.MoveTo(editedPathToFile);
             }
@@ -447,10 +444,7 @@ namespace DTRest.Tests
                 }
                 mediainfo.Close();
 
-                while (!fileInfo.Exists)
-                {
-                    Thread.Sleep(1000);
-                }
+                Thread.Sleep(5000);
 
                 fileInfo.MoveTo(editedPathToFile);
             }
