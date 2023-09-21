@@ -11,8 +11,575 @@ namespace DTRest.Tests
     {
         internal static HttpClient httpClient;
 
+        /////////////////////////////////////////////////// Demostand ///////////////////////////////////////////////////
+
+        internal static string token = "Bearer perm:e1a4aa67-dc28-433a-ad0d-8faf01bb881a";
+        internal static string url = @"C:\Users\Demo\Desktop\DT\RecordedFiles";
+        internal static string dirFileToPlay = @"C:\Users\Demo\Desktop\DT\TestVideo\PXL.mp4";
+        internal static string dirInterlacedFileToPlay = @"C:\Users\Demo\Desktop\DT\TestVideo\MJPEG_Interlace_59.94.avi";
+        internal static string urlCopyFileTo = @"C:\Users\Demo\Desktop\DT\RecordedFiles\Copy";
+        internal static string urlSaveImage = @"C:\Users\Demo\Desktop\DT\SavedPictures\image.png";
+        internal static string urlSaveProject = @"C:\Users\Demo\Desktop\DT\Projects\dtproject.dtproj";
+        internal static string urlUDP = "udp://239.1.2.3:12345";
+        internal static string urlRTP = "rtp://239.0.0.1:5004";
+        internal static string urlHlsYoutube = "https://a.upload.youtube.com/http_upload_hls?cid=4t2j-jg85-t2cx-8ymt-5933&copy=0&file=";
+        internal static string streamKeyHlsYoutube = "4t2j-jg85-t2cx-8ymt-5933";
+        internal static string urlRtmpYoutube = "rtmp://a.rtmp.youtube.com/live2";
+        internal static string streamKeyRtmpYoutube = "1pch-tk45-eavu-z42k-e1f5";
+        internal static string dirLogs = @"C:\Users\Demo\Desktop\DT\applogs";
+        internal static string ComputerName = "DEMOSTAND";
+        internal static string bmd_renderer = "DeckLink 8K Pro";
+        internal static string NDIName = "My_NDI_Stream";
+
+        internal static SourceRequest webcamSource { get; set; } = new(
+                0.0,
+                new Device(2, 1, "PC Sounds (Loopback)"),
+                null,
+                "HD720-60p MJPG 1280x720@60.00p 16:9",
+                null,
+                0,
+                null,
+               "webcamSource",
+                new Device(0, 12, "A4 TECH HD PC Camera"));
+
+        internal static NDISourceRequest ndiSource2 { get; set; } = new(
+            new Device(0, 5, "NDI Receiver"),
+            "ndi_source2",
+            "",
+            audioMeters,
+            null,
+            5,
+            "DEMOSTAND (My_NDI_Stream)",
+            autoVideoFormats,
+            null,
+            null,
+            null,
+            0.0,
+            0.0,
+            ndiVideoLines);
+
+        internal static string[] ndiVideoLines = new string[] {
+            "DEMOSTAND (My_NDI_Stream)",
+            "DEMOSTAND (Remote Connection 1)",
+            "HUDDLECAMHD (EPTZ, 192.168.10.120)",
+            "HUDDLECAMHD (Ref, 192.168.10.120)",
+            "NIK (MFormats NDI)",
+            "PTZCAMERA (Camera, 192.168.10.102)" };
+
+        internal static SourceRequest bmdSource { get; set; } = new(
+                0.0,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                "bmdSource",
+                new Device(0, 2, "DeckLink 8K Pro (3)"));
+
+        ////////////////////////////////////////////////////// Codecs ///////////////////////////////////////////////////////
+
+        internal static string[] localContainers = {
+                "MPEG Program Stream",
+                "MPEG Transport Stream",
+                "MP4 (MPEG-4 Part 14)",
+                "MOV (QuickTime File Format)",
+                "MOV DNxHD",
+                "XDCAM - MPEG IMX (MPEG-4 container)",
+                "MXF (Material eXchange Format)",
+                "MXF D-10 (Material eXchange Format D-10 Mapping)",
+                "ASF (Advanced / Active Streaming Format)",
+                "AVI (Audio Video Interleaved)",
+                "MKV (Matroska)",
+                "RTMP Streaming" };
+
+        internal static string[] networkContainers = {
+                "RTMP Streaming",
+                "UDP Streaming",
+                "SRT - Secure Reliable Transport",
+                "RTP",
+                "RIST Streaming",
+                "RTP (Pro-MPEG)",
+                "RTSP Streaming (beta)",
+                "IIS Live Smooth Streaming",
+                "Apple HTTP Live Streaming",
+                "MPEG-DASH Streaming" };
+
+        internal static string[] videoCodecsMpegts = {
+                "MPEG-2 Video",
+                "MPEG-4 part 2 Video",
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "NVIDIA NVEnc H.264 Lossless Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Lossless Encoder",
+                "No Video" };
+
+        internal static string[] videoCodecsUdp = {
+                "MPEG-2 Video",
+                "MPEG-4 part 2 Video",
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "NVIDIA NVEnc H.264 Lossless Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Lossless Encoder",
+                "MJPEG (Motion JPEG)",
+                "No Video" };
+
+        internal static string[] videoCodecsAsf = {
+                "MPEG-4 part 2 Video",
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "NVIDIA NVEnc H.264 Lossless Encoder",
+                "Windows Media Video 8",
+                "MPEG-2 Video",
+                "MJPEG (Motion JPEG)",
+                "DV Video / DVCPRO-HD",
+                "MPEG-1 Video",
+                "No Video" };
+
+        internal static string[] videoCodecsRtmp = {
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "No Video" };
+
+        internal static string[] videoCodecsHls = {
+                "MPEG-2 Video",
+                "MPEG-4 part 2 Video",
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "NVIDIA NVEnc H.264 Lossless Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Lossless Encoder",
+                "No Video" };
+
+        internal static string[] videoCodecsRtp = {
+                "MPEG-2 Video",
+                "MPEG-4 part 2 Video",
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "NVIDIA NVEnc H.264 Lossless Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Lossless Encoder",
+                "No Video" };
+
+        internal static string[] videoCodecsMov = {
+                "MPEG-4 part 2 Video",
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "NVIDIA NVEnc H.264 Lossless Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Lossless Encoder",
+                "MPEG-2 Video",
+                "DV Video / DVCPRO-HD",
+                "MJPEG (Motion JPEG)",
+                "GoPro CineForm HD",
+                "Vidvox Hap",
+                "MPEG-1 Video",
+                "Windows Media Video 8",
+                "Apple ProRes proxy",
+                "Apple ProRes 422 (LT)",
+                "Apple ProRes 422",
+                "Apple ProRes 422 (HQ)",
+                "Apple ProRes (iCodec Pro)",
+                "QuickTime Animation (RLE) video",
+                "DPX (Digital Picture Exchange) image",
+                "PNG (Portable Network Graphics) image",
+                "Uncompressed 4:2:2 8bit",
+                "Uncompressed 4:2:2 10bit",
+                "No Video" };
+
+        internal static string[] videoCodecsMp4 = {
+                "MPEG-4 part 2 Video",
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "NVIDIA NVEnc H.264 Lossless Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Lossless Encoder",
+                "MPEG-2 Video",
+                "MJPEG (Motion JPEG)",
+                "MPEG-1 Video",
+                "No Video" };
+
+        internal static string[] videoCodecsMxf = {
+                "MPEG-2 Video",
+                "DV Video / DVCPRO-HD",
+                "VC3/DNxHD 1080",
+                "VC3/DNxHD 720",
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "NVIDIA NVEnc H.264 Lossless Encoder",
+                "No Video" };
+
+        internal static string[] videoCodecsAvi = {
+                "MPEG-4 part 2 Video",
+                "MPEG-2 Video",
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "NVIDIA NVEnc H.264 Lossless Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Lossless Encoder",
+                "Windows Media Video 8",
+                "MJPEG (Motion JPEG)",
+                "DV Video / DVCPRO-HD",
+                "GoPro CineForm HD",
+                "Vidvox Hap",
+                "MPEG-1 Video",
+                "DPX (Digital Picture Exchange) image",
+                "PNG (Portable Network Graphics) image",
+                "Uncompressed 4:2:2 8bit",
+                "Uncompressed 4:2:2 10bit",
+                "No Video" };
+
+        internal static string[] videoCodecsMkv = {
+                "MPEG-4 part 2 Video",
+                "DV Video / DVCPRO-HD",
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "NVIDIA NVEnc H.264 Lossless Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Lossless Encoder",
+                "Apple ProRes",
+                "MJPEG (Motion JPEG)",
+                "MPEG-1 Video",
+                "MPEG-2 Video",
+                "Windows Media Video 8",
+                "No Video" };
+
+        internal static string[] videoCodecsSrt = {
+                "MPEG-2 Video",
+                "MPEG-4 part 2 Video",
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "NVIDIA NVEnc H.264 Lossless Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Lossless Encoder",
+                "No Video" };
+
+        internal static string[] videoCodecsRtpPro = {
+                "MPEG-2 Video",
+                "MPEG-4 part 2 Video",
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "Intel QuickSync HW H.264 Encoder",
+                "Intel QuickSync HEVC Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "NVIDIA NVEnc H.264 Lossless Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Encoder",
+                "No Video" };
+
+        internal static string[] videoCodecsRtsp = {
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Encoder",
+                "MPEG-2 Video",
+                "MPEG-4 part 2 Video",
+                "No Video" };
+
+        internal static string[] videoCodecsMovDn = {
+                "DNxHD 1080 60p",
+                "DNxHD 1080 59p",
+                "DNxHD 1080 50p",
+                "DNxHD 1080 59i",
+                "DNxHD 1080 25p",
+                "DNxHD 1080 24p",
+                "DNxHD 1080 23p",
+                "DNxHD 1080 29p",
+                "DNxHD 720 59p",
+                "DNxHD 720 50p",
+                "DNxHR LB 4K_DCI 60p",
+                "DNxHR LB 4K_DCI 59p",
+                "DNxHR LB 4K_DCI 50p",
+                "DNxHR LB 4K_DCI 30p",
+                "DNxHR LB 4K_DCI 29p",
+                "DNxHR LB 4K_DCI 25p",
+                "DNxHR LB 4K_DCI 24p",
+                "DNxHR LB 4K_DCI 23p",
+                "DNxHR LB 4K_UHD 60p",
+                "DNxHR LB 4K_UHD 59p",
+                "DNxHR LB 4K_UHD 50p",
+                "DNxHR LB 4K_UHD 30p",
+                "DNxHR LB 4K_UHD 29p",
+                "DNxHR LB 4K_UHD 25p",
+                "DNxHR LB 4K_UHD 24p",
+                "DNxHR LB 4K_UHD 23p",
+                "DNxHR LB 2K_DCI 60p",
+                "DNxHR LB 2K_DCI 59p",
+                "DNxHR LB 2K_DCI 50p",
+                "DNxHR LB 2K_DCI 30p",
+                "DNxHR LB 2K_DCI 29p",
+                "DNxHR LB 2K_DCI 25p",
+                "DNxHR LB 2K_DCI 24p",
+                "DNxHR LB 2K_DCI 23p",
+                "DNxHR SQ 4K_DCI 60p",
+                "DNxHR SQ 4K_DCI 59p",
+                "DNxHR SQ 4K_DCI 50p",
+                "DNxHR SQ 4K_DCI 30p",
+                "DNxHR SQ 4K_DCI 29p",
+                "DNxHR SQ 4K_DCI 25p",
+                "DNxHR SQ 4K_DCI 24p",
+                "DNxHR SQ 4K_DCI 23p",
+                "DNxHR SQ 4K_UHD 60p",
+                "DNxHR SQ 4K_UHD 59p",
+                "DNxHR SQ 4K_UHD 50p",
+                "DNxHR SQ 4K_UHD 30p",
+                "DNxHR SQ 4K_UHD 29p",
+                "DNxHR SQ 4K_UHD 25p",
+                "DNxHR SQ 4K_UHD 24p",
+                "DNxHR SQ 4K_UHD 23p",
+                "DNxHR SQ 2K_DCI 60p",
+                "DNxHR SQ 2K_DCI 59p",
+                "DNxHR SQ 2K_DCI 50p",
+                "DNxHR SQ 2K_DCI 30p",
+                "DNxHR SQ 2K_DCI 29p",
+                "DNxHR SQ 2K_DCI 25p",
+                "DNxHR SQ 2K_DCI 24p",
+                "DNxHR SQ 2K_DCI 23p",
+                "DNxHR HQ 4K_DCI 60p",
+                "DNxHR HQ 4K_DCI 59p",
+                "DNxHR HQ 4K_DCI 50p",
+                "DNxHR HQ 4K_DCI 30p",
+                "DNxHR HQ 4K_DCI 29p",
+                "DNxHR HQ 4K_DCI 25p",
+                "DNxHR HQ 4K_DCI 24p",
+                "DNxHR HQ 4K_DCI 23p",
+                "DNxHR HQ 4K_UHD 60p",
+                "DNxHR HQ 4K_UHD 59p",
+                "DNxHR HQ 4K_UHD 50p",
+                "DNxHR HQ 4K_UHD 30p",
+                "DNxHR HQ 4K_UHD 29p",
+                "DNxHR HQ 4K_UHD 25p",
+                "DNxHR HQ 4K_UHD 24p",
+                "DNxHR HQ 4K_UHD 23p",
+                "DNxHR HQ 2K_DCI 60p",
+                "DNxHR HQ 2K_DCI 59p",
+                "DNxHR HQ 2K_DCI 50p",
+                "DNxHR HQ 2K_DCI 30p",
+                "DNxHR HQ 2K_DCI 29p",
+                "DNxHR HQ 2K_DCI 25p",
+                "DNxHR HQ 2K_DCI 24p",
+                "DNxHR HQ 2K_DCI 23p",
+                "No Video" };
+
+        internal static string[] videoCodecsXdcam = {
+                "MPEG-2 Video 30Mbps",
+                "MPEG-2 Video 40Mbps",
+                "MPEG-2 Video 50Mbps",
+                "No Video" };
+
+        internal static string[] videoCodecsMxfD10 = {
+                "MPEG-2 Video 30Mbps",
+                "MPEG-2 Video 40Mbps",
+                "MPEG-2 Video 50Mbps" };
+
+        internal static string[] videoCodecsMpegps = {
+                "MPEG-1 Video",
+                "MPEG-2 Video",
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "NVIDIA NVEnc H.264 Lossless Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Lossless Encoder",
+                "MPEG-4 part 2 Video",
+                "No Video" };
+
+        internal static string[] videoCodecsLiveSmooth = {
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Encoder",
+                "No Video" };
+
+        internal static string[] videoCodecsMpegDash = {
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "NVIDIA NVEnc H.264 Lossless Encoder" };
+
+        internal static string[] audioCodecsMpegts = {
+                "MP2 (MPEG audio layer 2)",
+                "AAC (Advanced Audio Coding)",
+                "MP3 Lame (MPEG audio layer 3)",
+                "ATSC A/52A (AC-3)",
+                "ATSC A/52A (AC-3) Fixed",
+                "No Audio" };
+
+        internal static string[] audioCodecsUdp = {
+                "MP3 Lame (MPEG audio layer 3)",
+                "AAC (Advanced Audio Coding)",
+                "MP2 (MPEG audio layer 2)",
+                "ATSC A/52A (AC-3)",
+                "ATSC A/52A (AC-3) Fixed",
+                "No Audio" };
+
+        internal static string[] audioCodecsAsf = {
+                "MP2 (MPEG audio layer 2)",
+                "MP3 Lame (MPEG audio layer 3)",
+                "AAC (Advanced Audio Coding)",
+                "ATSC A/52A (AC-3)",
+                "(Uncompressed) PCM 32-bit floating point little-endian",
+                "(Uncompressed) PCM signed 16-bit little-endian",
+                "(Uncompressed) PCM signed 24-bit little-endian",
+                "(Uncompressed) PCM signed 32-bit little-endian",
+                "ADPCM Microsoft",
+                "Ogg Vorbis",
+                "No Audio" };
+
+        internal static string[] audioCodecsRtmp = {
+                "MP3 Lame (MPEG audio layer 3)",
+                "PCM signed 16-bit little-endian",
+                "AAC (Advanced Audio Coding)",
+                "No Audio" };
+
+        internal static string[] audioCodecsHls = {
+                "MP2 (MPEG audio layer 2)",
+                "AAC (Advanced Audio Coding)",
+                "MP3 Lame (MPEG audio layer 3)",
+                "ATSC A/52A (AC-3)",
+                "ATSC A/52A (AC-3) Fixed",
+                "No Audio" };
+
+        internal static string[] audioCodecsRtp = {
+                "MP2 (MPEG audio layer 2)",
+                "AAC (Advanced Audio Coding)",
+                "MP3 Lame (MPEG audio layer 3)",
+                "ATSC A/52A (AC-3)",
+                "ATSC A/52A (AC-3) Fixed",
+                "No Audio" };
+
+        internal static string[] audioCodecsMov = {
+                "AAC (Advanced Audio Coding)",
+                "MP2 (MPEG audio layer 2)",
+                "MP3 Lame (MPEG audio layer 3)",
+                "ATSC A/52A (AC-3)",
+                "ATSC A/52 E-AC-3",
+                "(Uncompressed) PCM signed 16-bit little-endian",
+                "(Uncompressed) PCM signed 24-bit little-endian",
+                "(Uncompressed) PCM signed 32-bit little-endian",
+                "(Uncompressed) PCM 32-bit floating point little-endian",
+                "ALAC (Apple Lossless Audio Codec)",
+                "ADPCM IMA QuickTime",
+                "ATSC A/52A (AC-3) Fixed",
+                "Ogg Vorbis",
+                "ADPCM Microsoft",
+                "No Audio" };
+
+        internal static string[] audioCodecsMp4 = {
+                "AAC (Advanced Audio Coding)",
+                "MP2 (MPEG audio layer 2)",
+                "MP3 Lame (MPEG audio layer 3)",
+                "ATSC A/52A (AC-3)",
+                "ATSC A/52A (AC-3) Fixed",
+                "Ogg Vorbis",
+                "No Audio" };
+
+        internal static string[] audioCodecsMxf = {
+                "(Uncompressed) PCM signed 16-bit little-endian",
+                "(Uncompressed) PCM signed 24-bit little-endian",
+                "No Audio" };
+
+        internal static string[] audioCodecsAvi = {
+                "AAC (Advanced Audio Coding)",
+                "ATSC A/52A (AC-3)",
+                "ATSC A/52A (AC-3) Fixed",
+                "MP2 (MPEG audio layer 2)",
+                "(Uncompressed) PCM 32-bit floating point little-endian",
+                "(Uncompressed) PCM signed 16-bit little-endian",
+                "(Uncompressed) PCM signed 24-bit little-endian",
+                "(Uncompressed) PCM signed 32-bit little-endian",
+                "ADPCM Microsoft",
+                "MP3 Lame (MPEG audio layer 3)",
+                "Ogg Vorbis",
+                "No Audio" };
+
+        internal static string[] audioCodecsMkv = {
+                "AAC (Advanced Audio Coding)",
+                "(Uncompressed) PCM signed 16-bit little-endian",
+                "(Uncompressed) PCM signed 24-bit little-endian",
+                "(Uncompressed) PCM signed 32-bit little-endian",
+                "MP2 (MPEG audio layer 2)",
+                "ATSC A/52A (AC-3)",
+                "ATSC A/52A (AC-3) Fixed",
+                "ALAC (Apple Lossless Audio Codec)",
+                "No Audio" };
+
+        internal static string[] audioCodecsSrt = {
+                "MP3 Lame (MPEG audio layer 3)",
+                "AAC (Advanced Audio Coding)",
+                "MP2 (MPEG audio layer 2)",
+                "ATSC A/52A (AC-3)",
+                "ATSC A/52A (AC-3) Fixed",
+                "No Audio" };
+
+        internal static string[] audioCodecsRtpPro = {
+                "MP2 (MPEG audio layer 2)",
+                "AAC (Advanced Audio Coding)",
+                "MP3 Lame (MPEG audio layer 3)",
+                "ATSC A/52A (AC-3)",
+                "ATSC A/52A (AC-3) Fixed",
+                "No Audio" };
+
+        internal static string[] audioCodecsRtsp = {
+                "AAC (Advanced Audio Coding)",
+                "No Audio" };
+
+        internal static string[] audioCodecsMovDn = {
+                "AAC (Advanced Audio Coding)",
+                "MP2 (MPEG audio layer 2)",
+                "MP3 Lame (MPEG audio layer 3)",
+                "ATSC A/52A (AC-3)",
+                "ATSC A/52 E-AC-3",
+                "(Uncompressed) PCM signed 16-bit little-endian",
+                "(Uncompressed) PCM signed 24-bit little-endian",
+                "(Uncompressed) PCM signed 32-bit little-endian",
+                "(Uncompressed) PCM 32-bit floating point little-endian",
+                "ALAC (Apple Lossless Audio Codec)",
+                "ADPCM IMA QuickTime",
+                "ATSC A/52A (AC-3) Fixed",
+                "Ogg Vorbis",
+                "ADPCM Microsoft",
+                "No Audio" };
+
+        internal static string[] audioCodecsXdcam = {
+                "(Uncompressed) PCM signed 16-bit little-endian",
+                "(Uncompressed) PCM signed 24-bit little-endian",
+                "No Audio" };
+
+        internal static string[] audioCodecsMxfD10 = {
+                "(Uncompressed) PCM signed 16-bit little-endian",
+                "(Uncompressed) PCM signed 24-bit little-endian",
+                "No Audio" };
+
+        internal static string[] audioCodecsMpegps = {
+                "MP2 (MPEG audio layer 2)",
+                "MP3 Lame (MPEG audio layer 3)",
+                "ATSC A/52A (AC-3)",
+                "ATSC A/52A (AC-3) Fixed",
+                "No Audio" };
+
+        internal static string[] audioCodecsLiveSmooth = {
+                "AAC (Advanced Audio Coding)" };
+
+        internal static string[] audioCodecsMpegDash = {
+                "AAC (Advanced Audio Coding)",
+                "MP3 Lame (MPEG audio layer 3)" };
+
         //////////////////////////////////////////          QAServer      /////////////////////////////////////
-        
+        /*
         internal static string token = "Bearer perm:411b1b7d-2971-42a9-9a0f-9a4503cbe6a9";
         internal static string url = @"D:\DT\RecordedFiles";
         internal static string dirFileToPlay = @"C:\Users\qaServer\Videos\Captures\PXL.mp4";
@@ -78,7 +645,7 @@ namespace DTRest.Tests
             "NIK (MFormats NDI)",
             "PTZCAMERA (Camera, 192.168.10.102)"
         };
-
+        */
         //////////////////////////////////////////          ROG STRIX      /////////////////////////////////////
         /*
         internal static string token = "Bearer perm:edb98000-3f93-4a24-b983-1b84f530fea1";
@@ -143,9 +710,11 @@ namespace DTRest.Tests
                 "bmdSource",
                 new Device(0, 2, "DeckLink 8K Pro (3)"));
         */
-        //////////////////////////////////////////          URLS and directories for Edik Machine      /////////////////////////////////////
 
-        /*internal static string token = "Bearer perm:4cee1ead-a3f0-4952-957c-4f5daa729bea";
+
+        //////////////////////////////////////////          URLS and directories for Edik Machine      /////////////////////////////////////
+        /*
+        internal static string token = "Bearer perm:4cee1ead-a3f0-4952-957c-4f5daa729bea";
         internal static string urlSaveImage = "D:\\DirectTake\\SavedPictures\\image.png";
         internal static string urlCopyFileTo = "D:\\DirectTake\\Copy";
         internal static string url = "D:\\DirectTake";
@@ -199,10 +768,529 @@ namespace DTRest.Tests
            null,
            0.0,
            0.0,
-           ndiVideoLines); */
+           ndiVideoLines);
 
+        ////////////////////////////////////////////////////// Codecs ///////////////////////////////////////////////////////
+
+        internal static string[] localContainers = {
+                "MPEG Program Stream",
+                "MPEG Transport Stream",
+                "MP4 (MPEG-4 Part 14)",
+                "MOV (QuickTime File Format)",
+                "MOV DNxHD",
+                "XDCAM - MPEG IMX (MPEG-4 container)",
+                "MXF (Material eXchange Format)",
+                "MXF D-10 (Material eXchange Format D-10 Mapping)",
+                "ASF (Advanced / Active Streaming Format)",
+                "AVI (Audio Video Interleaved)",
+                "MKV (Matroska)" };
+
+        internal static string[] networkContainers = {
+                "RTMP Streaming",
+                "UDP Streaming",
+                "SRT - Secure Reliable Transport",
+                "RTP",
+                "RTP (Pro-MPEG)",
+                "RTSP Streaming (beta)",
+                "IIS Live Smooth Streaming",
+                "Apple HTTP Live Streaming",
+                "MPEG-DASH Streaming" };
+
+        internal static string[] videoCodecsMpegts = {
+                "MPEG-2 Video",
+                "MPEG-4 part 2 Video",
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "Intel QuickSync HW H.264 Encoder",
+                "Intel QuickSync HEVC Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "NVIDIA NVEnc H.264 Lossless Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Encoder",
+                "No Video" };
+
+        internal static string[] videoCodecsUdp = {
+                "MPEG-2 Video",
+                "MPEG-4 part 2 Video",
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "Intel QuickSync HW H.264 Encoder",
+                "Intel QuickSync HEVC Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "NVIDIA NVEnc H.264 Lossless Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Encoder",
+                "MJPEG (Motion JPEG)",
+                "No Video" };
+
+        internal static string[] videoCodecsAsf = {
+                "MPEG-4 part 2 Video",
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "Intel QuickSync HW H.264 Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "NVIDIA NVEnc H.264 Lossless Encoder",
+                "Windows Media Video 8",
+                "MPEG-2 Video",
+                "MJPEG (Motion JPEG)",
+                "DV Video / DVCPRO-HD",
+                "MPEG-1 Video",
+                "No Video" };
+
+        internal static string[] videoCodecsRtmp = {
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "Intel QuickSync HW H.264 Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "No Video" };
+
+        internal static string[] videoCodecsHls = {
+                "MPEG-2 Video",
+                "MPEG-4 part 2 Video",
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "Intel QuickSync HW H.264 Encoder",
+                "Intel QuickSync HEVC Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "NVIDIA NVEnc H.264 Lossless Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Encoder",
+                "No Video" };
+
+        internal static string[] videoCodecsRtp = {
+                "MPEG-2 Video",
+                "MPEG-4 part 2 Video",
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "Intel QuickSync HW H.264 Encoder",
+                "Intel QuickSync HEVC Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "NVIDIA NVEnc H.264 Lossless Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Encoder",
+                "No Video" };
+
+        internal static string[] videoCodecsMov = {
+                "MPEG-4 part 2 Video",
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "Intel QuickSync HW H.264 Encoder",
+                "Intel QuickSync HEVC Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "NVIDIA NVEnc H.264 Lossless Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Encoder",
+                "MPEG-2 Video",
+                "DV Video / DVCPRO-HD",
+                "MJPEG (Motion JPEG)",
+                "GoPro CineForm HD",
+                "Vidvox Hap",
+                "MPEG-1 Video",
+                "Windows Media Video 8",
+                "Apple ProRes proxy",
+                "Apple ProRes 422 (LT)",
+                "Apple ProRes 422",
+                "Apple ProRes 422 (HQ)",
+                "Apple ProRes (iCodec Pro)",
+                "QuickTime Animation (RLE) video",
+                "DPX (Digital Picture Exchange) image",
+                "PNG (Portable Network Graphics) image",
+                "Uncompressed 4:2:2 8bit",
+                "Uncompressed 4:2:2 10bit",
+                "No Video" };
+
+        internal static string[] videoCodecsMp4 = {
+                "MPEG-4 part 2 Video",
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "Intel QuickSync HW H.264 Encoder",
+                "Intel QuickSync HEVC Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "NVIDIA NVEnc H.264 Lossless Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Encoder",
+                "MPEG-2 Video",
+                "MJPEG (Motion JPEG)",
+                "MPEG-1 Video",
+                "No Video" };
+
+        internal static string[] videoCodecsMxf = {
+                "MPEG-2 Video",
+                "DV Video / DVCPRO-HD",
+                "VC3/DNxHD 1080",
+                "VC3/DNxHD 720",
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "Intel QuickSync HW H.264 Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "NVIDIA NVEnc H.264 Lossless Encoder",
+                "No Video" };
+
+        internal static string[] videoCodecsAvi = {
+                "MPEG-4 part 2 Video",
+                "MPEG-2 Video",
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "Intel QuickSync HW H.264 Encoder",
+                "Intel QuickSync HEVC Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "NVIDIA NVEnc H.264 Lossless Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Encoder",
+                "Windows Media Video 8",
+                "MJPEG (Motion JPEG)",
+                "DV Video / DVCPRO-HD",
+                "GoPro CineForm HD",
+                "Vidvox Hap",
+                "MPEG-1 Video",
+                "DPX (Digital Picture Exchange) image",
+                "PNG (Portable Network Graphics) image",
+                "Uncompressed 4:2:2 8bit",
+                "Uncompressed 4:2:2 10bit",
+                "No Video" };
+
+        internal static string[] videoCodecsMkv = {
+                "MPEG-4 part 2 Video",
+                "DV Video / DVCPRO-HD",
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "Intel QuickSync HW H.264 Encoder",
+                "Intel QuickSync HEVC Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "NVIDIA NVEnc H.264 Lossless Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Encoder",
+                "Apple ProRes",
+                "MJPEG (Motion JPEG)",
+                "MPEG-1 Video",
+                "MPEG-2 Video",
+                "Windows Media Video 8",
+                "No Video" };
+
+        internal static string[] videoCodecsSrt = {
+                "MPEG-2 Video",
+                "MPEG-4 part 2 Video",
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "Intel QuickSync HW H.264 Encoder",
+                "Intel QuickSync HEVC Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "NVIDIA NVEnc H.264 Lossless Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Encoder",
+                "No Video" };
+
+        internal static string[] videoCodecsRtpPro = {
+                "MPEG-2 Video",
+                "MPEG-4 part 2 Video",
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "Intel QuickSync HW H.264 Encoder",
+                "Intel QuickSync HEVC Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "NVIDIA NVEnc H.264 Lossless Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Encoder",
+                "No Video" };
+
+        internal static string[] videoCodecsRtsp = {
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "Intel QuickSync HW H.264 Encoder",
+                "Intel QuickSync HEVC Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Encoder",
+                "MPEG-2 Video",
+                "MPEG-4 part 2 Video",
+                "No Video" };
+
+        internal static string[] videoCodecsMovDn = {
+                "DNxHD 1080 60p",
+                "DNxHD 1080 59p",
+                "DNxHD 1080 50p",
+                "DNxHD 1080 59i",
+                "DNxHD 1080 25p",
+                "DNxHD 1080 24p",
+                "DNxHD 1080 23p",
+                "DNxHD 1080 29p",
+                "DNxHD 720 59p",
+                "DNxHD 720 50p",
+                "DNxHR LB 4K_DCI 60p",
+                "DNxHR LB 4K_DCI 59p",
+                "DNxHR LB 4K_DCI 50p",
+                "DNxHR LB 4K_DCI 30p",
+                "DNxHR LB 4K_DCI 29p",
+                "DNxHR LB 4K_DCI 25p",
+                "DNxHR LB 4K_DCI 24p",
+                "DNxHR LB 4K_DCI 23p",
+                "DNxHR LB 4K_UHD 60p",
+                "DNxHR LB 4K_UHD 59p",
+                "DNxHR LB 4K_UHD 50p",
+                "DNxHR LB 4K_UHD 30p",
+                "DNxHR LB 4K_UHD 29p",
+                "DNxHR LB 4K_UHD 25p",
+                "DNxHR LB 4K_UHD 24p",
+                "DNxHR LB 4K_UHD 23p",
+                "DNxHR LB 2K_DCI 60p",
+                "DNxHR LB 2K_DCI 59p",
+                "DNxHR LB 2K_DCI 50p",
+                "DNxHR LB 2K_DCI 30p",
+                "DNxHR LB 2K_DCI 29p",
+                "DNxHR LB 2K_DCI 25p",
+                "DNxHR LB 2K_DCI 24p",
+                "DNxHR LB 2K_DCI 23p",
+                "DNxHR SQ 4K_DCI 60p",
+                "DNxHR SQ 4K_DCI 59p",
+                "DNxHR SQ 4K_DCI 50p",
+                "DNxHR SQ 4K_DCI 30p",
+                "DNxHR SQ 4K_DCI 29p",
+                "DNxHR SQ 4K_DCI 25p",
+                "DNxHR SQ 4K_DCI 24p",
+                "DNxHR SQ 4K_DCI 23p",
+                "DNxHR SQ 4K_UHD 60p",
+                "DNxHR SQ 4K_UHD 59p",
+                "DNxHR SQ 4K_UHD 50p",
+                "DNxHR SQ 4K_UHD 30p",
+                "DNxHR SQ 4K_UHD 29p",
+                "DNxHR SQ 4K_UHD 25p",
+                "DNxHR SQ 4K_UHD 24p",
+                "DNxHR SQ 4K_UHD 23p",
+                "DNxHR SQ 2K_DCI 60p",
+                "DNxHR SQ 2K_DCI 59p",
+                "DNxHR SQ 2K_DCI 50p",
+                "DNxHR SQ 2K_DCI 30p",
+                "DNxHR SQ 2K_DCI 29p",
+                "DNxHR SQ 2K_DCI 25p",
+                "DNxHR SQ 2K_DCI 24p",
+                "DNxHR SQ 2K_DCI 23p",
+                "DNxHR HQ 4K_DCI 60p",
+                "DNxHR HQ 4K_DCI 59p",
+                "DNxHR HQ 4K_DCI 50p",
+                "DNxHR HQ 4K_DCI 30p",
+                "DNxHR HQ 4K_DCI 29p",
+                "DNxHR HQ 4K_DCI 25p",
+                "DNxHR HQ 4K_DCI 24p",
+                "DNxHR HQ 4K_DCI 23p",
+                "DNxHR HQ 4K_UHD 60p",
+                "DNxHR HQ 4K_UHD 59p",
+                "DNxHR HQ 4K_UHD 50p",
+                "DNxHR HQ 4K_UHD 30p",
+                "DNxHR HQ 4K_UHD 29p",
+                "DNxHR HQ 4K_UHD 25p",
+                "DNxHR HQ 4K_UHD 24p",
+                "DNxHR HQ 4K_UHD 23p",
+                "DNxHR HQ 2K_DCI 60p",
+                "DNxHR HQ 2K_DCI 59p",
+                "DNxHR HQ 2K_DCI 50p",
+                "DNxHR HQ 2K_DCI 30p",
+                "DNxHR HQ 2K_DCI 29p",
+                "DNxHR HQ 2K_DCI 25p",
+                "DNxHR HQ 2K_DCI 24p",
+                "DNxHR HQ 2K_DCI 23p",
+                "No Video" };
+
+        internal static string[] videoCodecsXdcam = {
+                "MPEG-2 Video 30Mbps",
+                "MPEG-2 Video 40Mbps",
+                "MPEG-2 Video 50Mbps",
+                "No Video" };
+
+        internal static string[] videoCodecsMxfD10 = {
+                "MPEG-2 Video 30Mbps",
+                "MPEG-2 Video 40Mbps",
+                "MPEG-2 Video 50Mbps" };
+
+        internal static string[] videoCodecsMpegps = {
+                "MPEG-1 Video",
+                "MPEG-2 Video",
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "Intel QuickSync HW H.264 Encoder",
+                "Intel QuickSync HEVC Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "NVIDIA NVEnc H.264 Lossless Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Encoder",
+                "MPEG-4 part 2 Video",
+                "No Video" };
+
+        internal static string[] videoCodecsLiveSmooth = {
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "Intel QuickSync HW H.264 Encoder",
+                "Intel QuickSync HEVC Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "NVIDIA NVEnc H.265 (HEVC) Encoder",
+                "No Video" };
+
+        internal static string[] videoCodecsMpegDash = {
+                "Cisco OpenH264 Encoder",
+                "Intel QuickSync SW H.264 Encoder",
+                "Intel QuickSync HW H.264 Encoder",
+                "Intel QuickSync HEVC Encoder",
+                "NVIDIA NVEnc H.264 Encoder",
+                "NVIDIA NVEnc H.264 Lossless Encoder" };
+
+        internal static string[] audioCodecsMpegts = {
+                "MP2 (MPEG audio layer 2)",
+                "AAC (Advanced Audio Coding)",
+                "MP3 Lame (MPEG audio layer 3)",
+                "ATSC A/52A (AC-3)",
+                "ATSC A/52A (AC-3) Fixed",
+                "No Audio" };
+
+        internal static string[] audioCodecsUdp = {
+                "MP3 Lame (MPEG audio layer 3)",
+                "AAC (Advanced Audio Coding)",
+                "MP2 (MPEG audio layer 2)",
+                "ATSC A/52A (AC-3)",
+                "ATSC A/52A (AC-3) Fixed",
+                "No Audio" };
+
+        internal static string[] audioCodecsAsf = {
+                "MP2 (MPEG audio layer 2)",
+                "MP3 Lame (MPEG audio layer 3)",
+                "AAC (Advanced Audio Coding)",
+                "ATSC A/52A (AC-3)",
+                "(Uncompressed) PCM 32-bit floating point little-endian",
+                "(Uncompressed) PCM signed 16-bit little-endian",
+                "(Uncompressed) PCM signed 24-bit little-endian",
+                "(Uncompressed) PCM signed 32-bit little-endian",
+                "ADPCM Microsoft",
+                "Ogg Vorbis",
+                "No Audio" };
+
+        internal static string[] audioCodecsRtmp = {
+                "MP3 Lame (MPEG audio layer 3)",
+                "PCM signed 16-bit little-endian",
+                "AAC (Advanced Audio Coding)",
+                "No Audio" };
+
+        internal static string[] audioCodecsHls = {
+                "MP2 (MPEG audio layer 2)",
+                "AAC (Advanced Audio Coding)",
+                "MP3 Lame (MPEG audio layer 3)",
+                "ATSC A/52A (AC-3)",
+                "ATSC A/52A (AC-3) Fixed",
+                "No Audio" };
+
+        internal static string[] audioCodecsRtp = {
+                "MP2 (MPEG audio layer 2)",
+                "AAC (Advanced Audio Coding)",
+                "MP3 Lame (MPEG audio layer 3)",
+                "ATSC A/52A (AC-3)",
+                "ATSC A/52A (AC-3) Fixed",
+                "No Audio" };
+
+        internal static string[] audioCodecsMov = {
+                "AAC (Advanced Audio Coding)",
+                "MP2 (MPEG audio layer 2)",
+                "MP3 Lame (MPEG audio layer 3)",
+                "ATSC A/52A (AC-3)",
+                "ATSC A/52 E-AC-3",
+                "(Uncompressed) PCM signed 16-bit little-endian",
+                "(Uncompressed) PCM signed 24-bit little-endian",
+                "(Uncompressed) PCM signed 32-bit little-endian",
+                "(Uncompressed) PCM 32-bit floating point little-endian",
+                "ALAC (Apple Lossless Audio Codec)",
+                "ADPCM IMA QuickTime",
+                "ATSC A/52A (AC-3) Fixed",
+                "Ogg Vorbis",
+                "ADPCM Microsoft",
+                "No Audio" };
+
+        internal static string[] audioCodecsMp4 = {
+                "AAC (Advanced Audio Coding)",
+                "MP2 (MPEG audio layer 2)",
+                "MP3 Lame (MPEG audio layer 3)",
+                "ATSC A/52A (AC-3)",
+                "ATSC A/52A (AC-3) Fixed",
+                "Ogg Vorbis",
+                "No Audio" };
+
+        internal static string[] audioCodecsMxf = {
+                "(Uncompressed) PCM signed 16-bit little-endian",
+                "(Uncompressed) PCM signed 24-bit little-endian",
+                "No Audio" };
+
+        internal static string[] audioCodecsAvi = {
+                "AAC (Advanced Audio Coding)",
+                "ATSC A/52A (AC-3)",
+                "ATSC A/52A (AC-3) Fixed",
+                "MP2 (MPEG audio layer 2)",
+                "(Uncompressed) PCM 32-bit floating point little-endian",
+                "(Uncompressed) PCM signed 16-bit little-endian",
+                "(Uncompressed) PCM signed 24-bit little-endian",
+                "(Uncompressed) PCM signed 32-bit little-endian",
+                "ADPCM Microsoft",
+                "MP3 Lame (MPEG audio layer 3)",
+                "Ogg Vorbis",
+                "No Audio" };
+
+        internal static string[] audioCodecsMkv = {
+                "AAC (Advanced Audio Coding)",
+                "(Uncompressed) PCM signed 16-bit little-endian",
+                "(Uncompressed) PCM signed 24-bit little-endian",
+                "(Uncompressed) PCM signed 32-bit little-endian",
+                "MP2 (MPEG audio layer 2)",
+                "ATSC A/52A (AC-3)",
+                "ATSC A/52A (AC-3) Fixed",
+                "ALAC (Apple Lossless Audio Codec)",
+                "No Audio" };
+
+        internal static string[] audioCodecsSrt = {
+                "MP3 Lame (MPEG audio layer 3)",
+                "AAC (Advanced Audio Coding)",
+                "MP2 (MPEG audio layer 2)",
+                "ATSC A/52A (AC-3)",
+                "ATSC A/52A (AC-3) Fixed",
+                "No Audio" };
+
+        internal static string[] audioCodecsRtpPro = {
+                "MP2 (MPEG audio layer 2)",
+                "AAC (Advanced Audio Coding)",
+                "MP3 Lame (MPEG audio layer 3)",
+                "ATSC A/52A (AC-3)",
+                "ATSC A/52A (AC-3) Fixed",
+                "No Audio" };
+
+        internal static string[] audioCodecsRtsp = {
+                "AAC (Advanced Audio Coding)",
+                "No Audio" };
+
+        internal static string[] audioCodecsMovDn = {
+                "AAC (Advanced Audio Coding)",
+                "MP2 (MPEG audio layer 2)",
+                "MP3 Lame (MPEG audio layer 3)",
+                "ATSC A/52A (AC-3)",
+                "ATSC A/52 E-AC-3",
+                "(Uncompressed) PCM signed 16-bit little-endian",
+                "(Uncompressed) PCM signed 24-bit little-endian",
+                "(Uncompressed) PCM signed 32-bit little-endian",
+                "(Uncompressed) PCM 32-bit floating point little-endian",
+                "ALAC (Apple Lossless Audio Codec)",
+                "ADPCM IMA QuickTime",
+                "ATSC A/52A (AC-3) Fixed",
+                "Ogg Vorbis",
+                "ADPCM Microsoft",
+                "No Audio" };
+
+        internal static string[] audioCodecsXdcam = {
+                "(Uncompressed) PCM signed 16-bit little-endian",
+                "(Uncompressed) PCM signed 24-bit little-endian",
+                "No Audio" };
+
+        internal static string[] audioCodecsMxfD10 = {
+                "(Uncompressed) PCM signed 16-bit little-endian",
+                "(Uncompressed) PCM signed 24-bit little-endian",
+                "No Audio" };
+
+        internal static string[] audioCodecsMpegps = {
+                "MP2 (MPEG audio layer 2)",
+                "MP3 Lame (MPEG audio layer 3)",
+                "ATSC A/52A (AC-3)",
+                "ATSC A/52A (AC-3) Fixed",
+                "No Audio" };
+
+        internal static string[] audioCodecsLiveSmooth = {
+                "AAC (Advanced Audio Coding)" };
+
+        internal static string[] audioCodecsMpegDash = {
+                "AAC (Advanced Audio Coding)",
+                "MP3 Lame (MPEG audio layer 3)" };
+
+        */
         /////////////////////////////////////////////////// Sources ////////////////////////////////////////////////////////////////
-        
+
         internal static SourceRequest mplink_source { get; set; } = new(
                 0.0,
                 null,
@@ -213,7 +1301,7 @@ namespace DTRest.Tests
                 null,
                 "mplink_source",
                 new Device(18, 0, "mp://mplaylist"));
-        
+
         internal static SourceRequest appstate { get; set; } = new(
                 0.0,
                 null,
@@ -400,7 +1488,7 @@ namespace DTRest.Tests
                 null,
                 "pausesynchronousrecording",
                 new Device(18, 0, "mp://pausesynchronousrecording"));
-        
+
         internal static SourceRequest stopsynchronousrecording { get; set; } = new(
                 0.0,
                 null,
@@ -444,7 +1532,7 @@ namespace DTRest.Tests
                 null,
                 "mpsourcerecording",
                 new Device(18, 0, "mp://mpsourcerecording"));
-        
+
         internal static SourceRequest scheduleinsynconlyrecording { get; set; } = new(
                 0.0,
                 null,
@@ -1035,7 +2123,7 @@ namespace DTRest.Tests
                 "00:00:00:00",
                 "format='mpegts' protocol='udp://' start_timecode='auto' video::codec='q264sw' video::qs_impl='MFX_IMPL_SOFTWARE' video::qs_version=' 0.    0' audio::codec='aac' audio::profile='aac_main'"
                 );
-        
+
         internal static PresetRequest hlsHevcAtsc { get; set; } = new(
                 "hlsHevcAtsc",
                 "Network Streaming",
@@ -1498,7 +2586,7 @@ namespace DTRest.Tests
                 "aviNvidiaHevcAac",
                 "Do nothing",
                 null);
-        
+
         internal static DestinationRequest destMp4Mpeg4Aac { get; set; } = new(
                 "destMp4Mpeg4Aac",
                 url,
@@ -1536,7 +2624,7 @@ namespace DTRest.Tests
                 "mkvDvcproAac",
                 "Do nothing",
                 null);
-        
+
         internal static DestinationRequest destMkvQ264swAtsc { get; set; } = new(
                 "destMkvQ264swAtsc",
                 url,
@@ -1549,7 +2637,7 @@ namespace DTRest.Tests
                 "mkvQ264swAtsc",
                 "Do nothing",
                 null);
-        
+
         internal static DestinationRequest destMkvH265Aac { get; set; } = new(
                 "destMkvH265Aac",
                 url,
@@ -1588,7 +2676,7 @@ namespace DTRest.Tests
                 "mkvNvencH264Aac",
                 "Do nothing",
                 null);
-        
+
         internal static DestinationRequest destMkvCiscoh264Pcms32 { get; set; } = new(
                 "destMkvCiscoh264Pcms32",
                 url,
@@ -1978,524 +3066,6 @@ namespace DTRest.Tests
                 "rtpMp4Mp2",
                 null,
                 null);
-
-        ////////////////////////////////////////////////////// Codecs ///////////////////////////////////////////////////////
-
-        internal static string[] localContainers = {
-                "MPEG Program Stream",
-                "MPEG Transport Stream",
-                "MP4 (MPEG-4 Part 14)",
-                "MOV (QuickTime File Format)",
-                "MOV DNxHD",
-                "XDCAM - MPEG IMX (MPEG-4 container)",
-                "MXF (Material eXchange Format)",
-                "MXF D-10 (Material eXchange Format D-10 Mapping)",
-                "ASF (Advanced / Active Streaming Format)",
-                "AVI (Audio Video Interleaved)",
-                "MKV (Matroska)" };
-
-        internal static string[] networkContainers = {
-                "RTMP Streaming",
-                "UDP Streaming",
-                "SRT - Secure Reliable Transport",
-                "RTP",
-                "RTP (Pro-MPEG)",
-                "RTSP Streaming (beta)",
-                "IIS Live Smooth Streaming",
-                "Apple HTTP Live Streaming",
-                "MPEG-DASH Streaming" };
-
-        internal static string[] videoCodecsMpegts = {
-                "MPEG-2 Video",
-                "MPEG-4 part 2 Video",
-                "Cisco OpenH264 Encoder",
-                "Intel QuickSync SW H.264 Encoder",
-                "Intel QuickSync HW H.264 Encoder",
-                "Intel QuickSync HEVC Encoder",
-                "NVIDIA NVEnc H.264 Encoder",
-                "NVIDIA NVEnc H.264 Lossless Encoder",
-                "NVIDIA NVEnc H.265 (HEVC) Encoder",
-                "No Video" };
-
-        internal static string[] videoCodecsUdp = {
-                "MPEG-2 Video",
-                "MPEG-4 part 2 Video",
-                "Cisco OpenH264 Encoder",
-                "Intel QuickSync SW H.264 Encoder",
-                "Intel QuickSync HW H.264 Encoder",
-                "Intel QuickSync HEVC Encoder",
-                "NVIDIA NVEnc H.264 Encoder",
-                "NVIDIA NVEnc H.264 Lossless Encoder",
-                "NVIDIA NVEnc H.265 (HEVC) Encoder",
-                "MJPEG (Motion JPEG)",
-                "No Video" };
-
-        internal static string[] videoCodecsAsf = {
-                "MPEG-4 part 2 Video",
-                "Cisco OpenH264 Encoder",
-                "Intel QuickSync SW H.264 Encoder",
-                "Intel QuickSync HW H.264 Encoder",
-                "NVIDIA NVEnc H.264 Encoder",
-                "NVIDIA NVEnc H.264 Lossless Encoder",
-                "Windows Media Video 8",
-                "MPEG-2 Video",
-                "MJPEG (Motion JPEG)",
-                "DV Video / DVCPRO-HD",
-                "MPEG-1 Video",
-                "No Video" };
-
-        internal static string[] videoCodecsRtmp = {
-                "Cisco OpenH264 Encoder",
-                "Intel QuickSync SW H.264 Encoder",
-                "Intel QuickSync HW H.264 Encoder",
-                "NVIDIA NVEnc H.264 Encoder",
-                "No Video" };
-
-        internal static string[] videoCodecsHls = {
-                "MPEG-2 Video",
-                "MPEG-4 part 2 Video",
-                "Cisco OpenH264 Encoder",
-                "Intel QuickSync SW H.264 Encoder",
-                "Intel QuickSync HW H.264 Encoder",
-                "Intel QuickSync HEVC Encoder",
-                "NVIDIA NVEnc H.264 Encoder",
-                "NVIDIA NVEnc H.264 Lossless Encoder",
-                "NVIDIA NVEnc H.265 (HEVC) Encoder",
-                "No Video" };
-
-        internal static string[] videoCodecsRtp = {
-                "MPEG-2 Video",
-                "MPEG-4 part 2 Video",
-                "Cisco OpenH264 Encoder",
-                "Intel QuickSync SW H.264 Encoder",
-                "Intel QuickSync HW H.264 Encoder",
-                "Intel QuickSync HEVC Encoder",
-                "NVIDIA NVEnc H.264 Encoder",
-                "NVIDIA NVEnc H.264 Lossless Encoder",
-                "NVIDIA NVEnc H.265 (HEVC) Encoder",
-                "No Video" };
-
-        internal static string[] videoCodecsMov = {
-                "MPEG-4 part 2 Video",
-                "Cisco OpenH264 Encoder",
-                "Intel QuickSync SW H.264 Encoder",
-                "Intel QuickSync HW H.264 Encoder",
-                "Intel QuickSync HEVC Encoder",
-                "NVIDIA NVEnc H.264 Encoder",
-                "NVIDIA NVEnc H.264 Lossless Encoder",
-                "NVIDIA NVEnc H.265 (HEVC) Encoder",
-                "MPEG-2 Video",
-                "DV Video / DVCPRO-HD",
-                "MJPEG (Motion JPEG)",
-                "GoPro CineForm HD",
-                "Vidvox Hap",
-                "MPEG-1 Video",
-                "Windows Media Video 8",
-                "Apple ProRes proxy",
-                "Apple ProRes 422 (LT)",
-                "Apple ProRes 422",
-                "Apple ProRes 422 (HQ)",
-                "Apple ProRes (iCodec Pro)",
-                "QuickTime Animation (RLE) video",
-                "DPX (Digital Picture Exchange) image",
-                "PNG (Portable Network Graphics) image",
-                "Uncompressed 4:2:2 8bit",
-                "Uncompressed 4:2:2 10bit",
-                "No Video" };
-
-        internal static string[] videoCodecsMp4 = {
-                "MPEG-4 part 2 Video",
-                "Cisco OpenH264 Encoder",
-                "Intel QuickSync SW H.264 Encoder",
-                "Intel QuickSync HW H.264 Encoder",
-                "Intel QuickSync HEVC Encoder",
-                "NVIDIA NVEnc H.264 Encoder",
-                "NVIDIA NVEnc H.264 Lossless Encoder",
-                "NVIDIA NVEnc H.265 (HEVC) Encoder",
-                "MPEG-2 Video",
-                "MJPEG (Motion JPEG)",
-                "MPEG-1 Video",
-                "No Video" };
-
-        internal static string[] videoCodecsMxf = {
-                "MPEG-2 Video",
-                "DV Video / DVCPRO-HD",
-                "VC3/DNxHD 1080",
-                "VC3/DNxHD 720",
-                "Cisco OpenH264 Encoder",
-                "Intel QuickSync SW H.264 Encoder",
-                "Intel QuickSync HW H.264 Encoder",
-                "NVIDIA NVEnc H.264 Encoder",
-                "NVIDIA NVEnc H.264 Lossless Encoder",
-                "No Video" };
-
-        internal static string[] videoCodecsAvi = {
-                "MPEG-4 part 2 Video",
-                "MPEG-2 Video",
-                "Cisco OpenH264 Encoder",
-                "Intel QuickSync SW H.264 Encoder",
-                "Intel QuickSync HW H.264 Encoder",
-                "Intel QuickSync HEVC Encoder",
-                "NVIDIA NVEnc H.264 Encoder",
-                "NVIDIA NVEnc H.264 Lossless Encoder",
-                "NVIDIA NVEnc H.265 (HEVC) Encoder",
-                "Windows Media Video 8",
-                "MJPEG (Motion JPEG)",
-                "DV Video / DVCPRO-HD",
-                "GoPro CineForm HD",
-                "Vidvox Hap",
-                "MPEG-1 Video",
-                "DPX (Digital Picture Exchange) image",
-                "PNG (Portable Network Graphics) image",
-                "Uncompressed 4:2:2 8bit",
-                "Uncompressed 4:2:2 10bit",
-                "No Video" };
-
-        internal static string[] videoCodecsMkv = {
-                "MPEG-4 part 2 Video",
-                "DV Video / DVCPRO-HD",
-                "Cisco OpenH264 Encoder",
-                "Intel QuickSync SW H.264 Encoder",
-                "Intel QuickSync HW H.264 Encoder",
-                "Intel QuickSync HEVC Encoder",
-                "NVIDIA NVEnc H.264 Encoder",
-                "NVIDIA NVEnc H.264 Lossless Encoder",
-                "NVIDIA NVEnc H.265 (HEVC) Encoder",
-                "Apple ProRes",
-                "MJPEG (Motion JPEG)",
-                "MPEG-1 Video",
-                "MPEG-2 Video",
-                "Windows Media Video 8",
-                "No Video" };
-
-        internal static string[] videoCodecsSrt = {
-                "MPEG-2 Video",
-                "MPEG-4 part 2 Video",
-                "Cisco OpenH264 Encoder",
-                "Intel QuickSync SW H.264 Encoder",
-                "Intel QuickSync HW H.264 Encoder",
-                "Intel QuickSync HEVC Encoder",
-                "NVIDIA NVEnc H.264 Encoder",
-                "NVIDIA NVEnc H.264 Lossless Encoder",
-                "NVIDIA NVEnc H.265 (HEVC) Encoder",
-                "No Video" };
-
-        internal static string[] videoCodecsRtpPro = {
-                "MPEG-2 Video",
-                "MPEG-4 part 2 Video",
-                "Cisco OpenH264 Encoder",
-                "Intel QuickSync SW H.264 Encoder",
-                "Intel QuickSync HW H.264 Encoder",
-                "Intel QuickSync HEVC Encoder",
-                "NVIDIA NVEnc H.264 Encoder",
-                "NVIDIA NVEnc H.264 Lossless Encoder",
-                "NVIDIA NVEnc H.265 (HEVC) Encoder",
-                "No Video" };
-
-        internal static string[] videoCodecsRtsp = {
-                "Cisco OpenH264 Encoder",
-                "Intel QuickSync SW H.264 Encoder",
-                "Intel QuickSync HW H.264 Encoder",
-                "Intel QuickSync HEVC Encoder",
-                "NVIDIA NVEnc H.264 Encoder",
-                "NVIDIA NVEnc H.265 (HEVC) Encoder",
-                "MPEG-2 Video",
-                "MPEG-4 part 2 Video",
-                "No Video" };
-
-        internal static string[] videoCodecsMovDn = {
-                "DNxHD 1080 60p",
-                "DNxHD 1080 59p",
-                "DNxHD 1080 50p",
-                "DNxHD 1080 59i",
-                "DNxHD 1080 25p",
-                "DNxHD 1080 24p",
-                "DNxHD 1080 23p",
-                "DNxHD 1080 29p",
-                "DNxHD 720 59p",
-                "DNxHD 720 50p",
-                "DNxHR LB 4K_DCI 60p",
-                "DNxHR LB 4K_DCI 59p",
-                "DNxHR LB 4K_DCI 50p",
-                "DNxHR LB 4K_DCI 30p",
-                "DNxHR LB 4K_DCI 29p",
-                "DNxHR LB 4K_DCI 25p",
-                "DNxHR LB 4K_DCI 24p",
-                "DNxHR LB 4K_DCI 23p",
-                "DNxHR LB 4K_UHD 60p",
-                "DNxHR LB 4K_UHD 59p",
-                "DNxHR LB 4K_UHD 50p",
-                "DNxHR LB 4K_UHD 30p",
-                "DNxHR LB 4K_UHD 29p",
-                "DNxHR LB 4K_UHD 25p",
-                "DNxHR LB 4K_UHD 24p",
-                "DNxHR LB 4K_UHD 23p",
-                "DNxHR LB 2K_DCI 60p",
-                "DNxHR LB 2K_DCI 59p",
-                "DNxHR LB 2K_DCI 50p",
-                "DNxHR LB 2K_DCI 30p",
-                "DNxHR LB 2K_DCI 29p",
-                "DNxHR LB 2K_DCI 25p",
-                "DNxHR LB 2K_DCI 24p",
-                "DNxHR LB 2K_DCI 23p",
-                "DNxHR SQ 4K_DCI 60p",
-                "DNxHR SQ 4K_DCI 59p",
-                "DNxHR SQ 4K_DCI 50p",
-                "DNxHR SQ 4K_DCI 30p",
-                "DNxHR SQ 4K_DCI 29p",
-                "DNxHR SQ 4K_DCI 25p",
-                "DNxHR SQ 4K_DCI 24p",
-                "DNxHR SQ 4K_DCI 23p",
-                "DNxHR SQ 4K_UHD 60p",
-                "DNxHR SQ 4K_UHD 59p",
-                "DNxHR SQ 4K_UHD 50p",
-                "DNxHR SQ 4K_UHD 30p",
-                "DNxHR SQ 4K_UHD 29p",
-                "DNxHR SQ 4K_UHD 25p",
-                "DNxHR SQ 4K_UHD 24p",
-                "DNxHR SQ 4K_UHD 23p",
-                "DNxHR SQ 2K_DCI 60p",
-                "DNxHR SQ 2K_DCI 59p",
-                "DNxHR SQ 2K_DCI 50p",
-                "DNxHR SQ 2K_DCI 30p",
-                "DNxHR SQ 2K_DCI 29p",
-                "DNxHR SQ 2K_DCI 25p",
-                "DNxHR SQ 2K_DCI 24p",
-                "DNxHR SQ 2K_DCI 23p",
-                "DNxHR HQ 4K_DCI 60p",
-                "DNxHR HQ 4K_DCI 59p",
-                "DNxHR HQ 4K_DCI 50p",
-                "DNxHR HQ 4K_DCI 30p",
-                "DNxHR HQ 4K_DCI 29p",
-                "DNxHR HQ 4K_DCI 25p",
-                "DNxHR HQ 4K_DCI 24p",
-                "DNxHR HQ 4K_DCI 23p",
-                "DNxHR HQ 4K_UHD 60p",
-                "DNxHR HQ 4K_UHD 59p",
-                "DNxHR HQ 4K_UHD 50p",
-                "DNxHR HQ 4K_UHD 30p",
-                "DNxHR HQ 4K_UHD 29p",
-                "DNxHR HQ 4K_UHD 25p",
-                "DNxHR HQ 4K_UHD 24p",
-                "DNxHR HQ 4K_UHD 23p",
-                "DNxHR HQ 2K_DCI 60p",
-                "DNxHR HQ 2K_DCI 59p",
-                "DNxHR HQ 2K_DCI 50p",
-                "DNxHR HQ 2K_DCI 30p",
-                "DNxHR HQ 2K_DCI 29p",
-                "DNxHR HQ 2K_DCI 25p",
-                "DNxHR HQ 2K_DCI 24p",
-                "DNxHR HQ 2K_DCI 23p",
-                "No Video" };
-
-        internal static string[] videoCodecsXdcam = {
-                "MPEG-2 Video 30Mbps",
-                "MPEG-2 Video 40Mbps",
-                "MPEG-2 Video 50Mbps",
-                "No Video" };
-
-        internal static string[] videoCodecsMxfD10 = {
-                "MPEG-2 Video 30Mbps",
-                "MPEG-2 Video 40Mbps",
-                "MPEG-2 Video 50Mbps" };
-
-        internal static string[] videoCodecsMpegps = {
-                "MPEG-1 Video",
-                "MPEG-2 Video",
-                "Cisco OpenH264 Encoder",
-                "Intel QuickSync SW H.264 Encoder",
-                "Intel QuickSync HW H.264 Encoder",
-                "Intel QuickSync HEVC Encoder",
-                "NVIDIA NVEnc H.264 Encoder",
-                "NVIDIA NVEnc H.264 Lossless Encoder",
-                "NVIDIA NVEnc H.265 (HEVC) Encoder",
-                "MPEG-4 part 2 Video",
-                "No Video" };
-
-        internal static string[] videoCodecsLiveSmooth = {
-                "Cisco OpenH264 Encoder",
-                "Intel QuickSync SW H.264 Encoder",
-                "Intel QuickSync HW H.264 Encoder",
-                "Intel QuickSync HEVC Encoder",
-                "NVIDIA NVEnc H.264 Encoder",
-                "NVIDIA NVEnc H.265 (HEVC) Encoder",
-                "No Video" };
-
-        internal static string[] videoCodecsMpegDash = {
-                "Cisco OpenH264 Encoder",
-                "Intel QuickSync SW H.264 Encoder",
-                "Intel QuickSync HW H.264 Encoder",
-                "Intel QuickSync HEVC Encoder",
-                "NVIDIA NVEnc H.264 Encoder",
-                "NVIDIA NVEnc H.264 Lossless Encoder" };
-
-        internal static string[] audioCodecsMpegts = {
-                "MP2 (MPEG audio layer 2)",
-                "AAC (Advanced Audio Coding)",
-                "MP3 Lame (MPEG audio layer 3)",
-                "ATSC A/52A (AC-3)",
-                "ATSC A/52A (AC-3) Fixed",
-                "No Audio" };
-
-        internal static string[] audioCodecsUdp = {
-                "MP3 Lame (MPEG audio layer 3)",
-                "AAC (Advanced Audio Coding)",
-                "MP2 (MPEG audio layer 2)",
-                "ATSC A/52A (AC-3)",
-                "ATSC A/52A (AC-3) Fixed",
-                "No Audio" };
-
-        internal static string[] audioCodecsAsf = {
-                "MP2 (MPEG audio layer 2)",
-                "MP3 Lame (MPEG audio layer 3)",
-                "AAC (Advanced Audio Coding)",
-                "ATSC A/52A (AC-3)",
-                "(Uncompressed) PCM 32-bit floating point little-endian",
-                "(Uncompressed) PCM signed 16-bit little-endian",
-                "(Uncompressed) PCM signed 24-bit little-endian",
-                "(Uncompressed) PCM signed 32-bit little-endian",
-                "ADPCM Microsoft",
-                "Ogg Vorbis",
-                "No Audio" };
-
-        internal static string[] audioCodecsRtmp = {
-                "MP3 Lame (MPEG audio layer 3)",
-                "PCM signed 16-bit little-endian",
-                "AAC (Advanced Audio Coding)",
-                "No Audio" };
-
-        internal static string[] audioCodecsHls = {
-                "MP2 (MPEG audio layer 2)",
-                "AAC (Advanced Audio Coding)",
-                "MP3 Lame (MPEG audio layer 3)",
-                "ATSC A/52A (AC-3)",
-                "ATSC A/52A (AC-3) Fixed",
-                "No Audio" };
-
-        internal static string[] audioCodecsRtp = {
-                "MP2 (MPEG audio layer 2)",
-                "AAC (Advanced Audio Coding)",
-                "MP3 Lame (MPEG audio layer 3)",
-                "ATSC A/52A (AC-3)",
-                "ATSC A/52A (AC-3) Fixed",
-                "No Audio" };
-
-        internal static string[] audioCodecsMov = {
-                "AAC (Advanced Audio Coding)",
-                "MP2 (MPEG audio layer 2)",
-                "MP3 Lame (MPEG audio layer 3)",
-                "ATSC A/52A (AC-3)",
-                "ATSC A/52 E-AC-3",
-                "(Uncompressed) PCM signed 16-bit little-endian",
-                "(Uncompressed) PCM signed 24-bit little-endian",
-                "(Uncompressed) PCM signed 32-bit little-endian",
-                "(Uncompressed) PCM 32-bit floating point little-endian",
-                "ALAC (Apple Lossless Audio Codec)",
-                "ADPCM IMA QuickTime",
-                "ATSC A/52A (AC-3) Fixed",
-                "Ogg Vorbis",
-                "ADPCM Microsoft",
-                "No Audio" };
-
-        internal static string[] audioCodecsMp4 = {
-                "AAC (Advanced Audio Coding)",
-                "MP2 (MPEG audio layer 2)",
-                "MP3 Lame (MPEG audio layer 3)",
-                "ATSC A/52A (AC-3)",
-                "ATSC A/52A (AC-3) Fixed",
-                "Ogg Vorbis",
-                "No Audio" };
-
-        internal static string[] audioCodecsMxf = {
-                "(Uncompressed) PCM signed 16-bit little-endian",
-                "(Uncompressed) PCM signed 24-bit little-endian",
-                "No Audio" };
-
-        internal static string[] audioCodecsAvi = {
-                "AAC (Advanced Audio Coding)",
-                "ATSC A/52A (AC-3)",
-                "ATSC A/52A (AC-3) Fixed",
-                "MP2 (MPEG audio layer 2)",
-                "(Uncompressed) PCM 32-bit floating point little-endian",
-                "(Uncompressed) PCM signed 16-bit little-endian",
-                "(Uncompressed) PCM signed 24-bit little-endian",
-                "(Uncompressed) PCM signed 32-bit little-endian",
-                "ADPCM Microsoft",
-                "MP3 Lame (MPEG audio layer 3)",
-                "Ogg Vorbis",
-                "No Audio" };
-
-        internal static string[] audioCodecsMkv = {
-                "AAC (Advanced Audio Coding)",
-                "(Uncompressed) PCM signed 16-bit little-endian",
-                "(Uncompressed) PCM signed 24-bit little-endian",
-                "(Uncompressed) PCM signed 32-bit little-endian",
-                "MP2 (MPEG audio layer 2)",
-                "ATSC A/52A (AC-3)",
-                "ATSC A/52A (AC-3) Fixed",
-                "ALAC (Apple Lossless Audio Codec)",
-                "No Audio" };
-
-        internal static string[] audioCodecsSrt = {
-                "MP3 Lame (MPEG audio layer 3)",
-                "AAC (Advanced Audio Coding)",
-                "MP2 (MPEG audio layer 2)",
-                "ATSC A/52A (AC-3)",
-                "ATSC A/52A (AC-3) Fixed",
-                "No Audio" };
-
-        internal static string[] audioCodecsRtpPro = {
-                "MP2 (MPEG audio layer 2)",
-                "AAC (Advanced Audio Coding)",
-                "MP3 Lame (MPEG audio layer 3)",
-                "ATSC A/52A (AC-3)",
-                "ATSC A/52A (AC-3) Fixed",
-                "No Audio" };
-
-        internal static string[] audioCodecsRtsp = {
-                "AAC (Advanced Audio Coding)",
-                "No Audio" };
-
-        internal static string[] audioCodecsMovDn = {
-                "AAC (Advanced Audio Coding)",
-                "MP2 (MPEG audio layer 2)",
-                "MP3 Lame (MPEG audio layer 3)",
-                "ATSC A/52A (AC-3)",
-                "ATSC A/52 E-AC-3",
-                "(Uncompressed) PCM signed 16-bit little-endian",
-                "(Uncompressed) PCM signed 24-bit little-endian",
-                "(Uncompressed) PCM signed 32-bit little-endian",
-                "(Uncompressed) PCM 32-bit floating point little-endian",
-                "ALAC (Apple Lossless Audio Codec)",
-                "ADPCM IMA QuickTime",
-                "ATSC A/52A (AC-3) Fixed",
-                "Ogg Vorbis",
-                "ADPCM Microsoft",
-                "No Audio" };
-
-        internal static string[] audioCodecsXdcam = {
-                "(Uncompressed) PCM signed 16-bit little-endian",
-                "(Uncompressed) PCM signed 24-bit little-endian",
-                "No Audio" };
-
-        internal static string[] audioCodecsMxfD10 = {
-                "(Uncompressed) PCM signed 16-bit little-endian",
-                "(Uncompressed) PCM signed 24-bit little-endian",
-                "No Audio" };
-
-        internal static string[] audioCodecsMpegps = {
-                "MP2 (MPEG audio layer 2)",
-                "MP3 Lame (MPEG audio layer 3)",
-                "ATSC A/52A (AC-3)",
-                "ATSC A/52A (AC-3) Fixed",
-                "No Audio" };
-
-        internal static string[] audioCodecsLiveSmooth = {
-                "AAC (Advanced Audio Coding)" };
-
-        internal static string[] audioCodecsMpegDash = {
-                "AAC (Advanced Audio Coding)",
-                "MP3 Lame (MPEG audio layer 3)" };
 
     }
 }

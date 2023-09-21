@@ -39,7 +39,7 @@ namespace DTRest.Tests
             {
                 string[] encodingContainers = JsonSerializer.Deserialize<string[]>(result);
                 isEqual = Enumerable.SequenceEqual(Environment.localContainers, encodingContainers);
-                output.WriteLine($"Local Encoding Containers:\n" + result);
+                output.WriteLine($"Actual list of containers:\n" + result);
             }
             catch (Exception e)
             {

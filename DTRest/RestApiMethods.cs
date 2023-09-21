@@ -298,7 +298,7 @@ namespace DTRest
         public static async Task<string> CreateNDISource(NDISourceRequest? ndiSourceRequest)
         {
             Console.WriteLine("\n\n" + DateTime.Now + "\tCreate New Source has invoked");
-            string strToSend = JsonSerializer.Serialize(ndiSourceRequest ?? Environment.ndi_source2);
+            string strToSend = JsonSerializer.Serialize(ndiSourceRequest ?? Environment.ndiSource2);
             // отправляем запрос
             var content = new System.Net.Http.StringContent(strToSend, Encoding.UTF8, "application/json");
             var request = new HttpRequestMessage

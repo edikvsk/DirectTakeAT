@@ -10,14 +10,14 @@ namespace DTRest
     public class Environment
     {
         ////////// QAServer /////////
-        
+        /*
         internal static string url = @"C:\Users\qaServer\Videos\DirectTake\RecordedFiles";
         internal static string urlSaveProject = @"C:\Users\qaServer\Desktop\DirectTake\Projects\dtproject.dtproj";
         internal static string urlSaveFile = @"C:\Users\qaServer\Videos\DirectTake\RecordedFiles";
         internal static string urlSaveImage = @"C:\Users\qaServer\Videos\DirectTake\SavedPictures\image.png";
         internal static string urlCopyFileTo = @"C:\Users\qaServer\Videos\DirectTake\Copy";
         internal static string dirLogs = @"C:\Users\qaServer\Desktop\DirectTake\Logs";
-        
+        */
         ////////// ROG STRIX /////////
         /*
         internal static string url = @"C:\Users\makho\Videos\DirectTake";
@@ -26,7 +26,30 @@ namespace DTRest
         internal static string urlSaveImage = @"C:\Users\makho\Videos\DirectTake\SavedPictures\image.png";
         internal static string urlCopyFileTo = @"C:\Users\makho\Videos\DirectTake_copy_folder";
         internal static string dirLogs = @"C:\Users\\makho\AppData\Roaming\DT_logs";
-        */
+        
+        internal static NDISourceRequest ndi_source2 { get; set; } = new(
+            new Device(0, 1, "NDI Receiver"),
+            "ndi_source2",
+            "1080i29 • ",
+            audioMeters,
+            null,
+            5,
+            "DESKTOP-31I5KD5 (My_NDI_Stream)",
+            autoVideoFormats,
+            null,
+            null,
+            null,
+            0.0,
+            0.0,
+            ndiVideoLines);
+
+        internal static string[] ndiVideoLines = new string[] {
+        "DESKTOP-31I5KD5 (My Connection)",
+        "DESKTOP-31I5KD5 (Remote Connection)",
+        "DESKTOP-31I5KD5 (My_NDI_Stream)",
+        "MACBOOK-PRO-VIKTORIA.LOCAL (NDI Virtual Input)" };
+         
+         */
         //for edik machine
         //internal static string urlSaveImage = "D:\\DirectTake\\SavedPictures\\image.png";
         //internal static string urlSaveFile = "D:\\DirectTake\\RecordedFiles";
@@ -36,6 +59,36 @@ namespace DTRest
         //internal static string dirLogs = "D:\\DirectTake\\DT_logs";
 
 
+        ////////// DEMOSTAND /////////
+
+        internal static string url = @"C:\Users\Demo\Desktop\DT\RecordedFiles";
+        internal static string urlSaveProject = @"C:\Users\Demo\Desktop\DT\Projects\dtproject.dtproj";
+        internal static string urlSaveFile = @"C:\Users\makho\Videos\DirectTake";
+        internal static string urlSaveImage = @"C:\Users\Demo\Desktop\DT\SavedPictures\image.png";
+        internal static string urlCopyFileTo = @"C:\Users\Demo\Desktop\DT\RecordedFiles\Copy";
+        internal static string dirLogs = @"C:\Users\Demo\Desktop\DT\applogs";
+
+        internal static NDISourceRequest ndiSource2 { get; set; } = new(
+            new Device(0, 1, "NDI Receiver"),
+            "ndi_source2",
+            "",
+            audioMeters,
+            null,
+            5,
+            "DEMOSTAND (My_NDI_Stream)",
+            autoVideoFormats,
+            null,
+            null,
+            null,
+            0.0,
+            0.0,
+            ndiVideoLines);
+
+        internal static string[] ndiVideoLines = new string[] {
+            "DEMOSTAND (Remote Connection 1)",
+            "HUDDLECAMHD (EPTZ, 192.168.10.120)",
+            "HUDDLECAMHD (Ref, 192.168.10.120)",
+            "PTZCAMERA (Camera, 192.168.10.102)" };
 
         /////////////////////////////////// Conversion///////////////////////////////////
 
@@ -181,28 +234,6 @@ namespace DTRest
 
         internal static double[] audioMeters = { 0.0, 0.0 };
         internal static string[] autoVideoFormats = new string[] { "<Auto/Not Specified>", "<None>" };
-        internal static string[] ndiVideoLines = new string[] {
-        "DESKTOP-31I5KD5 (My Connection)",
-        "DESKTOP-31I5KD5 (Remote Connection)",
-        "DESKTOP-31I5KD5 (My_NDI_Stream)",
-        "MACBOOK-PRO-VIKTORIA.LOCAL (NDI Virtual Input)" };
-
-        internal static NDISourceRequest ndi_source2 { get; set; } = new(
-            new Device(0, 1, "NDI Receiver"),
-            "ndi_source2",
-            "1080i29 • ",
-            audioMeters,
-            null,
-            5,
-            "DESKTOP-31I5KD5 (My_NDI_Stream)",
-            autoVideoFormats,
-            null,
-            null,
-            null,
-            0.0,
-            0.0,
-            ndiVideoLines);
-
 
         //предусловие: завещать в playlist sample на ndi 
 
