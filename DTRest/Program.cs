@@ -1,4 +1,4 @@
-﻿using System.Net.Http.Json;
+using System.Net.Http.Json;
 using System.Runtime.CompilerServices;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
@@ -28,7 +28,8 @@ namespace DTRest
             List<Source> sourcesList = new List<Source>();
 
             //httpClient.DefaultRequestHeaders.Add("Authorization", "Bearer perm:edb98000-3f93-4a24-b983-1b84f530fea1");
-            httpClient.DefaultRequestHeaders.Add("Authorization", "Bearer perm:4cee1ead-a3f0-4952-957c-4f5daa729bea");
+            //httpClient.DefaultRequestHeaders.Add("Authorization", "Bearer perm:4cee1ead-a3f0-4952-957c-4f5daa729bea"); // old token
+            httpClient.DefaultRequestHeaders.Add("Authorization", "Bearer perm:e1a4aa67-dc28-433a-ad0d-8faf01bb881a"); // new demostand auth token
             //httpClient.DefaultRequestHeaders.Add("Authorization", "Bearer perm:411b1b7d-2971-42a9-9a0f-9a4503cbe6a9"); 
             RestApiMethods restApiMethods = new RestApiMethods(httpClient);
 
