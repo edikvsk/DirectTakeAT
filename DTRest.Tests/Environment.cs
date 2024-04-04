@@ -13,7 +13,7 @@ namespace DTRest.Tests
 
         /////////////////////////////////////////////////// Demostand ///////////////////////////////////////////////////
 
-        internal static string token = "Bearer perm:e1a4aa67-dc28-433a-ad0d-8faf01bb881a";
+        internal static string token = "Bearer perm:58261d0d-0212-4a6d-b4f8-2b0accfee994";
         internal static string url = @"C:\Users\Demo\Desktop\DT\RecordedFiles";
         internal static string dirFileToPlay = @"C:\Users\Demo\Desktop\DT\TestVideo\PXL.mp4";
         internal static string dirInterlacedFileToPlay = @"C:\Users\Demo\Desktop\DT\TestVideo\MJPEG_Interlace_59.94.avi";
