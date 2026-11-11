@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35312.102
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DTDCWrapperLib", "DTDCWrapperLib\DTDCWrapperLib.csproj", "{FD40E9B3-9332-4E5E-903B-5B4939245B4C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DTDCTestProject", "DTDCTestProject\DTDCTestProject.csproj", "{364A4DA1-C5AB-4260-9BDA-02C5F729834B}"
+	ProjectSection(ProjectDependencies) = postProject
+		{FD40E9B3-9332-4E5E-903B-5B4939245B4C} = {FD40E9B3-9332-4E5E-903B-5B4939245B4C}
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FD40E9B3-9332-4E5E-903B-5B4939245B4C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FD40E9B3-9332-4E5E-903B-5B4939245B4C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FD40E9B3-9332-4E5E-903B-5B4939245B4C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FD40E9B3-9332-4E5E-903B-5B4939245B4C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{364A4DA1-C5AB-4260-9BDA-02C5F729834B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{364A4DA1-C5AB-4260-9BDA-02C5F729834B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{364A4DA1-C5AB-4260-9BDA-02C5F729834B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{364A4DA1-C5AB-4260-9BDA-02C5F729834B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {7FE1CAA9-9D88-48CF-B1E6-A224D61B881A}
+	EndGlobalSection
+EndGlobal

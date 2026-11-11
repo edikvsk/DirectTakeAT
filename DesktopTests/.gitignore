@@ -1,0 +1,15 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/.vs
+/DTDCWrapperLib/bin/Debug
+/DTDCWrapperLib/obj
+/FlaUI_test_project/bin/Debug/net6.0-windows
+/FlaUI_test_project/obj
+/DTDCTestProject/obj
+/DTDCTestProject/bin/Debug/net6.0-windows
+/DTDCTestProject/appconfig.json
+/Output
+**/TestResults/
+/DTDCTestProject/TestData/
