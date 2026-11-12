@@ -13,3 +13,11 @@
 /Output
 **/TestResults/
 /DTDCTestProject/TestData/
+
+# Build output and local test artefacts for every configuration.
+**/bin/
+**/obj/
+**/TestResults/
+*.log
+.env
+.env.*

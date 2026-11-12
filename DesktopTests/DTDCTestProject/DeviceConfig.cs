@@ -55,7 +55,10 @@ namespace DTDCTests
         private static void LoadConfig()
         {
             
-            var configJson = Helpers.LoadConfigWithAutoEnvironment();
+            string? configPath = System.Environment.GetEnvironmentVariable("DTDC_CONFIG_PATH");
+            var configJson = string.IsNullOrWhiteSpace(configPath)
+                ? Helpers.LoadConfigWithAutoEnvironment()
+                : Helpers.LoadConfigWithAutoEnvironment(configPath);
             _instance = ParseConfigFromJson(configJson);
         }
 

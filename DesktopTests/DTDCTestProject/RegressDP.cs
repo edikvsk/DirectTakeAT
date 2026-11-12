@@ -4333,6 +4333,81 @@ namespace DTDCTests
             Assert.IsTrue(filtered.All(item => item.Timecode == timecode), "DT-595: both filtered cards must show the embedded timecode.");
         }
 
+        /// <summary>DT-495: при Re-encode вырезка в один кадр имеет длительность одного кадра.</summary>
+        [TestMethod, Timeout(120000)]
+        [TestCategory("DT495")]
+        public void OneFrameReencodedCutMatchesDisplayedDuration_DT495()
+        {
+            DPTestBase.InitializeApplication();
+            LoadLinkedVideo(QaVideo("QA_B_25fps_90s.mov"));
+            networkTestFolder = CreateNetworkTestFolder("DT495-One-Frame");
+            string destination = Path.Combine(networkTestFolder, "exports");
+            Directory.CreateDirectory(destination);
+
+            Assert.AreEqual(0, ReadPosition(DPWrapper.Multiview.GetSourcePosition(0)), 0.001,
+                "The source must start at zero.");
+            DPWrapper.CutInspector.MarkIn();
+            Assert.AreEqual(0, ReadPosition(DPWrapper.CutInspector.MarkInText), 0.001);
+            DPWrapper.Transport.PressKey(FlaUI.Core.WindowsAPI.VirtualKeyShort.RIGHT);
+            WaitUntil(() => Math.Abs(ReadPosition(DPWrapper.Multiview.GetSourcePosition(0)) - 0.040) <= 0.002,
+                "Right must move the source forward by one frame (0.040 s at 25 FPS).", 5000);
+            DPWrapper.CutInspector.MarkOut();
+            Assert.AreEqual(0.040, ReadPosition(DPWrapper.CutInspector.MarkOutText), 0.002);
+            Assert.AreEqual(0.040, ReadPosition(DPWrapper.CutInspector.CutDuration), 0.002);
+
+            DPWrapper.CutInspector.AddSelectedCut();
+            DPWrapper.ExportList.Show();
+            WaitUntil(() => DPWrapper.ExportList.JobCount == 1, "The cut was not added to Export List.");
+            var range = DPWrapper.ExportList.GetJobRange(0);
+            Assert.AreEqual(0.040, ReadPosition(range.Duration), 0.002, "The queued duration must be one frame.");
+            DPWrapper.SetChecked(DPWrapper.ExportList.GetJobCheckBox(0), true);
+            DPWrapper.SetChecked(DPWrapper.ExportList.GetReencodeCheckBox(0), true);
+            var container = DPWrapper.Require("cbReencodeContainer").AsComboBox();
+            Assert.IsNotNull(container.Select("mp4"), "MP4 must be available for Re-encode.");
+            WaitUntil(() => container.SelectedItem?.Name == "mp4", "MP4 was not selected.");
+            DPWrapper.ExportList.SetDestination(destination);
+            DPWrapper.ExportList.ExportSelectedJobs();
+            WaitUntil(() => DPWrapper.ExportList.GetJobState(0).Status is "Done" or "Failed",
+                "The export did not finish.", 60000);
+            var job = DPWrapper.ExportList.GetJobState(0);
+            Assert.AreEqual("Done", job.Status, $"The export failed: {job.Error}");
+            string[] files = Directory.GetFiles(destination, "*.mp4");
+            Assert.AreEqual(1, files.Length, "The export must create one MP4 file.");
+            double duration = ReadVideoDurationSeconds(files[0]);
+            long frames = ReadVideoFrameCount(files[0]);
+            Assert.AreEqual(0.040, duration, 0.002,
+                $"DT-495: the exported video duration must match Cut duration. Video: {duration:0.000} s; frames: {frames}; file: {files[0]}.");
+            Assert.AreEqual(1L, frames, "DT-495: the exported video must contain exactly one frame.");
+        }
+
+        /// <summary>DT-494: нулевой таймкод участвует в выравнивании как действительное значение.</summary>
+        [TestMethod, Timeout(120000)]
+        [TestCategory("DT494")]
+        public void ZeroStartTimecodeAlignsLinkedSources_DT494()
+        {
+            DPTestBase.InitializeApplication();
+            string first = QaVideo("QA_A_25fps_60s_TC00000000.mov");
+            string second = QaVideo(Path.Combine("Playback", "Timecode", "QA_B_25fps_90s_TC00001000.mov"));
+            DPTestBase.AddVideo(first, second);
+            CollectionAssert.AreEqual(new[] { Path.GetFileName(first), Path.GetFileName(second) },
+                DPWrapper.Multiview.SourceNames, "The timecode sources must be loaded in A/B order.");
+            DPWrapper.SetChecked(DPWrapper.Timeline.GetLinkToggle(0), true);
+            DPWrapper.SetChecked(DPWrapper.Timeline.GetLinkToggle(1), true);
+            DPWrapper.Multiview.SelectSource(0);
+            if (DPWrapper.Timeline.SyncMode != "Align: timecode")
+                DPWrapper.Timeline.ToggleSyncMode();
+            Assert.AreEqual("Align: timecode", DPWrapper.Timeline.SyncMode);
+
+            // В общей позиции 20 с A показывает 20 с, а B с началом TC 00:00:10:00 — 10 с.
+            SeekLinkedPosition(20);
+            WaitUntil(() => ReadPosition(DPWrapper.Multiview.GetSourcePosition(1)) > 5,
+                "Source B did not reach the overlapping part of the recording.", 5000);
+            double a = ReadPosition(DPWrapper.Multiview.GetSourcePosition(0));
+            double b = ReadPosition(DPWrapper.Multiview.GetSourcePosition(1));
+            Assert.AreEqual(10, a - b, 0.08,
+                $"DT-494: zero start timecode must align B ten seconds after A. A: {a:0.000} s; B: {b:0.000} s; status: {DPWrapper.GetText("txtStatus")}.");
+        }
+
         /// <summary>DT-493: после перехода назад во время общего Play источник продолжает воспроизведение.</summary>
         [TestMethod, Timeout(120000)]
         [TestCategory("DT493")]

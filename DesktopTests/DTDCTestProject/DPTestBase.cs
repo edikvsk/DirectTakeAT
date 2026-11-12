@@ -13,7 +13,8 @@ namespace DTDCTests
     public static class DPTestBase
     {
         /// <summary>Общая сетевая папка с тестовыми видео Direct Play.</summary>
-        public const string VideoDirectory = @"\\192.168.10.100\MLFiles\MediaTest\DP";
+        public static string VideoDirectory => Environment.GetEnvironmentVariable("DIRECTPLAY_TEST_VIDEO_DIR") is { Length: > 0 } directory
+            ? directory : @"\\192.168.10.100\MLFiles\MediaTest\DP";
         public static string VideoPath => Path.Combine(VideoDirectory, "QA_B_25fps_90s.mov");
         const int VideoLoadDelayMilliseconds = 3000;
 

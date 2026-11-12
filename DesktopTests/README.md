@@ -1,9 +1,42 @@
-# Desktop UI autotests
+# Desktop test automation
 
-Smoke and regression tests for Direct Take, Direct Convert and Direct Play. The solution uses C#, .NET 6 for Windows, MSTest and FlaUI (UI Automation).
+Smoke- и регрессионные UI-тесты Windows-приложений Direct Take, Direct Convert и Direct Play. Решение использует C#, .NET 6, MSTest и FlaUI / Windows UI Automation. Существующие REST-проекты находятся в корне репозитория отдельно от этого решения.
 
-Open `FlaUI.sln` in Visual Studio on Windows. The tests require the corresponding installed applications, SDK COM components and the referenced MediaInfo and NDI libraries. Some scenarios also require licensed features, media devices, network access and application-specific test media.
+## Структура
 
-Machine configuration and test media are environment-specific. `DTDCTestProject/appconfig.json`, test media, logs, build output and test results are excluded from version control. Review the paths and device configuration before running tests on another workstation.
+| Путь | Назначение |
+| --- | --- |
+| `FlaUI.sln` | Решение для Visual Studio |
+| `DTDCWrapperLib` | Обёртки для приложений и общие операции с UI |
+| `DTDCTestProject/Smoke*.cs` | Базовые пользовательские сценарии |
+| `DTDCTestProject/Regress*.cs` | Регрессионные проверки конкретных дефектов |
+| `DTDCTestProject/DPTestBase.cs`, `DPTestHelpers.cs` | Подготовка, очистка и общие действия Direct Play |
 
-Run individual tests through Visual Studio Test Explorer. Direct Play tests must not run in parallel because they operate on the same application and user settings.
+## Требования
+
+- Windows с интерактивной пользовательской сессией, Visual Studio с поддержкой .NET desktop и .NET 6 SDK.
+- Установленные приложения и зарегистрированные COM-компоненты SDK, необходимые конкретным тестам. Некоторые сценарии требуют лицензии, устройств, доступных сетевых ресурсов и тестовых медиа.
+- Библиотеки MediaInfo и NDI, указанные в проекте; тестовые видео, рабочие конфигурации и результаты в репозиторий не входят.
+
+Не все сценарии автономны: пути к исходным файлам, устройствам и приложениям зависят от тестовой машины. Перед запуском проверьте их и подготовьте изолированное окружение.
+
+## Конфигурация
+
+- `DIRECTPLAY_EXE` — необязательный путь к `DirectPlay.exe`; без него используется путь установленного приложения.
+- `DIRECTPLAY_TEST_VIDEO_DIR` — каталог тестовых видео Direct Play; если переменная не задана, используется прежний сетевой каталог. Состав и имена файлов должны соответствовать сценарию теста; некоторые проверки используют отдельные сетевые пути.
+- `DTDC_CONFIG_PATH` — JSON-конфигурация путей и устройств Direct Take / Direct Convert. Без переменной используется существующий сетевой файл конфигурации. Выбор окружения зависит от имени машины и настроек файла.
+- Для тестов Direct Play временный каталог на сети создаётся рядом с каталогом тестовых видео. Доступ на запись обязателен для сценариев, создающих копии или экспорт; при падении теста файлы сохраняются для анализа.
+
+Конфигурация и её секреты должны оставаться вне Git. Не заменяйте рабочие медиа тестовыми копиями: сценарии изменения файлов должны работать только со своими изолированными данными.
+
+## Запуск
+
+Откройте `FlaUI.sln` в Visual Studio, восстановите NuGet-зависимости и выберите нужные тесты в Test Explorer. Например, для одного регрессионного сценария найдите его по номеру задачи `DT495`. Для командной строки после подготовки COM-зависимостей:
+
+```powershell
+dotnet test .\FlaUI.sln --filter 'TestCategory=DT495'
+```
+
+Сценарии управляют реальными окнами, процессами и настройками приложений. Подготовка некоторых тестов Direct Take / Direct Convert очищает заданный выходной каталог и пресеты; используйте только отдельное тестовое окружение. Не запускайте UI-тесты одновременно с ручной работой в тех же приложениях или параллельно друг с другом. Direct Play-тесты сохраняют пользовательские настройки перед запуском и восстанавливают после штатного завершения; при нештатном завершении проверьте локальные артефакты теста.
+
+Общие ожидания проверяют состояние интерфейса с ограничением времени. Задержка загрузки видео и интервалы наблюдения за воспроизведением сохраняются там, где они нужны сценарию; простое увеличение timeout не заменяет диагностику нестабильного теста.
