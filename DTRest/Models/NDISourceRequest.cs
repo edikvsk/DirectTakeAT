@@ -1,4 +1,3 @@
-﻿using MPLATFORMLib;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,8 +9,8 @@ namespace DTRest.Models
 {
     public class NDISourceRequest
     {
-        public NDISourceRequest(object _viddev, string _name, string _format, double[] _audiometers, string _streamurl,
-            int _streambuf, string _vidline, string[] _vidformats, string _vidformat, object _ltctc, object _auddev, double _audg,
+        public NDISourceRequest(object _viddev, string _name, string _format, double[] _audiometers, string? _streamurl,
+            int _streambuf, string? _vidline, string[] _vidformats, string? _vidformat, object? _ltctc, object? _auddev, double _audg,
           double _audshift, string[] _vidlines) 
         {
             VideoDevice = _viddev;
@@ -33,13 +32,13 @@ namespace DTRest.Models
         public string Name { get; set; }
         public string Format { get; set; }
         public double[] AudioMeters { get; set; }
-        public string StreamURL { get; set; }
+        public string? StreamURL { get; set; }
         public int StreamBuffer { get; set; }
-        public string VideoLine { get; set; }
+        public string? VideoLine { get; set; }
         public string[] VideoFormats { get; set; }
-        public string VideoFormat { get; set; }
-        public object LTCTimecode { get; set; }
-        public object AudioDevice { get; set; }
+        public string? VideoFormat { get; set; }
+        public object? LTCTimecode { get; set; }
+        public object? AudioDevice { get; set; }
         public double AudioGain { get; set; }
         public double AudioShift { get; set; }
         public string[] VideoLines { get; set; }
