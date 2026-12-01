@@ -1,56 +1,45 @@
-# Direct Take automation
+# DirectTakeAT — автотесты REST API и Windows UI
 
-В репозитории находятся два направления автоматизированного тестирования:
+[![REST infrastructure](https://github.com/edikvsk/DirectTakeAT/actions/workflows/rest-checks.yml/badge.svg?branch=master)](https://github.com/edikvsk/DirectTakeAT/actions/workflows/rest-checks.yml)
 
-- [`DesktopTests`](DesktopTests/README.md) — C# / MSTest / FlaUI: UI-тесты Direct Take, Direct Convert и Direct Play.
-- `DTRest` и `DTRest.Tests` — HTTP-клиент и автотесты REST API Direct Take на .NET 10 и xUnit v3.
+Портфолио QA Automation Engineer на примере продуктов Medialooks для записи, воспроизведения и конвертации видео. В репозитории есть REST-автотесты Direct Take и UI-автотесты для Direct Take, Direct Convert и Direct Play.
 
-Для desktop-проверок нужны Windows, установленные приложения, SDK и тестовое окружение. Перед запуском ознакомьтесь с требованиями и конфигурацией в [DesktopTests/README.md](DesktopTests/README.md).
+## Мой вклад
 
-## REST-тесты
+- Разрабатывал REST-автотесты Direct Take на C# и xUnit. Автоматизировал сценарии записи с камеры, RTP-стриминга и проверки доступных кодеков.
+- С нуля разработал фреймворк UI-тестирования на C#, MSTest и FlaUI. Вынес работу с интерфейсом в обёртки и автоматизировал smoke- и регрессионные сценарии Windows-приложений.
 
-| Папка | Назначение |
-|---|---|
-| `DTRest` | HTTP-транспорт, типизированные запросы и чтение JSON. `DirectTakeClient` сохраняет код и тело ответа. `DirectTakeApi` описывает операции Direct Take. |
-| `DTRest.Tests/Api` | Проверки ресурсов, настроек и списков кодеков. |
-| `DTRest.Tests/Scenarios` | Запись, стриминг, таймкоды и другие сценарии с медиаоборудованием. |
-| `DTRest.Tests/Infrastructure` | Настройки стенда, очистка после теста и проверки инфраструктуры без стенда. |
-| `DTRest.Tests/TestData` | Данные сценариев. Каждый тест получает независимые объекты и каталог артефактов. |
+## Что посмотреть в коде
 
-### Проверки без стенда
+| Сценарий | Что проверяет тест | Код |
+|---|---|---|
+| Запись видео через REST API | Настраивает канал и запускает запись HTTP-командами. Ждёт нужного состояния канала и проверяет, что полученный файл имеет формат MPEG-4. | [Сценарий записи с PTZ-камеры](DTRest.Tests/Scenarios/Media/ScenarioRecordingPTZ.cs) |
+| Регрессия экспорта в Windows UI | Перемещает конец выделенного отрезка к началу и проверяет, что пустой диапазон не превращается в запрос на экспорт всего файла. | [Автотест Direct Play](DesktopTests/DTDCTestProject/RegressDP.cs#L2731) |
+| Восстановление тестового стенда | Проверяет, что тесты отклоняют занятый проект, распознают свободные каналы и останавливают запись перед удалением тестовых ресурсов. | [Проверки инфраструктуры](DTRest.Tests/Infrastructure/DirectTakeInfrastructureTests.cs) |
 
-Установите .NET 10 SDK и выполните из корня репозитория:
+## Архитектура
 
-    dotnet test .\DTRest.Tests\DTRest.Tests.csproj -c Release
+```mermaid
+flowchart LR
+    Tests["REST-тесты · xUnit"] --> Api["Операции Direct Take"]
+    Api --> Client["HTTP-клиент"]
+    Tests --> Setup["Подготовка и очистка проекта"]
+    Setup --> Client
+    Client --> Target["REST API Direct Take"]
+```
 
-Без настроек стенда выполняются локальные проверки HTTP-клиента и жизненного цикла тестов. Интеграционные сценарии отмечаются как пропущенные.
+- [DTRest](DTRest) — HTTP-клиент, операции API и модели запросов.
+- [DTRest.Tests](DTRest.Tests) — проверки ресурсов и настроек, медиа-сценарии, данные и жизненный цикл тестов. Каждый сценарий получает отдельный каталог артефактов. Тесты, меняющие состояние стенда, выполняются последовательно.
+- [DesktopTests](DesktopTests) — UI-обёртки и smoke- и регрессионные проверки.
 
-### Прогон на Direct Take
+## Быстрый запуск
 
-Предоставьте отдельный экземпляр Direct Take с доступным REST API. Перед прогоном оставьте пустой проект со свободными каналами и отключённым расписанием. Используйте один прогон на экземпляр. У Direct Take ряд операций изменяет общее состояние приложения, поэтому xUnit выполняет сценарии одного стенда последовательно.
+Установите .NET 10 SDK и выполните из корня проекта:
 
-| Переменная | Значение |
-|---|---|
-| `DIRECTTAKE_TEST_URL` | Корень REST API, например `http://127.0.0.1:порт/api/`. |
-| `DIRECTTAKE_TEST_TOKEN` | Значение для заголовка `Authorization`. Храните в локальной переменной окружения или в секрете CI. |
-| `DIRECTTAKE_TEST_ISOLATED` | `1` на выделенном экземпляре с пустым проектом. |
-| `DIRECTTAKE_TEST_ARTIFACTS` | Каталог артефактов. Для удалённого стенда задайте общий путь, доступный Direct Take на запись и раннеру на чтение. По умолчанию используется `TestResults/directtake`. |
+```shell
+dotnet test DTRest.Tests/DTRest.Tests.csproj -c Release --filter "FullyQualifiedName~DirectTakeInfrastructureTests"
+```
 
-    dotnet test .\DTRest.Tests\DTRest.Tests.csproj -c Release --logger "trx;LogFileName=directtake-rest.trx"
+Для этого прогона достаточно .NET 10 SDK. Тесты проверяют HTTP-клиент и очистку проекта на имитации API. [GitHub Actions](.github/workflows/rest-checks.yml) запускает те же проверки и сохраняет отчёт TRX.
 
-При подготовке тест проверяет, что источники, пресеты и назначения отсутствуют. После сценария он останавливает записи, восстанавливает настройки, освобождает каналы и удаляет ресурсы, появившиеся в пустом тестовом проекте. При ошибке очистки следующие тесты этого стенда завершаются до изменения его состояния.
-
-### Медиаоборудование
-
-Для медиа-сценариев требуется Windows и `DIRECTTAKE_TEST_MEDIA=1`. Для сценариев из `Scenarios/MediaInterop` дополнительно задайте путь к подходящему `Interop.MPLATFORMLib.dll` из установленного MPlatform SDK в `DIRECTTAKE_TEST_INTEROP`. После этого та же команда сборки и запуска включает сценарии с COM. Разрядность раннера, SDK и MediaInfo должна совпадать.
-
-Отдельные проверки требуют параметров стенда. Точную причину пропуска показывает xUnit.
-
-- `DIRECTTAKE_TEST_MEDIA_FILE` и `DIRECTTAKE_TEST_INTERLACED_FILE` — пути к исходным видео.
-- `DIRECTTAKE_TEST_PTZ_SOURCE` — имя NDI-источника для проверки записи с PTZ-камеры.
-- `DIRECTTAKE_TEST_NDI_NAME` и `DIRECTTAKE_TEST_BMD_RENDERER` — имена доступных устройств.
-- `DIRECTTAKE_TEST_UDP_URL`, `DIRECTTAKE_TEST_RTP_URL`, `DIRECTTAKE_TEST_HLS_URL` и `DIRECTTAKE_TEST_RTMP_URL` — адреса тестовых потоков. Для HLS и RTMP задайте отдельно `DIRECTTAKE_TEST_HLS_STREAM_KEY` и `DIRECTTAKE_TEST_RTMP_STREAM_KEY`.
-
-Для начала можно прогнать только сценарий записи с PTZ:
-
-    dotnet test .\DTRest.Tests\DTRest.Tests.csproj -c Release --filter "FullyQualifiedName~ScenarioRecordingPTZ"
+Для запуска на реальном экземпляре Direct Take см. [настройку REST-стенда](docs/rest-testing.md). Требования к Windows UI и медиазависимостям описаны в [инструкции для DesktopTests](DesktopTests/README.md).
