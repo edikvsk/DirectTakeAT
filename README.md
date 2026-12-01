@@ -1,4 +1,4 @@
-# DirectTakeAT — автотесты REST API и Windows UI
+# DirectTakeAT - автотесты REST API и Windows UI
 
 [![REST infrastructure](https://github.com/edikvsk/DirectTakeAT/actions/workflows/rest-checks.yml/badge.svg?branch=master)](https://github.com/edikvsk/DirectTakeAT/actions/workflows/rest-checks.yml)
 
